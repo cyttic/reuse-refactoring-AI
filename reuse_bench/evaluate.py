@@ -21,6 +21,10 @@ from .retrieval import equivalent_helpers, repo_snippets
 from .validate import Sandbox
 
 
+AGENT_FIELDS = ("helper_name_seen", "helper_def_found", "helper_body_read", "tool_calls", "budget_exhausted",
+                "context_trimmed", "turns", "prompt_tokens", "completion_tokens")
+
+
 def called_origins(index: RepoIndex, module_name: str, source: str, qualname: str) -> set[str]:
     """Resolved targets of all calls made inside the function (e.g. 'pkg.utils.helper')."""
     tree = ast.parse(source)
@@ -99,6 +103,8 @@ def main(argv: list[str] | None = None) -> None:
                 record = {k: gen[k] for k in ("task_id", "condition", "instruction", "model",
                                               "helper_in_context", "helper_rank", "file_truncated")}
                 record.update(repo=repo, helper_same_module=task["helper_same_module"])
+                # Agentic condition: what the agent looked at (see reuse_bench.agent).
+                record.update({k: gen[k] for k in AGENT_FIELDS if k in gen})
                 output = gen["output"]
                 if gen.get("renamed"):
                     old, new = gen["renamed"]

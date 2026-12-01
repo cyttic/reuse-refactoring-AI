@@ -88,3 +88,25 @@ def test_output_names_are_restored_and_remembered_names_broken():
     assert output == "x = normalize(a)\ny = fn_1_b(a)" and not from_memory
     output, from_memory = restore_identifier("x = self.normalize(a)", "normalize", "fn_1")
     assert output == "x = self.normalize_not_in_prompt(a)" and from_memory
+
+
+def test_dense_condition_uses_the_stored_ranking(tmp_path):
+    import pytest
+    ctx = context(tmp_path)
+    order = sorted(range(len(ctx.snippets)), key=lambda i: ctx.snippets[i].origin != "pkg.m.normalize")
+    ctx.dense_ranking = [[i, ctx.snippets[i].origin] for i in order]
+    msgs, meta = build_prompt(ctx, "dense", "generic", k=1, max_file_chars=10_000)
+    assert "def normalize(" in msgs[-1]["content"] and meta["helper_rank"] == 1
+    ctx.dense_ranking = [[order[0], "pkg.m.other"]]      # stale file: refuse rather than show the wrong code
+    with pytest.raises(ValueError):
+        build_prompt(ctx, "dense", "generic", k=1, max_file_chars=10_000)
+    with pytest.raises(ValueError):
+        build_prompt(ctx, "agent", "generic", k=1, max_file_chars=10_000, rename_helper=True)
+
+
+def test_agent_prompt_is_the_none_prompt_plus_the_tool_note(tmp_path):
+    ctx = context(tmp_path)
+    none = build_prompt(ctx, "none", "reuse", k=5, max_file_chars=10_000)[0][-1]["content"]
+    agent, meta = build_prompt(ctx, "agent", "reuse", k=5, max_file_chars=10_000, agent_steps=7)
+    assert agent[-1]["content"].startswith(none) and "at most 7 tool calls" in agent[-1]["content"]
+    assert not meta["helper_in_context"] and meta["retrieved"] == []

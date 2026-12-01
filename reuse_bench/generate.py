@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 from .index import RepoIndex
-from .prompting import CONDITIONS, INSTRUCTIONS, TaskContext, build_prompt, load_tasks
+from .prompting import AGENT_CONDITIONS, CONDITIONS, INSTRUCTIONS, TaskContext, build_prompt, load_tasks
 
 
 class GenerationFailed(str):
@@ -123,7 +123,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--instructions", default=",".join(INSTRUCTIONS))
     parser.add_argument("--k", type=int, default=5, help="retrieved snippets for bm25")
     parser.add_argument("--limit", type=int, help="only the first N tasks (for smoke tests)")
-    parser.add_argument("--backend", choices=["vllm", "hf"], default="vllm")
+    parser.add_argument("--backend", choices=["vllm", "hf", "agent"], default="vllm",
+                        help="agent: condition `agent` against a running vLLM server (see reuse_bench.agent)")
     parser.add_argument("--max-model-len", type=int, default=16384)
     parser.add_argument("--max-file-chars", type=int, default=30000)
     parser.add_argument("--max-tokens", type=int, default=2048)
@@ -141,11 +142,24 @@ def main(argv: list[str] | None = None) -> None:
                         help="contamination check: show the helper under a neutral name (tasks whose helper "
                              "name is not unique are skipped)")
     parser.add_argument("--chunk", type=int, default=64, help="prompts per batch written to disk")
+    parser.add_argument("--dense-rankings", type=Path, default=Path("data/retrieval/dense_rankings.json"),
+                        help="condition dense: rankings from reuse_bench.dense")
+    parser.add_argument("--server-url", default="http://localhost:8011/v1", help="agent: vLLM server")
+    parser.add_argument("--served-model-name", default="agent", help="agent: model name on the server")
+    parser.add_argument("--workers", type=int, default=4, help="agent: episodes run in parallel")
+    parser.add_argument("--agent-steps", type=int, default=12, help="agent: tool calls per episode")
     parser.add_argument("--dry-run", action="store_true", help="build prompts only, no model")
     args = parser.parse_args(argv)
 
     tasks = load_tasks(args.tasks)[: args.limit]
     conditions, instructions = args.conditions.split(","), args.instructions.split(",")
+    agentic = [c for c in conditions if c in AGENT_CONDITIONS]
+    if (args.backend == "agent") != bool(agentic) or (agentic and len(agentic) != len(conditions)):
+        parser.error("condition `agent` runs alone and only with --backend agent")
+    dense = None
+    if "dense" in conditions:
+        dense = json.loads(args.dense_rankings.read_text())
+        print(f"dense rankings: {args.dense_rankings} ({dense['model']})")
     done = set()
     if args.out.exists():
         done = {(r["task_id"], r["condition"], r["instruction"])
@@ -159,6 +173,8 @@ def main(argv: list[str] | None = None) -> None:
         if task["repo"] not in indexes:
             indexes[task["repo"]] = RepoIndex.build(repo_root)
         ctx = TaskContext(task, repo_root, indexes[task["repo"]])
+        if dense is not None:
+            ctx.dense_ranking = dense["rankings"].get(task["id"])
         if args.rename_helper and ctx.rename is None:
             not_renamable += 1
             continue
@@ -168,11 +184,11 @@ def main(argv: list[str] | None = None) -> None:
                     continue
                 messages, meta = build_prompt(ctx, condition, instruction, args.k, args.max_file_chars,
                                               system_prompt=not args.no_system_prompt,
-                                              rename_helper=args.rename_helper)
+                                              rename_helper=args.rename_helper, agent_steps=args.agent_steps)
                 jobs.append(({"task_id": task["id"], "condition": condition, "instruction": instruction,
                               "model": args.model, **meta,
                               "prompt_sha256": hashlib.sha256(json.dumps(messages).encode()).hexdigest()},
-                             messages))
+                             messages, ctx, indexes[task["repo"]]))
     if args.rename_helper:
         print(f"{not_renamable} tasks skipped: helper name not unique or common")
     print(f"{len(tasks)} tasks, {len(jobs)} prompts to generate ({len(done)} already done)")
@@ -181,22 +197,26 @@ def main(argv: list[str] | None = None) -> None:
             print(jobs[0][1][-1]["content"][:3000])
         return
 
+    if args.backend == "agent":
+        from .agent import run_agent_jobs
+        run_agent_jobs(args, jobs)
+        return
     backend = VLLMBackend(args) if args.backend == "vllm" else HFBackend(args)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     for start in range(0, len(jobs), args.chunk):
         chunk = jobs[start: start + args.chunk]
         t0 = time.time()
-        texts = backend.generate([messages for _, messages in chunk])
+        texts = backend.generate([messages for _, messages, *_ in chunk])
         seconds = round((time.time() - t0) / len(chunk), 2)
         with args.out.open("a", encoding="utf-8") as fh:
-            for (record, _), text in zip(chunk, texts):
+            for (record, *_), text in zip(chunk, texts):
                 failed = isinstance(text, GenerationFailed)
                 error = {"error": str(text)} if failed else {}
                 fh.write(json.dumps({**record, "output": "" if failed else text, **error,
                                      "seconds_per_prompt": seconds}) + "\n")
         # Full prompts are large; keep them compressed next to the generations (appending gzip members is valid).
         with gzip.open(args.out.with_name("prompts.jsonl.gz"), "at", encoding="utf-8") as fh:
-            for record, messages in chunk:
+            for record, messages, *_ in chunk:
                 fh.write(json.dumps({"prompt_sha256": record["prompt_sha256"], "messages": messages}) + "\n")
         print(f"  {start + len(chunk)}/{len(jobs)} prompts ({time.time() - t0:.0f}s for this chunk)")
 

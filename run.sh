@@ -19,6 +19,14 @@ QWEN38=RedHatAI/Qwen3.8-27B-INT4
 # and FlashInfer compiles with nvcc, which this server lacks. A bf16 cache uses vLLM's prebuilt FlashAttention.
 QWEN38_ARGS="--no-thinking --text-only --enforce-eager --kv-cache-dtype bfloat16"
 ALL_CONDITIONS=none,bm25,oracle,file,oracle_first,oracle_last
+# Agentic condition: the model runs behind a vLLM OpenAI-compatible server with native tool calling.
+# Tool-call parsers per model; Qwen3.8 also needs the same memory flags as above, as server options.
+QWEN3_CODER_SERVE="--tool-call-parser qwen3_coder"
+QWEN38_SERVE="--tool-call-parser qwen3_xml --reasoning-parser qwen3 --language-model-only --enforce-eager \
+--kv-cache-dtype bfloat16 --attention-backend FLASH_ATTN"
+AGENT_PORT=8011
+AGENT_WORKERS=${AGENT_WORKERS:-4}   # parallel episodes; AGENT_WORKERS=2 ./run.sh agent if memory is short
+SERVER_PID=
 
 run() {     # run <model> <run name> [extra args for reuse_bench.generate]
     bash scripts/run_experiment.sh "$1" "$2" --backend hf "${@:3}"
@@ -34,6 +42,61 @@ run_vllm() {    # same, generating with vLLM from ~/env-vllm
     VLLM_USE_FLASHINFER_SAMPLER=0 PYTORCH_CUDA_ALLOC_CONF= GEN_PY=$HOME/env-vllm/bin/python \
         bash scripts/run_experiment.sh "$1" "$2" --backend vllm \
         --conditions "${CONDITIONS:-$ALL_CONDITIONS}" --max-model-len 20480 --chunk 128 --gpu-memory-utilization 0.95 "${@:3}"
+}
+
+start_server() {    # start_server <model> <log file> [extra vllm serve args]
+    local used
+    used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)
+    if [ "${used:-0}" -gt 2000 ]; then
+        echo "The GPU already uses $used MiB. Another vLLM server running (e.g. tmux session 'qwen')?"
+        echo "Stop it first (tmux kill-session -t qwen), then run this again."
+        nvidia-smi
+        return 1
+    fi
+    mkdir -p "$(dirname "$2")"
+    VLLM_USE_FLASHINFER_SAMPLER=0 "$HOME/env-vllm/bin/vllm" serve "$1" --served-model-name agent \
+        --host 127.0.0.1 --port "$AGENT_PORT" --seed 0 --max-model-len 20480 --gpu-memory-utilization 0.95 \
+        --max-num-seqs "$AGENT_WORKERS" --enable-auto-tool-choice --disable-log-stats "${@:3}" >> "$2" 2>&1 &
+    SERVER_PID=$!
+    echo "vLLM server started (pid $SERVER_PID, log $2); waiting until it is ready ..."
+    for _ in $(seq 240); do
+        if curl -sf "http://127.0.0.1:$AGENT_PORT/health" > /dev/null; then
+            echo "server ready"
+            return 0
+        fi
+        if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+            echo "the server stopped during startup; last lines of $2:"
+            tail -40 "$2"
+            SERVER_PID=
+            return 1
+        fi
+        sleep 5
+    done
+    echo "server not ready after 20 min; last lines of $2:"
+    tail -40 "$2"
+    stop_server
+    return 1
+}
+
+stop_server() {
+    if [ -n "$SERVER_PID" ]; then
+        kill "$SERVER_PID" 2>/dev/null || true
+        wait "$SERVER_PID" 2>/dev/null || true
+        SERVER_PID=
+    fi
+}
+
+run_agent() {   # run_agent <model> <run name> "<vllm serve args>" [extra args for reuse_bench.generate]
+    if [ ! -x "$HOME/env-vllm/bin/vllm" ]; then
+        echo "vLLM environment missing: run ./run.sh setup-vllm first"
+        return 1
+    fi
+    # shellcheck disable=SC2086  # the serve args are a word list
+    start_server "$1" "results/$2/server.log" $3
+    # The agent client needs only the standard library, so it runs from .venv like the evaluation.
+    bash scripts/run_experiment.sh "$1" "$2" --backend agent --conditions agent \
+        --server-url "http://127.0.0.1:$AGENT_PORT/v1" --served-model-name agent --workers "$AGENT_WORKERS" "${@:4}"
+    stop_server
 }
 
 experiment() {
@@ -52,6 +115,18 @@ experiment() {
         renamed)    # contamination check: helper under a neutral name in the prompt, main conditions
             CONDITIONS=none,bm25,oracle,file run_vllm "$QWEN3_CODER" qwen3coder30b-renamed --rename-helper
             CONDITIONS=none,bm25,oracle,file run_vllm "$QWEN38" qwen38-27b-renamed $QWEN38_ARGS --rename-helper ;;
+        dense)      # C2: dense retrieval (rankings in data/retrieval/dense_rankings.json), all four models,
+                    # added to the main runs like the position ablation
+            run "$QWEN" qwen7b-v1 --conditions dense
+            run "$DEEPSEEK" deepseek67b-v1 --conditions dense
+            CONDITIONS=dense run_vllm "$QWEN3_CODER" qwen3coder30b-v1
+            CONDITIONS=dense run_vllm "$QWEN38" qwen38-27b-v1 $QWEN38_ARGS ;;
+        agent-smoke) # C3 check: 2 tasks x 2 instructions per model, ~10 min in total
+            run_agent "$QWEN3_CODER" agent-smoke-qwen3coder "$QWEN3_CODER_SERVE" --limit 2
+            run_agent "$QWEN38" agent-smoke-qwen38 "$QWEN38_SERVE" --limit 2 --no-thinking ;;
+        agent)      # C3: agentic search, the two 2025-26 models (the 7B models are weak at tool calling)
+            run_agent "$QWEN3_CODER" qwen3coder30b-agent "$QWEN3_CODER_SERVE"
+            run_agent "$QWEN38" qwen38-27b-agent "$QWEN38_SERVE" --no-thinking ;;
         *) return 1 ;;
     esac
 }
@@ -71,6 +146,12 @@ usage: ./run.sh <experiment>
   new-models  qwen3coder, then qwen38
   renamed     contamination check: both new models with the helper
               renamed in the prompt (~15 min + ~2.5 h)
+
+  dense        C2: dense retrieval, all four models, added to the
+               main runs (~1 h + 1 h + 30 min + 45 min)
+  agent-smoke  C3 check: agentic search on 2 tasks per model (~10 min)
+  agent        C3: agentic search, Qwen3-Coder then Qwen3.8
+               (~2-3 h + ~4-6 h); stop other vLLM servers first
 
 Finished parts are skipped, so re-running the same experiment resumes it.
 EOF
@@ -98,6 +179,7 @@ exec > >(tee -a "logs/$NAME.log") 2>&1
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') starting '$NAME' (code $(git rev-parse --short HEAD))"
 on_exit() {
     local code=$1
+    stop_server     # an agent run that failed must not leave its vLLM server holding the GPU
     echo "=== $(date "+%Y-%m-%d %H:%M:%S") stopped with exit code $code"
     # A failed run pushes nothing else; push the log so the error can be read on GitHub.
     [ "$code" -eq 0 ] || bash scripts/push_logs.sh || echo "could not push logs"

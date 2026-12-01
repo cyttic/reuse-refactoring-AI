@@ -39,8 +39,12 @@ INSTRUCTIONS = {
               "Where possible, reuse existing functions from the project instead of "
               "re-implementing their logic."),
 }
-# none = C0, bm25 = C1, oracle = C4 (helper among k-1 BM25 distractors); dense (C2) and agentic (C3) come later
+# none = C0, bm25 = C1, oracle = C4 (helper among k-1 BM25 distractors)
 CONDITIONS = ("none", "bm25", "oracle", "file")
+# Opt-in via --conditions: dense = C2 (rankings precomputed by reuse_bench.dense); agent = C3 (the model
+# explores the repository with tools before answering; needs --backend agent, see reuse_bench.agent).
+DENSE_CONDITIONS = ("dense",)
+AGENT_CONDITIONS = ("agent",)
 # Position ablation (opt-in via --conditions): the oracle snippets with the helper first or last.
 POSITION_CONDITIONS = ("oracle_first", "oracle_last")
 
@@ -96,6 +100,7 @@ class TaskContext:
         target = f"{module}.{task['caller_qualname']}"
         self.snippets = [s for s in repo_snippets(index) if s.origin != target]
         self._bm25: BM25 | None = None
+        self.dense_ranking: list | None = None    # [[index into self.snippets, origin], ...], set by the caller
         # Contamination check: (old, new) helper name for prompts with the helper renamed, or None when the
         # name is not unique in the repository or also names something common.
         name = task["helper_qualname"].rpartition(".")[2]
@@ -110,6 +115,14 @@ class TaskContext:
 
     def retrieve(self, k: int) -> list[Snippet]:
         return [self.snippets[i] for i in self._ranking()[:k]]
+
+    def dense(self, k: int) -> list[Snippet]:
+        if self.dense_ranking is None:
+            raise ValueError(f"no dense ranking for {self.task['id']} (run reuse_bench.dense)")
+        top = [self.snippets[i] for i, origin in self.dense_ranking[:k]]
+        if [s.origin for s in top] != [origin for _, origin in self.dense_ranking[:k]]:
+            raise ValueError(f"dense ranking of {self.task['id']} does not match the repository index")
+        return top
 
     def oracle(self, k: int, position: str = "random") -> list[Snippet]:
         """The helper plus the top k-1 BM25 distractors, at a fixed per-task random position
@@ -151,8 +164,14 @@ class TaskContext:
         return head + view + tail, True
 
 
+AGENT_NOTE = ("Before answering, you can explore the repository with the tools `list_dir`, `grep` and "
+              "`read_file` (paths are relative to the repository root); you have at most {max_steps} tool "
+              "calls. When you are done, reply without a tool call, giving the final answer as described above.")
+
+
 def build_prompt(ctx: TaskContext, condition: str, instruction: str, k: int, max_file_chars: int,
-                 system_prompt: bool = True, rename_helper: bool = False) -> tuple[list[dict], dict]:
+                 system_prompt: bool = True, rename_helper: bool = False,
+                 agent_steps: int = 12) -> tuple[list[dict], dict]:
     task = ctx.task
     qualname, path = task["caller_qualname"], task["caller_file"]
     kind = "method" if "." in qualname else "function"
@@ -164,10 +183,13 @@ def build_prompt(ctx: TaskContext, condition: str, instruction: str, k: int, max
         code, truncated = ctx.file_view(max_file_chars)
         code_title = f"Contents of `{path}`"
         helper_in_code = task["helper_same_module"] and f"def {helper_name}(" in code
-    elif condition in ("none", "bm25", "oracle", *POSITION_CONDITIONS):
+    elif condition in ("none", "bm25", "oracle", *POSITION_CONDITIONS, *DENSE_CONDITIONS, *AGENT_CONDITIONS):
+        # agent: the same view as none; the helper can only reach the model through its own tool calls
         code, code_title, helper_in_code = ctx.function_view(), f"Excerpt from `{path}`", False
         if condition == "bm25":
             snippets = ctx.retrieve(k)
+        elif condition == "dense":
+            snippets = ctx.dense(k)
         elif condition == "oracle":
             snippets = ctx.oracle(k)
         elif condition in POSITION_CONDITIONS:
@@ -188,7 +210,12 @@ def build_prompt(ctx: TaskContext, condition: str, instruction: str, k: int, max
         parts.append("Other code in the repository that may be relevant:")
         parts += [f"From `{s.path}`:\n```python\n{s.source}```" for s in snippets]
     parts.append(f"{code_title}:\n```python\n{code}```")
+    if condition in AGENT_CONDITIONS:
+        parts.append(AGENT_NOTE.format(max_steps=agent_steps))
     user = "\n\n".join(parts)
+    if rename_helper and condition in (*DENSE_CONDITIONS, *AGENT_CONDITIONS):
+        # the dense rankings and the repository the agent reads both use the real name
+        raise ValueError(f"--rename-helper is not supported for {condition}")
     if rename_helper:   # the helper appears under a neutral name everywhere in the prompt
         if ctx.rename is None:
             raise ValueError(f"helper of {task['id']} cannot be renamed")

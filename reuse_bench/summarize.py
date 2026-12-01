@@ -60,12 +60,35 @@ def summarize(rows: list[dict]) -> str:
 
     retrieval = []
     for key in keys:
-        rs = [r for r in groups[key] if r["condition"] == "bm25"]
+        rs = [r for r in groups[key] if r["condition"] in ("bm25", "dense")]
         if rs:
             ranks = [r["helper_rank"] for r in rs]
             retrieval.append([*key, str(len(rs)),
                               pct(sum(rk is not None for rk in ranks), len(rs)),
                               f"{sum(1 / rk for rk in ranks if rk) / len(rs):.2f}"])
+
+    agent = []
+    for key in keys:
+        rs = [r for r in groups[key] if "tool_calls" in r]
+        if not rs:
+            continue
+        n = len(rs)
+        searched = [r for r in rs if r["tool_calls"]]
+        named = [r for r in rs if r["helper_name_seen"] or r["helper_def_found"]]
+        found = [r for r in rs if r["helper_def_found"]]
+        called = [r for r in found if r["reuse_helper"]]
+        agent.append([*key, str(n), f"{sum(r['tool_calls'] for r in rs) / n:.1f}",
+                      pct(sum(r["budget_exhausted"] for r in rs), n),
+                      pct(sum(bool(r.get("context_trimmed")) for r in rs), n),
+                      pct(len(found), n), pct(sum(r["helper_body_read"] for r in rs), n),
+                      # losses before the helper's definition was seen, then the usual funnel stages
+                      str(n - len(searched)),
+                      str(len(searched) - len(named)),
+                      str(len(named) - len(found)),
+                      str(len(found) - len(called)),
+                      str(len(called) - sum(r["tests_pass"] for r in called)),
+                      str(sum(r["tests_pass"] for r in called)),
+                      str(sum(r["reuse_helper"] for r in rs if not r["helper_def_found"]))])
 
     renamed = []
     for key in keys:
@@ -91,8 +114,18 @@ def summarize(rows: list[dict]) -> str:
                   "lost: broken",
                   "called without context"], funnel)]
     if retrieval:
-        out += ["\n## Retrieval of the helper (BM25)\n",
+        out += ["\n## Retrieval of the helper (BM25 and dense, top k)\n",
                 table(["model", "condition", "instruction", "n", "recall@k", "MRR"], retrieval)]
+    if agent:
+        out += ["\n## Agentic search (condition agent)\n",
+                "The helper counts as in context once a grep result showed its definition line or read_file "
+                "covered it. Loss columns split the funnel's *not in context* stage by how far the search "
+                "got, and sum to n with *success*.\n",
+                table(["model", "condition", "instruction", "n", "tool calls (mean)", "budget used up",
+                       "context limit hit",
+                       "saw definition", "read whole helper", "lost: no tool call", "lost: never saw name",
+                       "lost: saw name, not definition", "lost: ignored", "lost: broken", "success",
+                       "called without seeing definition"], agent)]
     if renamed:
         out += ["\n## Contamination check: helper renamed in the prompt\n",
                 "*uses original name*: the output names the helper as in the real repository although "

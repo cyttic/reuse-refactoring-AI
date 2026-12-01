@@ -20,6 +20,21 @@ If the connection drops, `tmux attach -t position` shows it again. Re-running th
 Newer 4-bit models run with vLLM from a separate environment: `./run.sh setup-vllm` once, then
 `./run.sh new-models` (or `qwen3coder` / `qwen38` separately).
 
+**Dense retrieval and agentic search (C2, C3; added 2026-12-01):**
+```bash
+./run.sh dense         # C2, all four models, added to the existing runs (qwen7b-v1, ..., qwen38-27b-v1)
+./run.sh agent-smoke   # C3 check on 2 tasks per model, ~10 min: look at the results before the full run
+./run.sh agent         # C3, Qwen3-Coder then Qwen3.8 -> results/qwen3coder30b-agent, results/qwen38-27b-agent
+```
+- `dense` needs nothing new: the rankings are in the repository (`data/retrieval/dense_rankings.json`).
+- `agent` starts its own vLLM server (port 8011) and stops it at the end. **Stop any other vLLM server
+  first**, e.g. the OpenCode one: `tmux kill-session -t qwen`. The run refuses to start if the GPU is
+  already in use.
+- Server log: `results/<run>/server.log` (its tail is pushed as `server.tail.txt`).
+- Out of memory when the server starts: `AGENT_WORKERS=2 ./run.sh agent` (fewer episodes in parallel).
+- Check after `agent-smoke`, in `results/agent-smoke-*/generations.jsonl`: `tool_calls` > 0 (the
+  tool parser works), `output` contains a code block, no `error`.
+
 ---
 
 ## Part A — One-time preparation (on the laptop)

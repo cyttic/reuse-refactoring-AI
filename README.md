@@ -9,7 +9,9 @@ literature: [literature/literature_review.md](literature/literature_review.md).
 | Path | What |
 |------|------|
 | `reuse_bench/build.py` | Builds tasks: inlines a helper `H` into its caller `F`, keeps it if tests cover and still pass |
-| `reuse_bench/generate.py` | GPU stage: prompts × conditions (`none`, `bm25`, `oracle`, `file`) × instructions (`generic`, `reuse`) via vLLM |
+| `reuse_bench/generate.py` | GPU stage: prompts × conditions (`none`, `bm25`, `oracle`, `file`; opt-in `oracle_first/last`, `dense`, `agent`) × instructions (`generic`, `reuse`) via vLLM |
+| `reuse_bench/dense.py` | C2: dense rankings (Qwen3-Embedding-0.6B), precomputed into `data/retrieval/dense_rankings.json` |
+| `reuse_bench/agent.py` | C3: agentic search, the model calls `list_dir` / `grep` / `read_file` on the repository via a vLLM server |
 | `reuse_bench/evaluate.py` | CPU stage: applies each output, runs the repo's tests, checks whether `H` is called |
 | `reuse_bench/summarize.py` | Markdown table per model / condition / instruction |
 | `data/tasks/*.jsonl` | Benchmark tasks (patches against pinned commits) |

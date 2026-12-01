@@ -62,8 +62,8 @@ always shown, so same-module helpers — all 5 pilot tasks — leaked into every
 |----|-----------|----------------------------|-------------|
 | C0 | `none` | Base context only | Baseline |
 | C1 | `bm25` | Base + top-k BM25 snippets from the whole repo (target function excluded) | "Better Call Grep" (arXiv 2601.23254) |
-| C2 | — (todo) | Base + top-k dense-retrieval snippets | CodeRAG (EMNLP 2025), CoRet (ACL 2025 short) |
-| C3 | — (todo) | Agentic search → read → patch loop; log tool calls | Think-Search-Patch (EMNLP 2025 Industry) |
+| C2 | `dense` | Base + top-k snippets ranked by Qwen3-Embedding-0.6B (same corpus and query as C1) | CodeRAG (EMNLP 2025), CoRet (ACL 2025 short) |
+| C3 | `agent` | Base + tool calls (`list_dir`, `grep`, `read_file`, at most 12) on the repository, then the answer; every call logged | Think-Search-Patch (EMNLP 2025 Industry) |
 | C4 | `oracle` | Base + helper among k−1 BM25 distractors (same budget as C1, seeded position) | Upper bound for retrieval |
 | Cf | `file` | Whole module (realistic IDE-like view) | Reference |
 | C4f / C4l | `oracle_first` / `oracle_last` | Same snippets as C4, helper at rank 1 / rank k (position ablation, opt-in) | Lost-in-the-middle check |
@@ -71,6 +71,30 @@ always shown, so same-module helpers — all 5 pilot tasks — leaked into every
 Instruction variants (crossed with every condition), following CodeIF (ACL 2025 Industry):
 - **I-generic:** "Refactor this function to reduce duplication."
 - **I-reuse:** "Refactor this function; prefer existing project functions over new code."
+
+### C2 and C3 (added 2026-12-01)
+
+**C2 `dense`.** `reuse_bench/dense.py` embeds every repository function (the BM25 corpus, target
+excluded) and the mutated target function as the query, with Qwen3-Embedding-0.6B (last-token pooling,
+query instruction "Given a Python function, retrieve relevant code from the same repository", which does
+not mention reuse). Rankings are computed once and committed (`data/retrieval/dense_rankings.json`), so
+generation needs no embedding model and every model sees the same snippets. Retrieval quality on the 129
+tasks, same corpus as BM25: dense recall@5 70/129 (54%), MRR@5 0.37, against BM25 98/129 (76%), MRR@5 0.58.
+The helper is in the top 5 of both for 67 tasks, of BM25 only for 31 and of dense only for 3. Checks:
+fp32 gives the same top 5 for 124 tasks; a task-specific query instruction gives 72/129, no instruction
+69/129. Likely reason: the inlined code is a near-verbatim copy of the helper, which favours lexical
+matching.
+
+**C3 `agent`.** The model starts from the `none` prompt plus a note about the tools. It runs behind a
+vLLM OpenAI-compatible server with native tool calling (`./run.sh agent` starts and stops it), at most 12
+tool calls per task, then a reply without a tool call, evaluated like every other condition. The tools
+read a view of the repository in which the target file is the mutated one, so the original target cannot
+be found (other call sites of the helper stay visible, as in `file`). Tool results are capped at 6,000
+characters (grep 40 matches, read_file 150 lines). If the conversation outgrows the context window (20,480
+tokens), tool results are shortened and the final answer is requested once (`context_trimmed`).
+*In context* = a grep result showed the helper's definition line or read_file covered it. Extra funnel
+columns: no tool call → never saw the helper's name → saw the name but not the definition → ignored →
+broken → success. Run on the two 2025–26 models only; thinking stays off; temperature 0.
 
 ## 5. Models
 
