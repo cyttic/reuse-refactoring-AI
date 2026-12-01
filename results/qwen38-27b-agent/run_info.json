@@ -1,0 +1,8 @@
+{
+  "run": "qwen38-27b-agent",
+  "model": "RedHatAI/Qwen3.8-27B-INT4",
+  "extra_args": "--backend agent --conditions agent --server-url http://127.0.0.1:8011/v1 --served-model-name agent --workers 4 --no-thinking",
+  "gpu": "NVIDIA RTX A5000, 24564 MiB",
+  "code_commit": "a7cb3046b977187ee317bd9bda7d6073477b23e4",
+  "started": "2026-12-01 22:23:06"
+}
