@@ -6,6 +6,8 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | deepseek-coder-6.7b-instruct | bm25 | generic | 129 | 91% (117/129) | 57% (74/129) | 69% (89/129) | 45% (58/129) | 33% (42/129) | 33% (42/129) | 19% (25/129) | 30% (39/129) | 1% (1/129) |
 | deepseek-coder-6.7b-instruct | bm25 | reuse | 129 | 97% (125/129) | 55% (71/129) | 72% (93/129) | 45% (58/129) | 47% (60/129) | 47% (61/129) | 24% (31/129) | 36% (46/129) | 2% (3/129) |
+| deepseek-coder-6.7b-instruct | dense | generic | 129 | 93% (120/129) | 60% (78/129) | 74% (96/129) | 48% (62/129) | 22% (28/129) | 22% (28/129) | 11% (14/129) | 36% (47/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | dense | reuse | 129 | 92% (119/129) | 56% (72/129) | 72% (93/129) | 42% (54/129) | 31% (40/129) | 33% (42/129) | 16% (20/129) | 34% (44/129) | 2% (2/129) |
 | deepseek-coder-6.7b-instruct | file | generic | 129 | 84% (108/129) | 65% (84/129) | 53% (68/129) | 47% (60/129) | 18% (23/129) | 19% (25/129) | 9% (12/129) | 16% (20/129) | 1% (1/129) |
 | deepseek-coder-6.7b-instruct | file | reuse | 129 | 84% (108/129) | 63% (81/129) | 53% (69/129) | 43% (55/129) | 19% (24/129) | 21% (27/129) | 10% (13/129) | 18% (23/129) | 1% (1/129) |
 | deepseek-coder-6.7b-instruct | none | generic | 129 | 88% (114/129) | 45% (58/129) | 63% (81/129) | 36% (46/129) | 4% (5/129) | 4% (5/129) | 0% (0/129) | 48% (62/129) | 1% (1/129) |
@@ -26,6 +28,8 @@ Stages: helper in context → helper called (given in context) → tests pass (g
 |---|---|---|---|---|---|---|---|---|---|---|
 | deepseek-coder-6.7b-instruct | bm25 | generic | 76% (98/129) | 39% (38/98) | 66% (25/38) | 31 | 60 | 0 | 13 | 4 |
 | deepseek-coder-6.7b-instruct | bm25 | reuse | 76% (98/129) | 58% (57/98) | 63% (36/57) | 31 | 41 | 1 | 21 | 3 |
+| deepseek-coder-6.7b-instruct | dense | generic | 54% (70/129) | 30% (21/70) | 76% (16/21) | 59 | 49 | 0 | 5 | 7 |
+| deepseek-coder-6.7b-instruct | dense | reuse | 54% (70/129) | 44% (31/70) | 71% (22/31) | 59 | 39 | 0 | 9 | 9 |
 | deepseek-coder-6.7b-instruct | file | generic | 62% (80/129) | 28% (22/80) | 86% (19/22) | 49 | 58 | 1 | 3 | 1 |
 | deepseek-coder-6.7b-instruct | file | reuse | 62% (80/129) | 28% (22/80) | 91% (20/22) | 49 | 58 | 1 | 2 | 2 |
 | deepseek-coder-6.7b-instruct | none | generic | 0% (0/129) | – | – | 129 | 0 | 0 | 0 | 5 |
@@ -38,9 +42,11 @@ Stages: helper in context → helper called (given in context) → tests pass (g
 | deepseek-coder-6.7b-instruct | oracle_last | reuse | 100% (129/129) | 43% (55/129) | 71% (39/55) | 0 | 74 | 1 | 16 | 0 |
 
 
-## Retrieval of the helper (BM25)
+## Retrieval of the helper (BM25 and dense, top k)
 
 | model | condition | instruction | n | recall@k | MRR |
 |---|---|---|---|---|---|
 | deepseek-coder-6.7b-instruct | bm25 | generic | 129 | 76% (98/129) | 0.58 |
 | deepseek-coder-6.7b-instruct | bm25 | reuse | 129 | 76% (98/129) | 0.58 |
+| deepseek-coder-6.7b-instruct | dense | generic | 129 | 54% (70/129) | 0.37 |
+| deepseek-coder-6.7b-instruct | dense | reuse | 129 | 54% (70/129) | 0.37 |
