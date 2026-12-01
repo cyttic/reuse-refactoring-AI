@@ -1,0 +1,60 @@
+=== 2026-12-01 21:37:16 starting 'agent-smoke-qwen38' (code d57041d)
+vLLM server started (pid 108720, log results/agent-smoke-qwen38/server.log); waiting until it is ready ...
+server ready
+Already up to date.
+boltons: 4e5faa3
+cachetools: 6f23e2a
+click: 2247b35
+mistune: f7ec702
+parso: b26da16
+pycparser: 3ec766b
+pyflakes: f0a8b98
+pygments: 156d85f
+python-tabulate: 268615a
+sqlparse: 60cdc64
+tomlkit: eddd27e
+toolz: 451af60
+2 tasks, 4 prompts to generate (0 already done)
+  1/4 generic calls= 3 def_found=True    44s boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  2/4 reuse   calls= 2 def_found=True    46s boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  3/4 reuse   calls= 3 def_found=True    47s boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  4/4 generic calls= 2 def_found=True    53s boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+boltons: evaluating 4 generations
+  pass reuse=True  agent  generic boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=True  agent  reuse   boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  pass reuse=True  agent  reuse   boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=True  agent  generic boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+## Overall
+
+*compliant*: signature kept and no existing code redefined (violations are dropped before testing); *valid*: tests pass and compliant; *reuses any*: calls the target helper or another repository function the input did not call (check these by hand).
+
+| model | condition | instruction | n | applied | tests pass | compliant | valid | reuses helper | reuses any | valid & reuses helper | defines new helper | hallucinated import |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.8-27B-INT4 | agent | generic | 2 | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 0% (0/2) | 0% (0/2) |
+| Qwen3.8-27B-INT4 | agent | reuse | 2 | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 0% (0/2) | 0% (0/2) |
+
+
+## Reuse funnel
+
+Stages: helper in context → helper called (given in context) → tests pass (given called). Loss columns count tasks lost at each stage; the last column counts reuse without the helper in context (e.g. from training data).
+
+| model | condition | instruction | helper in context | called (of in context) | pass (of called) | lost: not in context | lost: ignored | …of which reused another fn | lost: broken | called without context |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.8-27B-INT4 | agent | generic | 100% (2/2) | 100% (2/2) | 100% (2/2) | 0 | 0 | 0 | 0 | 0 |
+| Qwen3.8-27B-INT4 | agent | reuse | 100% (2/2) | 100% (2/2) | 100% (2/2) | 0 | 0 | 0 | 0 | 0 |
+
+
+## Agentic search (condition agent)
+
+The helper counts as in context once a grep result showed its definition line or read_file covered it. Loss columns split the funnel's *not in context* stage by how far the search got, and sum to n with *success*.
+
+| model | condition | instruction | n | tool calls (mean) | budget used up | context limit hit | saw definition | read whole helper | lost: no tool call | lost: never saw name | lost: saw name, not definition | lost: ignored | lost: broken | success | called without seeing definition |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.8-27B-INT4 | agent | generic | 2 | 2.5 | 0% (0/2) | 0% (0/2) | 100% (2/2) | 100% (2/2) | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| Qwen3.8-27B-INT4 | agent | reuse | 2 | 2.5 | 0% (0/2) | 0% (0/2) | 100% (2/2) | 100% (2/2) | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+
+Created autostash: 7e254ae
+Applied autostash.
+pushed results/agent-smoke-qwen38
+experiment 'agent-smoke-qwen38' done
+=== 2026-12-01 21:38:54 stopped with exit code 0

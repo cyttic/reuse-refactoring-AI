@@ -1,0 +1,8 @@
+  dense-qwen7b: ok (52 min)
+  dense-deepseek: ok (75 min)
+  dense-qwen3coder: ok (24 min)
+  dense-qwen38: ok (34 min)
+  agent-smoke-qwen3coder: ok (2 min)
+  agent-smoke-qwen38: ok (2 min)
+  agent-qwen3coder: ok (43 min)
+  agent-qwen38: ok (105 min)

@@ -1,0 +1,60 @@
+=== 2026-12-01 21:35:06 starting 'agent-smoke-qwen3coder' (code 6ad8459)
+vLLM server started (pid 108264, log results/agent-smoke-qwen3coder/server.log); waiting until it is ready ...
+server ready
+Already up to date.
+boltons: 4e5faa3
+cachetools: 6f23e2a
+click: 2247b35
+mistune: f7ec702
+parso: b26da16
+pycparser: 3ec766b
+pyflakes: f0a8b98
+pygments: 156d85f
+python-tabulate: 268615a
+sqlparse: 60cdc64
+tomlkit: eddd27e
+toolz: 451af60
+2 tasks, 4 prompts to generate (0 already done)
+  1/4 reuse   calls= 7 def_found=True     9s boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  2/4 generic calls= 4 def_found=True    10s boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  3/4 generic calls= 5 def_found=True    11s boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  4/4 reuse   calls= 4 def_found=True    11s boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+boltons: evaluating 4 generations
+  pass reuse=True  agent  reuse   boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=False agent  generic boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  pass reuse=False agent  generic boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=False agent  reuse   boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+## Overall
+
+*compliant*: signature kept and no existing code redefined (violations are dropped before testing); *valid*: tests pass and compliant; *reuses any*: calls the target helper or another repository function the input did not call (check these by hand).
+
+| model | condition | instruction | n | applied | tests pass | compliant | valid | reuses helper | reuses any | valid & reuses helper | defines new helper | hallucinated import |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | generic | 2 | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 0% (0/2) | 0% (0/2) | 0% (0/2) | 0% (0/2) | 0% (0/2) |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | reuse | 2 | 100% (2/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 50% (1/2) | 50% (1/2) | 50% (1/2) | 50% (1/2) | 0% (0/2) |
+
+
+## Reuse funnel
+
+Stages: helper in context → helper called (given in context) → tests pass (given called). Loss columns count tasks lost at each stage; the last column counts reuse without the helper in context (e.g. from training data).
+
+| model | condition | instruction | helper in context | called (of in context) | pass (of called) | lost: not in context | lost: ignored | …of which reused another fn | lost: broken | called without context |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | generic | 100% (2/2) | 0% (0/2) | – | 0 | 2 | 0 | 0 | 0 |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | reuse | 100% (2/2) | 50% (1/2) | 100% (1/1) | 0 | 1 | 0 | 0 | 0 |
+
+
+## Agentic search (condition agent)
+
+The helper counts as in context once a grep result showed its definition line or read_file covered it. Loss columns split the funnel's *not in context* stage by how far the search got, and sum to n with *success*.
+
+| model | condition | instruction | n | tool calls (mean) | budget used up | context limit hit | saw definition | read whole helper | lost: no tool call | lost: never saw name | lost: saw name, not definition | lost: ignored | lost: broken | success | called without seeing definition |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | generic | 2 | 4.5 | 0% (0/2) | 0% (0/2) | 100% (2/2) | 100% (2/2) | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | reuse | 2 | 5.5 | 0% (0/2) | 0% (0/2) | 100% (2/2) | 100% (2/2) | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+
+Created autostash: de9157d
+Applied autostash.
+pushed results/agent-smoke-qwen3coder
+experiment 'agent-smoke-qwen3coder' done
+=== 2026-12-01 21:37:03 stopped with exit code 0

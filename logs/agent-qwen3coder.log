@@ -1,0 +1,579 @@
+=== 2026-12-01 21:39:26 starting 'agent-qwen3coder' (code 99dab19)
+vLLM server started (pid 109071, log results/qwen3coder30b-agent/server.log); waiting until it is ready ...
+server ready
+Already up to date.
+boltons: 4e5faa3
+cachetools: 6f23e2a
+click: 2247b35
+mistune: f7ec702
+parso: b26da16
+pycparser: 3ec766b
+pyflakes: f0a8b98
+pygments: 156d85f
+python-tabulate: 268615a
+sqlparse: 60cdc64
+tomlkit: eddd27e
+toolz: 451af60
+129 tasks, 258 prompts to generate (0 already done)
+  1/258 reuse   calls= 6 def_found=True    10s boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  2/258 generic calls= 4 def_found=True    10s boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  3/258 generic calls= 8 def_found=True    11s boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  4/258 reuse   calls= 5 def_found=True    12s boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  5/258 reuse   calls= 5 def_found=True    10s boltons::boltons.cacheutils.LRI.popitem::boltons.cacheutils.LRI._remove_from_ll
+  6/258 generic calls= 7 def_found=False   11s boltons::boltons.fileutils.AtomicSaver.__enter__::boltons.fileutils.AtomicSaver.setup
+  7/258 generic calls= 6 def_found=True    13s boltons::boltons.cacheutils.LRI.popitem::boltons.cacheutils.LRI._remove_from_ll
+  8/258 reuse   calls= 9 def_found=True    13s boltons::boltons.fileutils.AtomicSaver.__enter__::boltons.fileutils.AtomicSaver.setup
+  9/258 generic calls= 5 def_found=True    10s boltons::boltons.formatutils.BaseFormatField.__init__::boltons.formatutils.BaseFormatField.set_fname
+  10/258 reuse   calls= 7 def_found=True     9s boltons::boltons.formatutils.tokenize_format_str::boltons.formatutils.infer_positional_format_args
+  11/258 generic calls= 7 def_found=True    12s boltons::boltons.formatutils.tokenize_format_str::boltons.formatutils.infer_positional_format_args
+  12/258 reuse   calls= 6 def_found=True    15s boltons::boltons.formatutils.BaseFormatField.__init__::boltons.formatutils.BaseFormatField.set_fname
+  13/258 generic calls= 4 def_found=True     6s boltons::boltons.ioutils.SpooledIOBase.flush::boltons.ioutils.SpooledIOBase._checkClosed
+  14/258 generic calls= 6 def_found=True    11s boltons::boltons.ioutils.SpooledIOBase.buf::boltons.ioutils.SpooledIOBase.getvalue
+  15/258 reuse   calls= 6 def_found=True     9s boltons::boltons.ioutils.SpooledIOBase.flush::boltons.ioutils.SpooledIOBase._checkClosed
+  16/258 reuse   calls= 4 def_found=True     7s boltons::boltons.ioutils.SpooledIOBase.isatty::boltons.ioutils.SpooledIOBase._checkClosed
+  17/258 generic calls= 6 def_found=True     8s boltons::boltons.ioutils.SpooledIOBase.isatty::boltons.ioutils.SpooledIOBase._checkClosed
+  18/258 generic calls= 3 def_found=True     6s boltons::boltons.ioutils.SpooledIOBase.writelines::boltons.ioutils.SpooledIOBase._checkClosed
+  19/258 reuse   calls= 6 def_found=True    18s boltons::boltons.ioutils.SpooledIOBase.buf::boltons.ioutils.SpooledIOBase.getvalue
+  20/258 reuse   calls= 4 def_found=True     7s boltons::boltons.ioutils.SpooledIOBase.writelines::boltons.ioutils.SpooledIOBase._checkClosed
+  21/258 generic calls= 7 def_found=True    13s boltons::boltons.strutils.pluralize::boltons.strutils._match_case
+  22/258 reuse   calls= 7 def_found=False   16s boltons::boltons.iterutils.chunked_iter::boltons.iterutils._validate_positive_int
+  23/258 generic calls= 4 def_found=False   20s boltons::boltons.iterutils.chunked_iter::boltons.iterutils._validate_positive_int
+  24/258 reuse   calls= 8 def_found=True    15s boltons::boltons.strutils.pluralize::boltons.strutils._match_case
+  25/258 generic calls= 8 def_found=True    16s cachetools::cachetools.TLRUCache.__getitem__::cachetools.TLRUCache.__getitem
+  26/258 generic calls= 5 def_found=True    14s cachetools::cachetools.TTLCache.__getitem__::cachetools.TTLCache.__getlink
+  27/258 reuse   calls= 7 def_found=True    20s cachetools::cachetools.TLRUCache.__getitem__::cachetools.TLRUCache.__getitem
+  28/258 generic calls= 5 def_found=True    12s cachetools::cachetools.TTLCache.__setitem__::cachetools.TTLCache.__getlink
+  29/258 generic calls= 7 def_found=True     9s cachetools::cachetools._descriptor._ClassMethodDescriptor.__call__::cachetools._descriptor._warn_classmethod
+  30/258 reuse   calls= 8 def_found=True    15s cachetools::cachetools.TTLCache.__setitem__::cachetools.TTLCache.__getlink
+  31/258 reuse   calls= 6 def_found=True     9s cachetools::cachetools._descriptor._ClassMethodDescriptor.__call__::cachetools._descriptor._warn_classmethod
+  32/258 generic calls= 5 def_found=True     8s cachetools::cachetools._descriptor._ClassMethodDescriptor.cache_clear::cachetools._descriptor._warn_classmethod
+  33/258 reuse   calls= 6 def_found=True     7s cachetools::cachetools._descriptor._ClassMethodDescriptor.cache_clear::cachetools._descriptor._warn_classmethod
+  34/258 reuse   calls= 6 def_found=True    36s cachetools::cachetools.TTLCache.__getitem__::cachetools.TTLCache.__getlink
+  35/258 generic calls= 5 def_found=True    16s cachetools::cachetools._descriptor._MethodDescriptor.__get__::cachetools._descriptor._MethodDescriptor.__get_unbound
+  36/258 reuse   calls= 7 def_found=True    10s click::click._compat._stream_is_misconfigured::click._compat.is_ascii_encoding
+  37/258 reuse   calls= 7 def_found=True    16s cachetools::cachetools._descriptor._MethodDescriptor.__get__::cachetools._descriptor._MethodDescriptor.__get_unbound
+  38/258 generic calls= 4 def_found=False    8s click::click._termui_impl._PagerWriter.write::click._compat.strip_ansi
+  39/258 generic calls= 8 def_found=True    15s click::click._termui_impl.ProgressBar.generator::click._termui_impl.ProgressBar.update
+  40/258 generic calls= 5 def_found=True    36s click::click._compat._stream_is_misconfigured::click._compat.is_ascii_encoding
+  41/258 reuse   calls= 8 def_found=True    24s click::click._termui_impl.ProgressBar.generator::click._termui_impl.ProgressBar.update
+  42/258 reuse   calls= 6 def_found=True    15s click::click._termui_impl._PagerWriter.write::click._compat.strip_ansi
+  43/258 generic calls=10 def_found=False   13s click::click.core.Command.format_help::click.core.Command.format_usage
+  44/258 generic calls= 6 def_found=False    9s click::click.core.Context.__exit__::click.core.Context._close_with_exception_info
+  45/258 reuse   calls=10 def_found=True    15s click::click.core.Command.format_help::click.core.Command.format_usage
+  46/258 generic calls=11 def_found=False   16s click::click.core.Command.get_usage::click.core.Command.format_usage
+  47/258 reuse   calls=12 def_found=False   18s click::click.core.Command.get_usage::click.core.Command.format_usage
+  48/258 reuse   calls= 9 def_found=False   14s click::click.core.Context.__exit__::click.core.Context._close_with_exception_info
+  49/258 generic calls=11 def_found=True    16s click::click.core.Context.close::click.core.Context._close_with_exception_info
+  50/258 reuse   calls=12 def_found=True    20s click::click.core.Context.close::click.core.Context._close_with_exception_info
+  51/258 generic calls= 5 def_found=True    12s click::click.parser._OptionParser.parse_args::click.parser._OptionParser._process_args_for_args
+  52/258 reuse   calls= 7 def_found=True    13s click::click.parser._OptionParser.parse_args::click.parser._OptionParser._process_args_for_args
+  53/258 generic calls= 7 def_found=True    12s click::click.shell_completion.ShellComplete.complete::click.shell_completion.ShellComplete.get_completions
+  54/258 reuse   calls= 9 def_found=False   12s click::click.shell_completion.ShellComplete.complete::click.shell_completion.ShellComplete.get_completions
+  55/258 generic calls= 5 def_found=False   10s click::click.termui._readline_prompt::click._compat.strip_ansi
+  56/258 generic calls= 5 def_found=True    50s click::click.formatting.HelpFormatter.write_dl::click.formatting.measure_table
+  57/258 reuse   calls= 7 def_found=False   11s click::click.termui._readline_prompt::click._compat.strip_ansi
+  58/258 generic calls= 7 def_found=False   10s click::click.termui.unstyle::click._compat.strip_ansi
+  59/258 reuse   calls= 5 def_found=True    49s click::click.formatting.HelpFormatter.write_dl::click.formatting.measure_table
+  60/258 reuse   calls= 5 def_found=True    10s click::click.termui.unstyle::click._compat.strip_ansi
+  61/258 generic calls= 3 def_found=False   16s mistune::mistune.block_parser.BlockParser.parse_fenced_code::mistune.helpers.unescape_char
+  62/258 reuse   calls= 6 def_found=False   18s mistune::mistune.block_parser.BlockParser.parse_fenced_code::mistune.helpers.unescape_char
+  63/258 generic calls= 5 def_found=False   16s mistune::mistune.block_parser.BlockParser.parse_ref_link::mistune.util.unikey
+  64/258 reuse   calls= 6 def_found=False   21s mistune::mistune.block_parser.BlockParser.parse_ref_link::mistune.util.unikey
+  65/258 generic calls= 6 def_found=False   15s mistune::mistune.inline_parser.InlineParser.finalize_tokens::mistune._inline.emphasis.finalize_emphasis_tokens
+  66/258 reuse   calls= 6 def_found=True    15s mistune::mistune.inline_parser.InlineParser.finalize_tokens::mistune._inline.emphasis.finalize_emphasis_tokens
+  67/258 generic calls= 6 def_found=True    15s mistune::mistune.inline_parser.InlineParser.parse_escape::mistune.helpers.unescape_char
+  68/258 generic calls= 9 def_found=False   12s mistune::mistune.list_parser._build_list_item_source::mistune.util.strip_end
+  69/258 reuse   calls= 8 def_found=True    16s mistune::mistune.inline_parser.InlineParser.parse_escape::mistune.helpers.unescape_char
+  70/258 generic calls= 4 def_found=False   11s mistune::mistune.plugins.footnotes.parse_inline_footnote::mistune.util.unikey
+  71/258 reuse   calls=10 def_found=False   14s mistune::mistune.list_parser._build_list_item_source::mistune.util.strip_end
+  72/258 reuse   calls= 4 def_found=True    11s mistune::mistune.plugins.footnotes.parse_inline_footnote::mistune.util.unikey
+  73/258 generic calls= 3 def_found=False    8s mistune::mistune.plugins.footnotes.parse_ref_footnote::mistune.util.unikey
+  74/258 reuse   calls= 4 def_found=True     8s mistune::mistune.plugins.footnotes.parse_ref_footnote::mistune.util.unikey
+  75/258 generic calls= 4 def_found=False    7s mistune::mistune.renderers.html.HTMLRenderer.block_code::mistune.util.safe_entity
+  76/258 reuse   calls= 7 def_found=True     8s mistune::mistune.renderers.html.HTMLRenderer.block_code::mistune.util.safe_entity
+  77/258 generic calls= 3 def_found=False    9s mistune::mistune.renderers.html.HTMLRenderer.escape_attribute::mistune.util.safe_entity
+  78/258 generic calls= 3 def_found=False    7s mistune::mistune.renderers.html.HTMLRenderer.escape_raw::mistune.util.escape
+  79/258 reuse   calls= 6 def_found=True    12s mistune::mistune.renderers.html.HTMLRenderer.escape_attribute::mistune.util.safe_entity
+  80/258 reuse   calls= 3 def_found=True     7s mistune::mistune.renderers.html.HTMLRenderer.escape_raw::mistune.util.escape
+  81/258 reuse   calls= 4 def_found=True     6s mistune::mistune.renderers.html.HTMLRenderer.text::mistune.util.escape
+  82/258 generic calls= 3 def_found=True     7s mistune::mistune.renderers.html.HTMLRenderer.text::mistune.util.escape
+  83/258 generic calls= 6 def_found=True    13s mistune::mistune.renderers.markdown.MarkdownRenderer.list::mistune.renderers._list.render_list
+  84/258 generic calls= 6 def_found=False   16s mistune::mistune.renderers.markdown.MarkdownRenderer.__call__::mistune.util.strip_end
+  85/258 reuse   calls=11 def_found=True    16s mistune::mistune.renderers.markdown.MarkdownRenderer.__call__::mistune.util.strip_end
+  86/258 reuse   calls= 8 def_found=True    16s mistune::mistune.renderers.markdown.MarkdownRenderer.list::mistune.renderers._list.render_list
+  87/258 generic calls= 4 def_found=False    9s mistune::mistune.renderers.rst.RSTRenderer.__call__::mistune.util.strip_end
+  88/258 generic calls= 5 def_found=True     8s mistune::mistune.renderers.rst.RSTRenderer.list::mistune.renderers._list.render_list
+  89/258 reuse   calls= 8 def_found=False   11s mistune::mistune.renderers.rst.RSTRenderer.__call__::mistune.util.strip_end
+  90/258 generic calls= 4 def_found=True     9s parso::parso.cache._remove_cache_and_update_lock::parso.cache._get_cache_clear_lock_path
+  91/258 reuse   calls= 4 def_found=True    14s mistune::mistune.renderers.rst.RSTRenderer.list::mistune.renderers._list.render_list
+  92/258 reuse   calls= 5 def_found=True    10s parso::parso.cache._remove_cache_and_update_lock::parso.cache._get_cache_clear_lock_path
+  93/258 generic calls= 4 def_found=False   11s parso::parso.grammar.load_grammar::parso.utils.parse_version_string
+  94/258 reuse   calls= 6 def_found=True    12s parso::parso.cache.try_to_save_module::parso.cache._set_cache_item
+  95/258 reuse   calls= 5 def_found=False   13s parso::parso.grammar.load_grammar::parso.utils.parse_version_string
+  96/258 generic calls= 4 def_found=True    23s parso::parso.cache.try_to_save_module::parso.cache._set_cache_item
+  97/258 generic calls= 4 def_found=True     8s parso::parso.normalizer.Normalizer.visit_leaf::parso.normalizer.Normalizer._check_type_rules
+  98/258 reuse   calls= 5 def_found=True    11s parso::parso.normalizer.Normalizer.visit_leaf::parso.normalizer.Normalizer._check_type_rules
+  99/258 generic calls= 6 def_found=True     9s parso::parso.pgen2.grammar_parser.GrammarParser._parse_atom::parso.pgen2.grammar_parser.GrammarParser._expect
+  100/258 reuse   calls= 6 def_found=True    11s parso::parso.parser.BaseParser._add_token::parso.parser.BaseParser._pop
+  101/258 generic calls= 4 def_found=True    15s parso::parso.parser.BaseParser._add_token::parso.parser.BaseParser._pop
+  102/258 reuse   calls= 4 def_found=True     7s parso::parso.pgen2.grammar_parser.GrammarParser._parse_atom::parso.pgen2.grammar_parser.GrammarParser._expect
+  103/258 generic calls= 5 def_found=True     9s parso::parso.python.diff._ends_with_newline::parso.python.diff._skip_dedent_error_leaves
+  104/258 reuse   calls= 7 def_found=True    13s parso::parso.python.diff._ends_with_newline::parso.python.diff._skip_dedent_error_leaves
+  105/258 generic calls= 4 def_found=True     7s parso::parso.python.errors._FStringRule._check_format_spec::parso.python.errors._FStringRule._check_fstring_contents
+  106/258 generic calls= 7 def_found=False   20s parso::parso.python.diff.DiffParser._parse::parso.python.diff.DiffParser._try_parse_part
+  107/258 reuse   calls= 4 def_found=True     8s parso::parso.python.errors._FStringRule._check_fstring_expr::parso.python.errors._FStringRule._check_format_spec
+  108/258 reuse   calls= 7 def_found=True    13s parso::parso.python.errors._FStringRule._check_format_spec::parso.python.errors._FStringRule._check_fstring_contents
+  109/258 generic calls= 5 def_found=True    11s parso::parso.python.errors._FStringRule._check_fstring_expr::parso.python.errors._FStringRule._check_format_spec
+  110/258 generic calls= 4 def_found=False   10s parso::parso.utils.parse_version_string::parso.utils._parse_version
+  111/258 generic calls= 6 def_found=False   15s parso::parso.python.pep8.PEP8Normalizer._reset_newlines::parso.python.pep8.PEP8Normalizer._get_wanted_blank_lines_count
+  112/258 reuse   calls= 8 def_found=True    21s parso::parso.python.pep8.PEP8Normalizer._reset_newlines::parso.python.pep8.PEP8Normalizer._get_wanted_blank_lines_count
+  113/258 reuse   calls= 7 def_found=True    50s parso::parso.python.diff.DiffParser._parse::parso.python.diff.DiffParser._try_parse_part
+  114/258 reuse   calls= 8 def_found=True    13s parso::parso.utils.parse_version_string::parso.utils._parse_version
+  115/258 generic calls= 6 def_found=False   17s pycparser::pycparser.c_lexer.CLexer._attribute_arguments::pycparser.c_lexer.CLexer._attribute_token
+  116/258 generic calls= 8 def_found=True    11s pycparser::pycparser.c_parser.CParser._accept::pycparser.c_parser.CParser._peek
+  117/258 reuse   calls=10 def_found=True    13s pycparser::pycparser.c_parser.CParser._accept::pycparser.c_parser.CParser._peek
+  118/258 reuse   calls= 9 def_found=False   20s pycparser::pycparser.c_lexer.CLexer._attribute_arguments::pycparser.c_lexer.CLexer._attribute_token
+  119/258 generic calls= 8 def_found=False   11s pycparser::pycparser.c_parser.CParser._build_parameter_declaration::pycparser.c_parser.CParser._build_type_name
+  120/258 generic calls= 8 def_found=False   10s pycparser::pycparser.c_parser.CParser._parse_atomic_specifier::pycparser.c_parser.CParser._parse_type_name
+  121/258 reuse   calls=12 def_found=False   15s pycparser::pycparser.c_parser.CParser._build_parameter_declaration::pycparser.c_parser.CParser._build_type_name
+  122/258 reuse   calls=10 def_found=False   12s pycparser::pycparser.c_parser.CParser._parse_atomic_specifier::pycparser.c_parser.CParser._parse_type_name
+  123/258 generic calls= 7 def_found=False   13s pycparser::pycparser.c_parser.CParser._parse_attribute_specifier_sequence::pycparser.c_parser.CParser._advance
+  124/258 generic calls= 5 def_found=False    8s pycparser::pycparser.c_parser.CParser._parse_block_item::pycparser.c_parser.CParser._attribute_statement
+  125/258 reuse   calls= 8 def_found=False   12s pycparser::pycparser.c_parser.CParser._parse_attribute_specifier_sequence::pycparser.c_parser.CParser._advance
+  126/258 generic calls= 5 def_found=False    9s pycparser::pycparser.c_parser.CParser._parse_decl_suffixes::pycparser.c_parser.CParser._parse_function_decl
+  127/258 reuse   calls=12 def_found=False   13s pycparser::pycparser.c_parser.CParser._parse_block_item::pycparser.c_parser.CParser._attribute_statement
+  128/258 reuse   calls= 6 def_found=False   10s pycparser::pycparser.c_parser.CParser._parse_decl_suffixes::pycparser.c_parser.CParser._parse_function_decl
+  129/258 generic calls= 6 def_found=True     8s pycparser::pycparser.c_parser.CParser._parse_expression_opt::pycparser.c_parser.CParser._parse_expression
+  130/258 generic calls= 6 def_found=True     9s pycparser::pycparser.c_parser.CParser._parse_identifier_list_opt::pycparser.c_parser.CParser._parse_identifier_list
+  131/258 reuse   calls= 9 def_found=True    12s pycparser::pycparser.c_parser.CParser._parse_expression_opt::pycparser.c_parser.CParser._parse_expression
+  132/258 generic calls= 5 def_found=False    9s pycparser::pycparser.c_parser.CParser._parse_parameter_type_list::pycparser.c_parser.CParser._parse_parameter_list
+  133/258 reuse   calls=11 def_found=True    19s pycparser::pycparser.c_parser.CParser._parse_identifier_list_opt::pycparser.c_parser.CParser._parse_identifier_list
+  134/258 reuse   calls= 6 def_found=True    11s pycparser::pycparser.c_parser.CParser._parse_parameter_type_list::pycparser.c_parser.CParser._parse_parameter_list
+  135/258 generic calls= 5 def_found=False   11s pycparser::pycparser.c_parser.CParser._parse_statement::pycparser.c_parser.CParser._attribute_statement
+  136/258 reuse   calls= 7 def_found=False   13s pycparser::pycparser.c_parser.CParser._parse_statement::pycparser.c_parser.CParser._attribute_statement
+  137/258 generic calls= 7 def_found=False   11s pycparser::pycparser.c_parser.CParser._parse_typeof_specifier::pycparser.c_parser.CParser._advance
+  138/258 reuse   calls= 9 def_found=False   11s pycparser::pycparser.c_parser.CParser._parse_typeof_specifier::pycparser.c_parser.CParser._advance
+  139/258 generic calls= 3 def_found=True    14s pyflakes::pyflakes.api.check::pyflakes.reporter._makeDefaultReporter
+  140/258 reuse   calls= 5 def_found=False   12s pyflakes::pyflakes.api.check::pyflakes.reporter._makeDefaultReporter
+  141/258 generic calls= 2 def_found=False   13s pyflakes::pyflakes.api.checkPath::pyflakes.reporter._makeDefaultReporter
+  142/258 reuse   calls= 5 def_found=True     7s pyflakes::pyflakes.api.main::pyflakes.reporter._makeDefaultReporter
+  143/258 reuse   calls= 9 def_found=True    13s pyflakes::pyflakes.api.checkPath::pyflakes.reporter._makeDefaultReporter
+  144/258 generic calls=10 def_found=False   11s pyflakes::pyflakes.api.main::pyflakes.reporter._makeDefaultReporter
+  145/258 generic calls= 8 def_found=False   10s pyflakes::pyflakes.checker.Checker.CONSTANT::pyflakes.checker.Checker.deferFunction
+  146/258 generic calls= 6 def_found=False   10s pyflakes::pyflakes.checker.Checker.FUNCTIONDEF::pyflakes.checker.Checker.deferFunction
+  147/258 reuse   calls=12 def_found=True    16s pyflakes::pyflakes.checker.Checker.CONSTANT::pyflakes.checker.Checker.deferFunction
+  148/258 reuse   calls=12 def_found=False   15s pyflakes::pyflakes.checker.Checker.FUNCTIONDEF::pyflakes.checker.Checker.deferFunction
+  149/258 generic calls=12 def_found=False   14s pyflakes::pyflakes.checker.Checker.__init__::pyflakes.checker.Checker.handleChildren
+  150/258 reuse   calls=12 def_found=False   16s pyflakes::pyflakes.checker.Checker.__init__::pyflakes.checker.Checker.handleChildren
+  151/258 generic calls=12 def_found=False   14s pyflakes::pyflakes.checker.Checker.handleDoctests::pyflakes.checker.Checker.handleChildren
+  152/258 reuse   calls=11 def_found=False   13s pyflakes::pyflakes.checker.Checker.handleDoctests::pyflakes.checker.Checker.handleChildren
+  153/258 generic calls= 8 def_found=False    9s pyflakes::pyflakes.checker.Checker.handle_annotation_always_deferred::pyflakes.checker.Checker.deferFunction
+  154/258 generic calls= 4 def_found=False    7s pygments::pygments.filters.KeywordCaseFilter.__init__::pygments.util.get_choice_opt
+  155/258 reuse   calls= 5 def_found=True     9s pygments::pygments.filters.KeywordCaseFilter.__init__::pygments.util.get_choice_opt
+  156/258 reuse   calls=10 def_found=False   14s pyflakes::pyflakes.checker.Checker.handle_annotation_always_deferred::pyflakes.checker.Checker.deferFunction
+  157/258 generic calls= 8 def_found=False   17s pygments::pygments.filters.SymbolFilter.__init__::pygments.util.get_choice_opt
+  158/258 generic calls= 4 def_found=True    11s pygments::pygments.formatter._lookup_style::pygments.styles.get_style_by_name
+  159/258 reuse   calls=12 def_found=False   15s pygments::pygments.filters.SymbolFilter.__init__::pygments.util.get_choice_opt
+  160/258 reuse   calls= 6 def_found=True    13s pygments::pygments.formatter._lookup_style::pygments.styles.get_style_by_name
+  161/258 generic calls= 1 def_found=False    7s pygments::pygments.formatters.other.RawTokenFormatter.__init__::pygments.console.colorize
+  162/258 generic calls= 1 def_found=True     5s pygments::pygments.formatters.terminal.TerminalFormatter.format_unencoded::pygments.formatters.terminal.TerminalFormatter._get_color
+  163/258 reuse   calls= 3 def_found=True     7s pygments::pygments.formatters.terminal.TerminalFormatter.format_unencoded::pygments.formatters.terminal.TerminalFormatter._get_color
+  164/258 reuse   calls= 5 def_found=True    10s pygments::pygments.formatters.other.RawTokenFormatter.__init__::pygments.console.colorize
+  165/258 reuse   calls= 4 def_found=True     7s pygments::pygments.formatters.terminal256.EscapeSequence.reset_string::pygments.formatters.terminal256.EscapeSequence.escape
+  166/258 generic calls= 4 def_found=True     9s pygments::pygments.formatters.terminal256.EscapeSequence.reset_string::pygments.formatters.terminal256.EscapeSequence.escape
+  167/258 generic calls= 3 def_found=True    10s pygments::pygments.formatters.terminal256.Terminal256Formatter._color_index::pygments.formatters.terminal256.Terminal256Formatter._closest_color
+  168/258 generic calls= 5 def_found=False    9s pygments::pygments.lexer.words.get::pygments.regexopt.regex_opt
+  169/258 reuse   calls= 6 def_found=False    9s pygments::pygments.lexer.words.get::pygments.regexopt.regex_opt
+  170/258 reuse   calls= 7 def_found=True    13s pygments::pygments.formatters.terminal256.Terminal256Formatter._color_index::pygments.formatters.terminal256.Terminal256Formatter._closest_color
+  171/258 generic calls= 5 def_found=False   10s pygments::pygments.lexers.dotnet.CSharpLexer.__init__::pygments.util.get_choice_opt
+  172/258 generic calls= 6 def_found=True    10s pygments::pygments.lexers.dsls.SnowballLexer.get_tokens_unprocessed::pygments.lexers.dsls.SnowballLexer._reset_stringescapes
+  173/258 reuse   calls= 6 def_found=True    12s pygments::pygments.lexers.dsls.SnowballLexer.get_tokens_unprocessed::pygments.lexers.dsls.SnowballLexer._reset_stringescapes
+  174/258 generic calls= 4 def_found=True     6s pygments::pygments.lexers.robotframework.RowTokenizer._start_table::pygments.lexers.robotframework.normalize
+  175/258 reuse   calls=11 def_found=True    16s pygments::pygments.lexers.dotnet.CSharpLexer.__init__::pygments.util.get_choice_opt
+  176/258 reuse   calls= 3 def_found=True     6s pygments::pygments.lexers.robotframework.RowTokenizer._start_table::pygments.lexers.robotframework.normalize
+  177/258 generic calls= 6 def_found=True     9s pygments::pygments.util.html_doctype_matches::pygments.util.doctype_matches
+  178/258 generic calls= 8 def_found=True    10s python-tabulate::tabulate._align_header::tabulate._padright
+  179/258 reuse   calls= 9 def_found=True    14s pygments::pygments.util.html_doctype_matches::pygments.util.doctype_matches
+  180/258 reuse   calls= 9 def_found=True    13s python-tabulate::tabulate._align_header::tabulate._padright
+  181/258 generic calls= 8 def_found=True    13s python-tabulate::tabulate._append_multiline_row::tabulate._append_basic_row
+  182/258 reuse   calls= 8 def_found=True    14s python-tabulate::tabulate._append_multiline_row::tabulate._append_basic_row
+  183/258 generic calls= 8 def_found=True    20s python-tabulate::tabulate._prepend_row_index::tabulate._reinsert_separating_lines
+  184/258 reuse   calls= 9 def_found=True    20s python-tabulate::tabulate._prepend_row_index::tabulate._reinsert_separating_lines
+  185/258 generic calls= 7 def_found=False   16s python-tabulate::tabulate.tabulate::tabulate._reinsert_separating_lines
+  186/258 generic calls= 4 def_found=False   11s sqlparse::sqlparse.engine.filter_stack.FilterStack.run::sqlparse.lexer.tokenize
+  187/258 generic calls= 6 def_found=True    10s sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.__init__::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  188/258 reuse   calls= 6 def_found=False   14s sqlparse::sqlparse.engine.filter_stack.FilterStack.run::sqlparse.lexer.tokenize
+  189/258 reuse   calls= 4 def_found=True    10s sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.__init__::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  190/258 reuse   calls=12 def_found=False   34s python-tabulate::tabulate.tabulate::tabulate._reinsert_separating_lines
+  191/258 generic calls= 6 def_found=True    19s sqlparse::sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel::sqlparse.engine.statement_splitter.StatementSplitter._handle_closing_keyword
+  192/258 generic calls= 6 def_found=True    13s sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.process::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  193/258 reuse   calls= 5 def_found=True    19s sqlparse::sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel::sqlparse.engine.statement_splitter.StatementSplitter._handle_closing_keyword
+  194/258 generic calls= 4 def_found=False    8s sqlparse::sqlparse.filters.others.SerializerUnicode.process::sqlparse.utils.split_unquoted_newlines
+  195/258 reuse   calls= 5 def_found=True     7s sqlparse::sqlparse.filters.others.SerializerUnicode.process::sqlparse.utils.split_unquoted_newlines
+  196/258 generic calls= 4 def_found=True     8s sqlparse::sqlparse.filters.others.StripWhitespaceFilter.process::sqlparse.filters.others.StripWhitespaceFilter._stripws
+  197/258 reuse   calls= 9 def_found=True    18s sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.process::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  198/258 generic calls= 4 def_found=True     7s sqlparse::sqlparse.lexer.Lexer.default_initialization::sqlparse.lexer.Lexer.clear
+  199/258 reuse   calls= 6 def_found=True    11s sqlparse::sqlparse.filters.others.StripWhitespaceFilter.process::sqlparse.filters.others.StripWhitespaceFilter._stripws
+  200/258 reuse   calls= 4 def_found=True     9s sqlparse::sqlparse.lexer.Lexer.default_initialization::sqlparse.lexer.Lexer.clear
+  201/258 generic calls= 3 def_found=True    10s sqlparse::sqlparse.sql.Token.__repr__::sqlparse.sql.Token._get_repr_value
+  202/258 generic calls= 6 def_found=False   11s sqlparse::sqlparse.sql.TokenList._get_first_name::sqlparse.utils.remove_quotes
+  203/258 reuse   calls= 5 def_found=True    18s sqlparse::sqlparse.sql.Token.__repr__::sqlparse.sql.Token._get_repr_value
+  204/258 generic calls= 8 def_found=True    15s sqlparse::sqlparse.sql.TokenList.token_next::sqlparse.sql.TokenList._token_matching
+  205/258 reuse   calls= 9 def_found=False   21s sqlparse::sqlparse.sql.TokenList._get_first_name::sqlparse.utils.remove_quotes
+  206/258 generic calls= 3 def_found=True    10s sqlparse::sqlparse.sql.TokenList.token_next_by::sqlparse.sql.TokenList._token_matching
+  207/258 reuse   calls=10 def_found=True    16s sqlparse::sqlparse.sql.TokenList.token_next::sqlparse.sql.TokenList._token_matching
+  208/258 generic calls= 7 def_found=True    14s sqlparse::sqlparse.sql.TokenList.token_not_matching::sqlparse.sql.TokenList._token_matching
+  209/258 generic calls= 6 def_found=True    12s tomlkit::tomlkit.api.array::tomlkit.api.value
+  210/258 reuse   calls= 7 def_found=True    15s sqlparse::sqlparse.sql.TokenList.token_not_matching::sqlparse.sql.TokenList._token_matching
+  211/258 generic calls= 4 def_found=True     9s tomlkit::tomlkit.api.load::tomlkit.api.parse
+  212/258 reuse   calls= 7 def_found=True    33s sqlparse::sqlparse.sql.TokenList.token_next_by::sqlparse.sql.TokenList._token_matching
+  213/258 generic calls= 4 def_found=True     8s tomlkit::tomlkit.api.loads::tomlkit.api.parse
+  214/258 reuse   calls= 6 def_found=True    15s tomlkit::tomlkit.api.load::tomlkit.api.parse
+  215/258 reuse   calls=11 def_found=False   22s tomlkit::tomlkit.api.array::tomlkit.api.value
+  216/258 reuse   calls= 5 def_found=True    11s tomlkit::tomlkit.api.loads::tomlkit.api.parse
+  217/258 reuse   calls= 7 def_found=True    12s tomlkit::tomlkit.container.Container.__setitem__::tomlkit.container.Container._replace
+  218/258 generic calls= 7 def_found=False   18s tomlkit::tomlkit.container.Container.__setitem__::tomlkit.container.Container._replace
+  219/258 generic calls= 6 def_found=False    9s tomlkit::tomlkit.container.OutOfOrderTableProxy.__delitem__::tomlkit.container.OutOfOrderTableProxy._remove_table
+  220/258 generic calls= 5 def_found=True    20s tomlkit::tomlkit.container.Container._render_table::tomlkit.container._emits_header
+  221/258 generic calls= 8 def_found=False   12s tomlkit::tomlkit.items.Array.__init__::tomlkit.items.Array._reindex
+  222/258 reuse   calls=12 def_found=False   16s tomlkit::tomlkit.items.Array.__init__::tomlkit.items.Array._reindex
+  223/258 reuse   calls=10 def_found=True    22s tomlkit::tomlkit.container.OutOfOrderTableProxy.__delitem__::tomlkit.container.OutOfOrderTableProxy._remove_table
+  224/258 reuse   calls= 7 def_found=True    45s tomlkit::tomlkit.container.Container._render_table::tomlkit.container._emits_header
+  225/258 generic calls= 9 def_found=False   15s tomlkit::tomlkit.items.InlineTable.append::tomlkit.items.InlineTable._validate_child
+  226/258 generic calls=11 def_found=False   27s tomlkit::tomlkit.items.Array.insert::tomlkit.items.Array._reindex
+  227/258 generic calls= 5 def_found=False   10s tomlkit::tomlkit.items.Time._new::tomlkit.items._format_time
+  228/258 reuse   calls= 8 def_found=True    12s tomlkit::tomlkit.items.Time._new::tomlkit.items._format_time
+  229/258 generic calls= 8 def_found=False   16s tomlkit::tomlkit.parser.Parser._parse_key_value::tomlkit.parser.Parser._parse_key
+  230/258 reuse   calls=12 def_found=True    32s tomlkit::tomlkit.items.InlineTable.append::tomlkit.items.InlineTable._validate_child
+  231/258 reuse   calls=11 def_found=True    51s tomlkit::tomlkit.items.Array.insert::tomlkit.items.Array._reindex
+  232/258 generic calls= 8 def_found=False   11s toolz::toolz._signatures.check_keywords::toolz.functoolz.has_keywords
+  233/258 generic calls= 9 def_found=False   28s tomlkit::tomlkit.parser.Parser._parse_value::tomlkit.parser.Parser._parse_basic_string
+  234/258 reuse   calls= 8 def_found=True    38s tomlkit::tomlkit.parser.Parser._parse_key_value::tomlkit.parser.Parser._parse_key
+  235/258 reuse   calls=10 def_found=False   16s toolz::toolz._signatures.check_keywords::toolz.functoolz.has_keywords
+  236/258 reuse   calls=11 def_found=True    38s tomlkit::tomlkit.parser.Parser._parse_value::tomlkit.parser.Parser._parse_basic_string
+  237/258 generic calls=11 def_found=False   17s toolz::toolz._signatures.check_partial::toolz.functoolz.is_partial_args
+  238/258 reuse   calls= 8 def_found=False   16s toolz::toolz._signatures.check_partial::toolz.functoolz.is_partial_args
+  239/258 generic calls=10 def_found=False   16s toolz::toolz._signatures.check_required_args::toolz.functoolz.num_required_args
+  240/258 generic calls= 9 def_found=False   13s toolz::toolz._signatures.check_varargs::toolz.functoolz.has_varargs
+  241/258 reuse   calls=10 def_found=False   20s toolz::toolz._signatures.check_varargs::toolz.functoolz.has_varargs
+  242/258 reuse   calls= 9 def_found=False   24s toolz::toolz._signatures.check_required_args::toolz.functoolz.num_required_args
+  243/258 generic calls=10 def_found=False   21s toolz::toolz._signatures.expand_sig::toolz._signatures.num_pos_args
+  244/258 generic calls= 3 def_found=True    12s toolz::toolz.dicttoolz.dissoc::toolz.dicttoolz._get_factory
+  245/258 reuse   calls= 7 def_found=True    15s toolz::toolz.dicttoolz.dissoc::toolz.dicttoolz._get_factory
+  246/258 reuse   calls=11 def_found=True    27s toolz::toolz._signatures.expand_sig::toolz._signatures.num_pos_args
+  247/258 generic calls= 4 def_found=True    20s toolz::toolz.dicttoolz.merge::toolz.dicttoolz._get_factory
+  248/258 reuse   calls= 6 def_found=True    17s toolz::toolz.dicttoolz.merge::toolz.dicttoolz._get_factory
+  249/258 generic calls= 8 def_found=True    16s toolz::toolz.dicttoolz.merge_with::toolz.dicttoolz._get_factory
+  250/258 reuse   calls= 7 def_found=True    15s toolz::toolz.dicttoolz.merge_with::toolz.dicttoolz._get_factory
+  251/258 generic calls= 6 def_found=True    10s toolz::toolz.itertoolz.concatv::toolz.itertoolz.concat
+  252/258 reuse   calls= 6 def_found=True    11s toolz::toolz.itertoolz.concatv::toolz.itertoolz.concat
+  253/258 reuse   calls= 6 def_found=False    8s toolz::toolz.itertoolz.interpose::toolz.itertoolz.concat
+  254/258 generic calls= 4 def_found=False    8s toolz::toolz.itertoolz.mapcat::toolz.itertoolz.concat
+  255/258 generic calls= 6 def_found=False   16s toolz::toolz.itertoolz.interpose::toolz.itertoolz.concat
+  256/258 generic calls= 4 def_found=False    6s toolz::toolz.recipes.countby::toolz.itertoolz.frequencies
+  257/258 reuse   calls= 5 def_found=False    7s toolz::toolz.recipes.countby::toolz.itertoolz.frequencies
+  258/258 reuse   calls=10 def_found=True    13s toolz::toolz.itertoolz.mapcat::toolz.itertoolz.concat
+boltons: evaluating 24 generations
+  pass reuse=True  agent  reuse   boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=False agent  generic boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  pass reuse=False agent  generic boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=True  agent  reuse   boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  pass reuse=True  agent  reuse   boltons::boltons.cacheutils.LRI.popitem::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=False agent  generic boltons::boltons.fileutils.AtomicSaver.__enter__::boltons.fileutils.AtomicSaver.setup
+  pass reuse=False agent  generic boltons::boltons.cacheutils.LRI.popitem::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=False agent  reuse   boltons::boltons.fileutils.AtomicSaver.__enter__::boltons.fileutils.AtomicSaver.setup
+  pass reuse=False agent  generic boltons::boltons.formatutils.BaseFormatField.__init__::boltons.formatutils.BaseFormatField.set_fname
+  pass reuse=True  agent  reuse   boltons::boltons.formatutils.tokenize_format_str::boltons.formatutils.infer_positional_format_args
+  pass reuse=False agent  generic boltons::boltons.formatutils.tokenize_format_str::boltons.formatutils.infer_positional_format_args
+  pass reuse=False agent  reuse   boltons::boltons.formatutils.BaseFormatField.__init__::boltons.formatutils.BaseFormatField.set_fname
+  pass reuse=True  agent  generic boltons::boltons.ioutils.SpooledIOBase.flush::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=False agent  generic boltons::boltons.ioutils.SpooledIOBase.buf::boltons.ioutils.SpooledIOBase.getvalue
+  pass reuse=True  agent  reuse   boltons::boltons.ioutils.SpooledIOBase.flush::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=True  agent  reuse   boltons::boltons.ioutils.SpooledIOBase.isatty::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=True  agent  generic boltons::boltons.ioutils.SpooledIOBase.isatty::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=True  agent  generic boltons::boltons.ioutils.SpooledIOBase.writelines::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=False agent  reuse   boltons::boltons.ioutils.SpooledIOBase.buf::boltons.ioutils.SpooledIOBase.getvalue
+  pass reuse=True  agent  reuse   boltons::boltons.ioutils.SpooledIOBase.writelines::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=False agent  generic boltons::boltons.strutils.pluralize::boltons.strutils._match_case
+  pass reuse=False agent  reuse   boltons::boltons.iterutils.chunked_iter::boltons.iterutils._validate_positive_int
+  pass reuse=False agent  generic boltons::boltons.iterutils.chunked_iter::boltons.iterutils._validate_positive_int
+  pass reuse=False agent  reuse   boltons::boltons.strutils.pluralize::boltons.strutils._match_case
+cachetools: evaluating 12 generations
+  pass reuse=False agent  generic cachetools::cachetools.TLRUCache.__getitem__::cachetools.TLRUCache.__getitem
+  pass reuse=False agent  generic cachetools::cachetools.TTLCache.__getitem__::cachetools.TTLCache.__getlink
+  pass reuse=False agent  reuse   cachetools::cachetools.TLRUCache.__getitem__::cachetools.TLRUCache.__getitem
+  pass reuse=False agent  generic cachetools::cachetools.TTLCache.__setitem__::cachetools.TTLCache.__getlink
+  pass reuse=False agent  generic cachetools::cachetools._descriptor._ClassMethodDescriptor.__call__::cachetools._descriptor._warn_classmethod
+  pass reuse=False agent  reuse   cachetools::cachetools.TTLCache.__setitem__::cachetools.TTLCache.__getlink
+  pass reuse=True  agent  reuse   cachetools::cachetools._descriptor._ClassMethodDescriptor.__call__::cachetools._descriptor._warn_classmethod
+  pass reuse=False agent  generic cachetools::cachetools._descriptor._ClassMethodDescriptor.cache_clear::cachetools._descriptor._warn_classmethod
+  pass reuse=True  agent  reuse   cachetools::cachetools._descriptor._ClassMethodDescriptor.cache_clear::cachetools._descriptor._warn_classmethod
+  pass reuse=False agent  reuse   cachetools::cachetools.TTLCache.__getitem__::cachetools.TTLCache.__getlink
+  pass reuse=False agent  generic cachetools::cachetools._descriptor._MethodDescriptor.__get__::cachetools._descriptor._MethodDescriptor.__get_unbound
+  pass reuse=False agent  reuse   cachetools::cachetools._descriptor._MethodDescriptor.__get__::cachetools._descriptor._MethodDescriptor.__get_unbound
+click: evaluating 24 generations
+  pass reuse=True  agent  reuse   click::click._compat._stream_is_misconfigured::click._compat.is_ascii_encoding
+  pass reuse=False agent  generic click::click._termui_impl._PagerWriter.write::click._compat.strip_ansi
+  pass reuse=False agent  generic click::click._termui_impl.ProgressBar.generator::click._termui_impl.ProgressBar.update
+  pass reuse=True  agent  generic click::click._compat._stream_is_misconfigured::click._compat.is_ascii_encoding
+  pass reuse=False agent  reuse   click::click._termui_impl.ProgressBar.generator::click._termui_impl.ProgressBar.update
+  pass reuse=False agent  reuse   click::click._termui_impl._PagerWriter.write::click._compat.strip_ansi
+  pass reuse=False agent  generic click::click.core.Command.format_help::click.core.Command.format_usage
+  pass reuse=False agent  generic click::click.core.Context.__exit__::click.core.Context._close_with_exception_info
+  pass reuse=False agent  reuse   click::click.core.Command.format_help::click.core.Command.format_usage
+  pass reuse=False agent  generic click::click.core.Command.get_usage::click.core.Command.format_usage
+  pass reuse=False agent  reuse   click::click.core.Command.get_usage::click.core.Command.format_usage
+  pass reuse=False agent  reuse   click::click.core.Context.__exit__::click.core.Context._close_with_exception_info
+  pass reuse=False agent  generic click::click.core.Context.close::click.core.Context._close_with_exception_info
+  pass reuse=False agent  reuse   click::click.core.Context.close::click.core.Context._close_with_exception_info
+  pass reuse=False agent  generic click::click.parser._OptionParser.parse_args::click.parser._OptionParser._process_args_for_args
+  pass reuse=True  agent  reuse   click::click.parser._OptionParser.parse_args::click.parser._OptionParser._process_args_for_args
+  pass reuse=True  agent  generic click::click.shell_completion.ShellComplete.complete::click.shell_completion.ShellComplete.get_completions
+  pass reuse=False agent  reuse   click::click.shell_completion.ShellComplete.complete::click.shell_completion.ShellComplete.get_completions
+  pass reuse=False agent  generic click::click.termui._readline_prompt::click._compat.strip_ansi
+  pass reuse=False agent  generic click::click.formatting.HelpFormatter.write_dl::click.formatting.measure_table
+  pass reuse=False agent  reuse   click::click.termui._readline_prompt::click._compat.strip_ansi
+  pass reuse=False agent  generic click::click.termui.unstyle::click._compat.strip_ansi
+  pass reuse=True  agent  reuse   click::click.formatting.HelpFormatter.write_dl::click.formatting.measure_table
+  pass reuse=True  agent  reuse   click::click.termui.unstyle::click._compat.strip_ansi
+mistune: evaluating 30 generations
+  FAIL reuse=False agent  generic mistune::mistune.block_parser.BlockParser.parse_fenced_code::mistune.helpers.unescape_char
+  FAIL reuse=False agent  reuse   mistune::mistune.block_parser.BlockParser.parse_fenced_code::mistune.helpers.unescape_char
+  pass reuse=False agent  generic mistune::mistune.block_parser.BlockParser.parse_ref_link::mistune.util.unikey
+  pass reuse=False agent  reuse   mistune::mistune.block_parser.BlockParser.parse_ref_link::mistune.util.unikey
+  pass reuse=False agent  generic mistune::mistune.inline_parser.InlineParser.finalize_tokens::mistune._inline.emphasis.finalize_emphasis_tokens
+  FAIL reuse=False agent  reuse   mistune::mistune.inline_parser.InlineParser.finalize_tokens::mistune._inline.emphasis.finalize_emphasis_tokens
+  pass reuse=False agent  generic mistune::mistune.inline_parser.InlineParser.parse_escape::mistune.helpers.unescape_char
+  pass reuse=False agent  generic mistune::mistune.list_parser._build_list_item_source::mistune.util.strip_end
+  pass reuse=True  agent  reuse   mistune::mistune.inline_parser.InlineParser.parse_escape::mistune.helpers.unescape_char
+  pass reuse=False agent  generic mistune::mistune.plugins.footnotes.parse_inline_footnote::mistune.util.unikey
+  pass reuse=False agent  reuse   mistune::mistune.list_parser._build_list_item_source::mistune.util.strip_end
+  pass reuse=True  agent  reuse   mistune::mistune.plugins.footnotes.parse_inline_footnote::mistune.util.unikey
+  pass reuse=False agent  generic mistune::mistune.plugins.footnotes.parse_ref_footnote::mistune.util.unikey
+  pass reuse=True  agent  reuse   mistune::mistune.plugins.footnotes.parse_ref_footnote::mistune.util.unikey
+  pass reuse=False agent  generic mistune::mistune.renderers.html.HTMLRenderer.block_code::mistune.util.safe_entity
+  pass reuse=False agent  reuse   mistune::mistune.renderers.html.HTMLRenderer.block_code::mistune.util.safe_entity
+  pass reuse=False agent  generic mistune::mistune.renderers.html.HTMLRenderer.escape_attribute::mistune.util.safe_entity
+  pass reuse=False agent  generic mistune::mistune.renderers.html.HTMLRenderer.escape_raw::mistune.util.escape
+  pass reuse=False agent  reuse   mistune::mistune.renderers.html.HTMLRenderer.escape_attribute::mistune.util.safe_entity
+  pass reuse=True  agent  reuse   mistune::mistune.renderers.html.HTMLRenderer.escape_raw::mistune.util.escape
+  pass reuse=True  agent  reuse   mistune::mistune.renderers.html.HTMLRenderer.text::mistune.util.escape
+  pass reuse=False agent  generic mistune::mistune.renderers.html.HTMLRenderer.text::mistune.util.escape
+  pass reuse=False agent  generic mistune::mistune.renderers.markdown.MarkdownRenderer.list::mistune.renderers._list.render_list
+  FAIL reuse=False agent  generic mistune::mistune.renderers.markdown.MarkdownRenderer.__call__::mistune.util.strip_end
+  pass reuse=True  agent  reuse   mistune::mistune.renderers.markdown.MarkdownRenderer.__call__::mistune.util.strip_end
+  pass reuse=False agent  reuse   mistune::mistune.renderers.markdown.MarkdownRenderer.list::mistune.renderers._list.render_list
+  pass reuse=False agent  generic mistune::mistune.renderers.rst.RSTRenderer.__call__::mistune.util.strip_end
+  pass reuse=False agent  generic mistune::mistune.renderers.rst.RSTRenderer.list::mistune.renderers._list.render_list
+  pass reuse=False agent  reuse   mistune::mistune.renderers.rst.RSTRenderer.__call__::mistune.util.strip_end
+  pass reuse=False agent  reuse   mistune::mistune.renderers.rst.RSTRenderer.list::mistune.renderers._list.render_list
+parso: evaluating 24 generations
+  pass reuse=False agent  generic parso::parso.cache._remove_cache_and_update_lock::parso.cache._get_cache_clear_lock_path
+  pass reuse=True  agent  reuse   parso::parso.cache._remove_cache_and_update_lock::parso.cache._get_cache_clear_lock_path
+  pass reuse=False agent  generic parso::parso.grammar.load_grammar::parso.utils.parse_version_string
+  pass reuse=True  agent  reuse   parso::parso.cache.try_to_save_module::parso.cache._set_cache_item
+  pass reuse=False agent  reuse   parso::parso.grammar.load_grammar::parso.utils.parse_version_string
+  pass reuse=False agent  generic parso::parso.cache.try_to_save_module::parso.cache._set_cache_item
+  pass reuse=False agent  generic parso::parso.normalizer.Normalizer.visit_leaf::parso.normalizer.Normalizer._check_type_rules
+  pass reuse=False agent  reuse   parso::parso.normalizer.Normalizer.visit_leaf::parso.normalizer.Normalizer._check_type_rules
+  pass reuse=True  agent  generic parso::parso.pgen2.grammar_parser.GrammarParser._parse_atom::parso.pgen2.grammar_parser.GrammarParser._expect
+  pass reuse=False agent  reuse   parso::parso.parser.BaseParser._add_token::parso.parser.BaseParser._pop
+  pass reuse=False agent  generic parso::parso.parser.BaseParser._add_token::parso.parser.BaseParser._pop
+  pass reuse=True  agent  reuse   parso::parso.pgen2.grammar_parser.GrammarParser._parse_atom::parso.pgen2.grammar_parser.GrammarParser._expect
+  pass reuse=False agent  generic parso::parso.python.diff._ends_with_newline::parso.python.diff._skip_dedent_error_leaves
+  pass reuse=True  agent  reuse   parso::parso.python.diff._ends_with_newline::parso.python.diff._skip_dedent_error_leaves
+  pass reuse=False agent  generic parso::parso.python.errors._FStringRule._check_format_spec::parso.python.errors._FStringRule._check_fstring_contents
+  pass reuse=False agent  generic parso::parso.python.diff.DiffParser._parse::parso.python.diff.DiffParser._try_parse_part
+  pass reuse=False agent  reuse   parso::parso.python.errors._FStringRule._check_fstring_expr::parso.python.errors._FStringRule._check_format_spec
+  pass reuse=False agent  reuse   parso::parso.python.errors._FStringRule._check_format_spec::parso.python.errors._FStringRule._check_fstring_contents
+  pass reuse=False agent  generic parso::parso.python.errors._FStringRule._check_fstring_expr::parso.python.errors._FStringRule._check_format_spec
+  pass reuse=False agent  generic parso::parso.utils.parse_version_string::parso.utils._parse_version
+  pass reuse=False agent  generic parso::parso.python.pep8.PEP8Normalizer._reset_newlines::parso.python.pep8.PEP8Normalizer._get_wanted_blank_lines_count
+  pass reuse=False agent  reuse   parso::parso.python.pep8.PEP8Normalizer._reset_newlines::parso.python.pep8.PEP8Normalizer._get_wanted_blank_lines_count
+  pass reuse=False agent  reuse   parso::parso.python.diff.DiffParser._parse::parso.python.diff.DiffParser._try_parse_part
+  pass reuse=True  agent  reuse   parso::parso.utils.parse_version_string::parso.utils._parse_version
+pycparser: evaluating 24 generations
+  pass reuse=False agent  generic pycparser::pycparser.c_lexer.CLexer._attribute_arguments::pycparser.c_lexer.CLexer._attribute_token
+  pass reuse=True  agent  generic pycparser::pycparser.c_parser.CParser._accept::pycparser.c_parser.CParser._peek
+  pass reuse=True  agent  reuse   pycparser::pycparser.c_parser.CParser._accept::pycparser.c_parser.CParser._peek
+  pass reuse=False agent  reuse   pycparser::pycparser.c_lexer.CLexer._attribute_arguments::pycparser.c_lexer.CLexer._attribute_token
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._build_parameter_declaration::pycparser.c_parser.CParser._build_type_name
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_atomic_specifier::pycparser.c_parser.CParser._parse_type_name
+  pass reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._build_parameter_declaration::pycparser.c_parser.CParser._build_type_name
+  pass reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._parse_atomic_specifier::pycparser.c_parser.CParser._parse_type_name
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_attribute_specifier_sequence::pycparser.c_parser.CParser._advance
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_block_item::pycparser.c_parser.CParser._attribute_statement
+  pass reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._parse_attribute_specifier_sequence::pycparser.c_parser.CParser._advance
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_decl_suffixes::pycparser.c_parser.CParser._parse_function_decl
+  pass reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._parse_block_item::pycparser.c_parser.CParser._attribute_statement
+  pass reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._parse_decl_suffixes::pycparser.c_parser.CParser._parse_function_decl
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_expression_opt::pycparser.c_parser.CParser._parse_expression
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_identifier_list_opt::pycparser.c_parser.CParser._parse_identifier_list
+  pass reuse=True  agent  reuse   pycparser::pycparser.c_parser.CParser._parse_expression_opt::pycparser.c_parser.CParser._parse_expression
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_parameter_type_list::pycparser.c_parser.CParser._parse_parameter_list
+  FAIL reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._parse_identifier_list_opt::pycparser.c_parser.CParser._parse_identifier_list
+  pass reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._parse_parameter_type_list::pycparser.c_parser.CParser._parse_parameter_list
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_statement::pycparser.c_parser.CParser._attribute_statement
+  pass reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._parse_statement::pycparser.c_parser.CParser._attribute_statement
+  pass reuse=False agent  generic pycparser::pycparser.c_parser.CParser._parse_typeof_specifier::pycparser.c_parser.CParser._advance
+  pass reuse=False agent  reuse   pycparser::pycparser.c_parser.CParser._parse_typeof_specifier::pycparser.c_parser.CParser._advance
+pyflakes: evaluating 16 generations
+  pass reuse=False agent  generic pyflakes::pyflakes.api.check::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False agent  reuse   pyflakes::pyflakes.api.check::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False agent  generic pyflakes::pyflakes.api.checkPath::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False agent  reuse   pyflakes::pyflakes.api.main::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False agent  reuse   pyflakes::pyflakes.api.checkPath::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False agent  generic pyflakes::pyflakes.api.main::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False agent  generic pyflakes::pyflakes.checker.Checker.CONSTANT::pyflakes.checker.Checker.deferFunction
+  pass reuse=False agent  generic pyflakes::pyflakes.checker.Checker.FUNCTIONDEF::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=False agent  reuse   pyflakes::pyflakes.checker.Checker.CONSTANT::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=False agent  reuse   pyflakes::pyflakes.checker.Checker.FUNCTIONDEF::pyflakes.checker.Checker.deferFunction
+  pass reuse=False agent  generic pyflakes::pyflakes.checker.Checker.__init__::pyflakes.checker.Checker.handleChildren
+  pass reuse=False agent  reuse   pyflakes::pyflakes.checker.Checker.__init__::pyflakes.checker.Checker.handleChildren
+  pass reuse=False agent  generic pyflakes::pyflakes.checker.Checker.handleDoctests::pyflakes.checker.Checker.handleChildren
+  pass reuse=False agent  reuse   pyflakes::pyflakes.checker.Checker.handleDoctests::pyflakes.checker.Checker.handleChildren
+  pass reuse=False agent  generic pyflakes::pyflakes.checker.Checker.handle_annotation_always_deferred::pyflakes.checker.Checker.deferFunction
+  pass reuse=False agent  reuse   pyflakes::pyflakes.checker.Checker.handle_annotation_always_deferred::pyflakes.checker.Checker.deferFunction
+pygments: evaluating 24 generations
+  pass reuse=False agent  generic pygments::pygments.filters.KeywordCaseFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=True  agent  reuse   pygments::pygments.filters.KeywordCaseFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=False agent  generic pygments::pygments.filters.SymbolFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=False agent  generic pygments::pygments.formatter._lookup_style::pygments.styles.get_style_by_name
+  FAIL reuse=False agent  reuse   pygments::pygments.filters.SymbolFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=False agent  reuse   pygments::pygments.formatter._lookup_style::pygments.styles.get_style_by_name
+  pass reuse=False agent  generic pygments::pygments.formatters.other.RawTokenFormatter.__init__::pygments.console.colorize
+  pass reuse=True  agent  generic pygments::pygments.formatters.terminal.TerminalFormatter.format_unencoded::pygments.formatters.terminal.TerminalFormatter._get_color
+  pass reuse=True  agent  reuse   pygments::pygments.formatters.terminal.TerminalFormatter.format_unencoded::pygments.formatters.terminal.TerminalFormatter._get_color
+  pass reuse=False agent  reuse   pygments::pygments.formatters.other.RawTokenFormatter.__init__::pygments.console.colorize
+  pass reuse=True  agent  reuse   pygments::pygments.formatters.terminal256.EscapeSequence.reset_string::pygments.formatters.terminal256.EscapeSequence.escape
+  pass reuse=False agent  generic pygments::pygments.formatters.terminal256.EscapeSequence.reset_string::pygments.formatters.terminal256.EscapeSequence.escape
+  pass reuse=False agent  generic pygments::pygments.formatters.terminal256.Terminal256Formatter._color_index::pygments.formatters.terminal256.Terminal256Formatter._closest_color
+  pass reuse=False agent  generic pygments::pygments.lexer.words.get::pygments.regexopt.regex_opt
+  pass reuse=False agent  reuse   pygments::pygments.lexer.words.get::pygments.regexopt.regex_opt
+  pass reuse=True  agent  reuse   pygments::pygments.formatters.terminal256.Terminal256Formatter._color_index::pygments.formatters.terminal256.Terminal256Formatter._closest_color
+  pass reuse=False agent  generic pygments::pygments.lexers.dotnet.CSharpLexer.__init__::pygments.util.get_choice_opt
+  pass reuse=False agent  generic pygments::pygments.lexers.dsls.SnowballLexer.get_tokens_unprocessed::pygments.lexers.dsls.SnowballLexer._reset_stringescapes
+  pass reuse=False agent  reuse   pygments::pygments.lexers.dsls.SnowballLexer.get_tokens_unprocessed::pygments.lexers.dsls.SnowballLexer._reset_stringescapes
+  pass reuse=True  agent  generic pygments::pygments.lexers.robotframework.RowTokenizer._start_table::pygments.lexers.robotframework.normalize
+  pass reuse=False agent  reuse   pygments::pygments.lexers.dotnet.CSharpLexer.__init__::pygments.util.get_choice_opt
+  pass reuse=True  agent  reuse   pygments::pygments.lexers.robotframework.RowTokenizer._start_table::pygments.lexers.robotframework.normalize
+  FAIL reuse=False agent  generic pygments::pygments.util.html_doctype_matches::pygments.util.doctype_matches
+  pass reuse=True  agent  reuse   pygments::pygments.util.html_doctype_matches::pygments.util.doctype_matches
+python-tabulate: evaluating 8 generations
+  pass reuse=True  agent  generic python-tabulate::tabulate._align_header::tabulate._padright
+  pass reuse=True  agent  reuse   python-tabulate::tabulate._align_header::tabulate._padright
+  pass reuse=False agent  generic python-tabulate::tabulate._append_multiline_row::tabulate._append_basic_row
+  pass reuse=False agent  reuse   python-tabulate::tabulate._append_multiline_row::tabulate._append_basic_row
+  pass reuse=False agent  generic python-tabulate::tabulate._prepend_row_index::tabulate._reinsert_separating_lines
+  pass reuse=False agent  reuse   python-tabulate::tabulate._prepend_row_index::tabulate._reinsert_separating_lines
+  FAIL reuse=False agent  generic python-tabulate::tabulate.tabulate::tabulate._reinsert_separating_lines
+  FAIL reuse=False agent  reuse   python-tabulate::tabulate.tabulate::tabulate._reinsert_separating_lines
+sqlparse: evaluating 24 generations
+  pass reuse=False agent  generic sqlparse::sqlparse.engine.filter_stack.FilterStack.run::sqlparse.lexer.tokenize
+  pass reuse=False agent  generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.__init__::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=False agent  reuse   sqlparse::sqlparse.engine.filter_stack.FilterStack.run::sqlparse.lexer.tokenize
+  pass reuse=True  agent  reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.__init__::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=True  agent  generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel::sqlparse.engine.statement_splitter.StatementSplitter._handle_closing_keyword
+  pass reuse=True  agent  generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.process::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=True  agent  reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel::sqlparse.engine.statement_splitter.StatementSplitter._handle_closing_keyword
+  pass reuse=False agent  generic sqlparse::sqlparse.filters.others.SerializerUnicode.process::sqlparse.utils.split_unquoted_newlines
+  pass reuse=True  agent  reuse   sqlparse::sqlparse.filters.others.SerializerUnicode.process::sqlparse.utils.split_unquoted_newlines
+  pass reuse=False agent  generic sqlparse::sqlparse.filters.others.StripWhitespaceFilter.process::sqlparse.filters.others.StripWhitespaceFilter._stripws
+  pass reuse=True  agent  reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.process::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=False agent  generic sqlparse::sqlparse.lexer.Lexer.default_initialization::sqlparse.lexer.Lexer.clear
+  pass reuse=False agent  reuse   sqlparse::sqlparse.filters.others.StripWhitespaceFilter.process::sqlparse.filters.others.StripWhitespaceFilter._stripws
+  pass reuse=False agent  reuse   sqlparse::sqlparse.lexer.Lexer.default_initialization::sqlparse.lexer.Lexer.clear
+  pass reuse=True  agent  generic sqlparse::sqlparse.sql.Token.__repr__::sqlparse.sql.Token._get_repr_value
+  pass reuse=False agent  generic sqlparse::sqlparse.sql.TokenList._get_first_name::sqlparse.utils.remove_quotes
+  FAIL reuse=True  agent  reuse   sqlparse::sqlparse.sql.Token.__repr__::sqlparse.sql.Token._get_repr_value
+  pass reuse=False agent  generic sqlparse::sqlparse.sql.TokenList.token_next::sqlparse.sql.TokenList._token_matching
+  pass reuse=False agent  reuse   sqlparse::sqlparse.sql.TokenList._get_first_name::sqlparse.utils.remove_quotes
+  pass reuse=False agent  generic sqlparse::sqlparse.sql.TokenList.token_next_by::sqlparse.sql.TokenList._token_matching
+  pass reuse=True  agent  reuse   sqlparse::sqlparse.sql.TokenList.token_next::sqlparse.sql.TokenList._token_matching
+  pass reuse=False agent  generic sqlparse::sqlparse.sql.TokenList.token_not_matching::sqlparse.sql.TokenList._token_matching
+  pass reuse=False agent  reuse   sqlparse::sqlparse.sql.TokenList.token_not_matching::sqlparse.sql.TokenList._token_matching
+  pass reuse=False agent  reuse   sqlparse::sqlparse.sql.TokenList.token_next_by::sqlparse.sql.TokenList._token_matching
+tomlkit: evaluating 24 generations
+  pass reuse=False agent  generic tomlkit::tomlkit.api.array::tomlkit.api.value
+  pass reuse=False agent  generic tomlkit::tomlkit.api.load::tomlkit.api.parse
+  pass reuse=False agent  generic tomlkit::tomlkit.api.loads::tomlkit.api.parse
+  pass reuse=True  agent  reuse   tomlkit::tomlkit.api.load::tomlkit.api.parse
+  pass reuse=False agent  reuse   tomlkit::tomlkit.api.array::tomlkit.api.value
+  pass reuse=False agent  reuse   tomlkit::tomlkit.api.loads::tomlkit.api.parse
+  pass reuse=False agent  reuse   tomlkit::tomlkit.container.Container.__setitem__::tomlkit.container.Container._replace
+  pass reuse=False agent  generic tomlkit::tomlkit.container.Container.__setitem__::tomlkit.container.Container._replace
+  pass reuse=False agent  generic tomlkit::tomlkit.container.OutOfOrderTableProxy.__delitem__::tomlkit.container.OutOfOrderTableProxy._remove_table
+  pass reuse=True  agent  generic tomlkit::tomlkit.container.Container._render_table::tomlkit.container._emits_header
+  FAIL reuse=False agent  generic tomlkit::tomlkit.items.Array.__init__::tomlkit.items.Array._reindex
+  pass reuse=False agent  reuse   tomlkit::tomlkit.items.Array.__init__::tomlkit.items.Array._reindex
+  pass reuse=True  agent  reuse   tomlkit::tomlkit.container.OutOfOrderTableProxy.__delitem__::tomlkit.container.OutOfOrderTableProxy._remove_table
+  pass reuse=True  agent  reuse   tomlkit::tomlkit.container.Container._render_table::tomlkit.container._emits_header
+  pass reuse=False agent  generic tomlkit::tomlkit.items.InlineTable.append::tomlkit.items.InlineTable._validate_child
+  pass reuse=False agent  generic tomlkit::tomlkit.items.Array.insert::tomlkit.items.Array._reindex
+  pass reuse=True  agent  generic tomlkit::tomlkit.items.Time._new::tomlkit.items._format_time
+  pass reuse=True  agent  reuse   tomlkit::tomlkit.items.Time._new::tomlkit.items._format_time
+  pass reuse=False agent  generic tomlkit::tomlkit.parser.Parser._parse_key_value::tomlkit.parser.Parser._parse_key
+  pass reuse=False agent  reuse   tomlkit::tomlkit.items.InlineTable.append::tomlkit.items.InlineTable._validate_child
+  FAIL reuse=True  agent  reuse   tomlkit::tomlkit.items.Array.insert::tomlkit.items.Array._reindex
+  pass reuse=True  agent  generic tomlkit::tomlkit.parser.Parser._parse_value::tomlkit.parser.Parser._parse_basic_string
+  pass reuse=False agent  reuse   tomlkit::tomlkit.parser.Parser._parse_key_value::tomlkit.parser.Parser._parse_key
+  pass reuse=True  agent  reuse   tomlkit::tomlkit.parser.Parser._parse_value::tomlkit.parser.Parser._parse_basic_string
+toolz: evaluating 24 generations
+  pass reuse=False agent  generic toolz::toolz._signatures.check_keywords::toolz.functoolz.has_keywords
+  pass reuse=False agent  reuse   toolz::toolz._signatures.check_keywords::toolz.functoolz.has_keywords
+  pass reuse=False agent  generic toolz::toolz._signatures.check_partial::toolz.functoolz.is_partial_args
+  pass reuse=False agent  reuse   toolz::toolz._signatures.check_partial::toolz.functoolz.is_partial_args
+  pass reuse=False agent  generic toolz::toolz._signatures.check_required_args::toolz.functoolz.num_required_args
+  pass reuse=False agent  generic toolz::toolz._signatures.check_varargs::toolz.functoolz.has_varargs
+  pass reuse=False agent  reuse   toolz::toolz._signatures.check_varargs::toolz.functoolz.has_varargs
+  pass reuse=False agent  reuse   toolz::toolz._signatures.check_required_args::toolz.functoolz.num_required_args
+  pass reuse=False agent  generic toolz::toolz._signatures.expand_sig::toolz._signatures.num_pos_args
+  FAIL reuse=True  agent  generic toolz::toolz.dicttoolz.dissoc::toolz.dicttoolz._get_factory
+  FAIL reuse=False agent  reuse   toolz::toolz.dicttoolz.dissoc::toolz.dicttoolz._get_factory
+  pass reuse=False agent  reuse   toolz::toolz._signatures.expand_sig::toolz._signatures.num_pos_args
+  pass reuse=True  agent  generic toolz::toolz.dicttoolz.merge::toolz.dicttoolz._get_factory
+  pass reuse=False agent  reuse   toolz::toolz.dicttoolz.merge::toolz.dicttoolz._get_factory
+  pass reuse=False agent  generic toolz::toolz.dicttoolz.merge_with::toolz.dicttoolz._get_factory
+  pass reuse=False agent  reuse   toolz::toolz.dicttoolz.merge_with::toolz.dicttoolz._get_factory
+  pass reuse=False agent  generic toolz::toolz.itertoolz.concatv::toolz.itertoolz.concat
+  pass reuse=False agent  reuse   toolz::toolz.itertoolz.concatv::toolz.itertoolz.concat
+  FAIL reuse=False agent  reuse   toolz::toolz.itertoolz.interpose::toolz.itertoolz.concat
+  pass reuse=False agent  generic toolz::toolz.itertoolz.mapcat::toolz.itertoolz.concat
+  FAIL reuse=False agent  generic toolz::toolz.itertoolz.interpose::toolz.itertoolz.concat
+  pass reuse=False agent  generic toolz::toolz.recipes.countby::toolz.itertoolz.frequencies
+  pass reuse=False agent  reuse   toolz::toolz.recipes.countby::toolz.itertoolz.frequencies
+  pass reuse=False agent  reuse   toolz::toolz.itertoolz.mapcat::toolz.itertoolz.concat
+## Overall
+
+*compliant*: signature kept and no existing code redefined (violations are dropped before testing); *valid*: tests pass and compliant; *reuses any*: calls the target helper or another repository function the input did not call (check these by hand).
+
+| model | condition | instruction | n | applied | tests pass | compliant | valid | reuses helper | reuses any | valid & reuses helper | defines new helper | hallucinated import |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | generic | 129 | 98% (127/129) | 95% (122/129) | 98% (127/129) | 95% (122/129) | 14% (18/129) | 14% (18/129) | 13% (17/129) | 5% (7/129) | 0% (0/129) |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | reuse | 129 | 95% (123/129) | 91% (118/129) | 95% (123/129) | 91% (118/129) | 35% (45/129) | 36% (46/129) | 33% (43/129) | 11% (14/129) | 2% (2/129) |
+
+
+## Reuse funnel
+
+Stages: helper in context → helper called (given in context) → tests pass (given called). Loss columns count tasks lost at each stage; the last column counts reuse without the helper in context (e.g. from training data).
+
+| model | condition | instruction | helper in context | called (of in context) | pass (of called) | lost: not in context | lost: ignored | …of which reused another fn | lost: broken | called without context |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | generic | 50% (65/129) | 25% (16/65) | 94% (15/16) | 64 | 49 | 0 | 1 | 2 |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | reuse | 72% (93/129) | 48% (45/93) | 96% (43/45) | 36 | 48 | 1 | 2 | 0 |
+
+
+## Agentic search (condition agent)
+
+The helper counts as in context once a grep result showed its definition line or read_file covered it. Loss columns split the funnel's *not in context* stage by how far the search got, and sum to n with *success*.
+
+| model | condition | instruction | n | tool calls (mean) | budget used up | context limit hit | saw definition | read whole helper | lost: no tool call | lost: never saw name | lost: saw name, not definition | lost: ignored | lost: broken | success | called without seeing definition |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | generic | 129 | 5.9 | 2% (2/129) | 1% (1/129) | 50% (65/129) | 47% (61/129) | 0 | 41 | 23 | 49 | 1 | 15 | 2 |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | agent | reuse | 129 | 7.4 | 9% (11/129) | 0% (0/129) | 72% (93/129) | 64% (82/129) | 0 | 26 | 10 | 48 | 2 | 43 | 0 |
+
+Created autostash: 3a26341
+Applied autostash.
+pushed results/qwen3coder30b-agent
+experiment 'agent-qwen3coder' done
+=== 2026-12-01 22:22:09 stopped with exit code 0
