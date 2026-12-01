@@ -6,6 +6,8 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Qwen2.5-Coder-7B-Instruct | bm25 | generic | 129 | 98% (127/129) | 66% (85/129) | 88% (113/129) | 60% (77/129) | 21% (27/129) | 22% (28/129) | 14% (18/129) | 40% (52/129) | 2% (2/129) |
 | Qwen2.5-Coder-7B-Instruct | bm25 | reuse | 129 | 97% (125/129) | 61% (79/129) | 88% (113/129) | 56% (72/129) | 43% (55/129) | 45% (58/129) | 32% (41/129) | 25% (32/129) | 6% (8/129) |
+| Qwen2.5-Coder-7B-Instruct | dense | generic | 129 | 98% (127/129) | 65% (84/129) | 85% (110/129) | 58% (75/129) | 19% (24/129) | 20% (26/129) | 13% (17/129) | 40% (52/129) | 3% (4/129) |
+| Qwen2.5-Coder-7B-Instruct | dense | reuse | 129 | 98% (127/129) | 60% (78/129) | 82% (106/129) | 50% (64/129) | 32% (41/129) | 37% (48/129) | 21% (27/129) | 28% (36/129) | 7% (9/129) |
 | Qwen2.5-Coder-7B-Instruct | file | generic | 129 | 95% (122/129) | 65% (84/129) | 74% (96/129) | 52% (67/129) | 18% (23/129) | 20% (26/129) | 8% (10/129) | 23% (30/129) | 1% (1/129) |
 | Qwen2.5-Coder-7B-Instruct | file | reuse | 129 | 91% (118/129) | 67% (87/129) | 71% (92/129) | 52% (67/129) | 22% (28/129) | 25% (32/129) | 9% (12/129) | 18% (23/129) | 3% (4/129) |
 | Qwen2.5-Coder-7B-Instruct | none | generic | 129 | 98% (126/129) | 55% (71/129) | 86% (111/129) | 49% (63/129) | 1% (1/129) | 1% (1/129) | 0% (0/129) | 61% (79/129) | 1% (1/129) |
@@ -26,6 +28,8 @@ Stages: helper in context → helper called (given in context) → tests pass (g
 |---|---|---|---|---|---|---|---|---|---|---|
 | Qwen2.5-Coder-7B-Instruct | bm25 | generic | 76% (98/129) | 26% (25/98) | 84% (21/25) | 31 | 73 | 1 | 4 | 2 |
 | Qwen2.5-Coder-7B-Instruct | bm25 | reuse | 76% (98/129) | 50% (49/98) | 82% (40/49) | 31 | 49 | 2 | 9 | 6 |
+| Qwen2.5-Coder-7B-Instruct | dense | generic | 54% (70/129) | 30% (21/70) | 81% (17/21) | 59 | 49 | 1 | 4 | 3 |
+| Qwen2.5-Coder-7B-Instruct | dense | reuse | 54% (70/129) | 50% (35/70) | 86% (30/35) | 59 | 35 | 3 | 5 | 6 |
 | Qwen2.5-Coder-7B-Instruct | file | generic | 62% (80/129) | 24% (19/80) | 63% (12/19) | 49 | 61 | 1 | 7 | 4 |
 | Qwen2.5-Coder-7B-Instruct | file | reuse | 62% (80/129) | 30% (24/80) | 71% (17/24) | 49 | 56 | 3 | 7 | 4 |
 | Qwen2.5-Coder-7B-Instruct | none | generic | 0% (0/129) | – | – | 129 | 0 | 0 | 0 | 1 |
@@ -38,9 +42,11 @@ Stages: helper in context → helper called (given in context) → tests pass (g
 | Qwen2.5-Coder-7B-Instruct | oracle_last | reuse | 100% (129/129) | 52% (67/129) | 75% (50/67) | 0 | 62 | 4 | 17 | 0 |
 
 
-## Retrieval of the helper (BM25)
+## Retrieval of the helper (BM25 and dense, top k)
 
 | model | condition | instruction | n | recall@k | MRR |
 |---|---|---|---|---|---|
 | Qwen2.5-Coder-7B-Instruct | bm25 | generic | 129 | 76% (98/129) | 0.58 |
 | Qwen2.5-Coder-7B-Instruct | bm25 | reuse | 129 | 76% (98/129) | 0.58 |
+| Qwen2.5-Coder-7B-Instruct | dense | generic | 129 | 54% (70/129) | 0.37 |
+| Qwen2.5-Coder-7B-Instruct | dense | reuse | 129 | 54% (70/129) | 0.37 |
