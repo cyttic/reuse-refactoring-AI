@@ -158,6 +158,11 @@ EOF
 }
 
 NAME=${1:-}
+if [ -n "$NAME" ] && [ "${2:-}" != "--pulled" ] && ! grep -q "^        $NAME)" "$0"; then
+    # A new experiment may exist only in the newest code: update, then check again with that version.
+    git pull --ff-only -q && exec bash ./run.sh "$NAME" --pulled
+fi
+[ "${2:-}" = "--pulled" ] && set -- "$NAME"
 if [ -z "$NAME" ] || ! grep -q "^        $NAME)" "$0"; then
     usage
     exit 1
