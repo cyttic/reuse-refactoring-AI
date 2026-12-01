@@ -6,6 +6,8 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | bm25 | generic | 129 | 98% (127/129) | 91% (118/129) | 95% (123/129) | 91% (117/129) | 22% (28/129) | 22% (29/129) | 22% (28/129) | 2% (2/129) | 0% (0/129) |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | bm25 | reuse | 129 | 98% (126/129) | 88% (113/129) | 95% (122/129) | 87% (112/129) | 41% (53/129) | 43% (56/129) | 38% (49/129) | 0% (0/129) | 0% (0/129) |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | dense | generic | 129 | 98% (127/129) | 91% (117/129) | 95% (122/129) | 89% (115/129) | 15% (19/129) | 17% (22/129) | 15% (19/129) | 2% (2/129) | 0% (0/129) |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | dense | reuse | 129 | 98% (127/129) | 85% (110/129) | 95% (122/129) | 84% (109/129) | 36% (46/129) | 38% (49/129) | 33% (43/129) | 1% (1/129) | 0% (0/129) |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | file | generic | 129 | 98% (127/129) | 94% (121/129) | 98% (126/129) | 93% (120/129) | 9% (12/129) | 10% (13/129) | 9% (12/129) | 1% (1/129) | 0% (0/129) |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | file | reuse | 129 | 96% (124/129) | 90% (116/129) | 95% (122/129) | 88% (114/129) | 27% (35/129) | 29% (38/129) | 27% (35/129) | 2% (2/129) | 0% (0/129) |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | none | generic | 129 | 98% (127/129) | 91% (117/129) | 98% (127/129) | 91% (117/129) | 2% (3/129) | 2% (3/129) | 2% (2/129) | 16% (20/129) | 3% (4/129) |
@@ -26,6 +28,8 @@ Stages: helper in context → helper called (given in context) → tests pass (g
 |---|---|---|---|---|---|---|---|---|---|---|
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | bm25 | generic | 76% (98/129) | 26% (25/98) | 100% (25/25) | 31 | 73 | 0 | 0 | 3 |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | bm25 | reuse | 76% (98/129) | 49% (48/98) | 92% (44/48) | 31 | 50 | 2 | 4 | 5 |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | dense | generic | 54% (70/129) | 17% (12/70) | 100% (12/12) | 59 | 58 | 0 | 0 | 7 |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | dense | reuse | 54% (70/129) | 53% (37/70) | 95% (35/37) | 59 | 33 | 0 | 2 | 9 |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | file | generic | 62% (80/129) | 14% (11/80) | 100% (11/11) | 49 | 69 | 0 | 0 | 1 |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | file | reuse | 62% (80/129) | 38% (30/80) | 100% (30/30) | 49 | 50 | 0 | 0 | 5 |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | none | generic | 0% (0/129) | – | – | 129 | 0 | 0 | 0 | 3 |
@@ -38,9 +42,11 @@ Stages: helper in context → helper called (given in context) → tests pass (g
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | oracle_last | reuse | 100% (129/129) | 51% (66/129) | 98% (65/66) | 0 | 63 | 5 | 1 | 0 |
 
 
-## Retrieval of the helper (BM25)
+## Retrieval of the helper (BM25 and dense, top k)
 
 | model | condition | instruction | n | recall@k | MRR |
 |---|---|---|---|---|---|
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | bm25 | generic | 129 | 76% (98/129) | 0.58 |
 | Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | bm25 | reuse | 129 | 76% (98/129) | 0.58 |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | dense | generic | 129 | 54% (70/129) | 0.37 |
+| Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit | dense | reuse | 129 | 54% (70/129) | 0.37 |
