@@ -21,6 +21,14 @@
       "gpu": "NVIDIA RTX A5000, 24564 MiB",
       "code_commit": "01351e7fb0947eedd3299c53c6947c26e094d9c2",
       "started": "2026-12-01 20:36:43"
+    },
+    {
+      "run": "qwen3coder30b-v1",
+      "model": "cyankiwi/Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit",
+      "extra_args": "--backend vllm --conditions bm25_check,oracle_hint --max-model-len 20480 --chunk 128 --gpu-memory-utilization 0.95",
+      "gpu": "NVIDIA RTX A5000, 24564 MiB",
+      "code_commit": "82f7c5a765e3d2ad64ddf769b86fde153234cda2",
+      "started": "2026-12-02 00:18:07"
     }
   ]
 }
