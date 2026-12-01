@@ -16,7 +16,7 @@ from pathlib import Path
 from .edit import EditError, apply_edit
 from .index import Module, RepoIndex, collect_bindings
 from .patching import apply_patch
-from .prompting import find_function, load_tasks, restore_identifier
+from .prompting import CHECK_CONDITIONS, find_function, load_tasks, restore_identifier
 from .retrieval import equivalent_helpers, repo_snippets
 from .validate import Sandbox
 
@@ -106,6 +106,12 @@ def main(argv: list[str] | None = None) -> None:
                 # Agentic condition: what the agent looked at (see reuse_bench.agent).
                 record.update({k: gen[k] for k in AGENT_FIELDS if k in gen})
                 output = gen["output"]
+                if gen["condition"] in CHECK_CONDITIONS:
+                    # A check reply without code ("no changes needed") keeps the first answer.
+                    kept = not gen.get("error") and "```" not in output
+                    record["check_kept_first"] = kept
+                    if kept:
+                        output = gen["first_output"]
                 if gen.get("renamed"):
                     old, new = gen["renamed"]
                     output, from_memory = restore_identifier(output, old, new)

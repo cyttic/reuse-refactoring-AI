@@ -90,6 +90,28 @@ def summarize(rows: list[dict]) -> str:
                       str(sum(r["tests_pass"] for r in called)),
                       str(sum(r["reuse_helper"] for r in rs if not r["helper_def_found"]))])
 
+    # Second turn (<base>_check): each answer paired with the same model's first answer to the same task.
+    first = {(r["model"], r["condition"], r["instruction"], r.get("task_id")): r for r in rows}
+    check = []
+    for key in keys:
+        if not key[1].endswith("_check"):
+            continue
+        pairs = [(first.get((r["model"], key[1].removesuffix("_check"), r["instruction"], r["task_id"])), r)
+                 for r in groups[key]]
+        pairs = [(a, b) for a, b in pairs if a is not None]
+        if not pairs:
+            continue
+        good = lambda r: bool(r["tests_pass"] and r.get("compliant") and r["reuse_helper"])
+        valid = lambda r: bool(r["tests_pass"] and r.get("compliant"))
+        n = len(pairs)
+        check.append([*key, str(n),
+                      pct(sum(good(a) for a, _ in pairs), n), pct(sum(good(b) for _, b in pairs), n),
+                      str(sum(not a["reuse_helper"] and b["reuse_helper"] for a, b in pairs)),
+                      str(sum(a["reuse_helper"] and not b["reuse_helper"] for a, b in pairs)),
+                      str(sum(valid(a) and not valid(b) for a, b in pairs)),
+                      str(sum(not valid(a) and valid(b) for a, b in pairs)),
+                      pct(sum(bool(b.get("check_kept_first")) for _, b in pairs), n)])
+
     renamed = []
     for key in keys:
         rs = [r for r in groups[key] if r.get("renamed")]
@@ -126,6 +148,14 @@ def summarize(rows: list[dict]) -> str:
                        "saw definition", "read whole helper", "lost: no tool call", "lost: never saw name",
                        "lost: saw name, not definition", "lost: ignored", "lost: broken", "success",
                        "called without seeing definition"], agent)]
+    if check:
+        out += ["\n## Second turn: the model checks its own answer for re-implemented code\n",
+                "Each *_check answer next to the same model's first answer (condition without *_check*) on "
+                "the same task. *kept first answer*: the reply had no code block, so the first answer was "
+                "evaluated again.\n",
+                table(["model", "condition", "instruction", "n", "valid & reuses helper: first answer",
+                       "…after check", "started calling helper", "stopped calling helper", "became invalid",
+                       "became valid", "kept first answer"], check)]
     if renamed:
         out += ["\n## Contamination check: helper renamed in the prompt\n",
                 "*uses original name*: the output names the helper as in the real repository although "

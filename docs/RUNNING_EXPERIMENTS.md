@@ -21,7 +21,7 @@ Newer 4-bit models run with vLLM from a separate environment: `./run.sh setup-vl
 `./run.sh new-models` (or `qwen3coder` / `qwen38` separately).
 
 **Dense retrieval and agentic search (C2, C3; added 2026-12-01).** Everything in one unattended run
-(overnight, ~10–14 h):
+(took 6 h on 2026-12-01):
 ```bash
 ./run.sh c2c3          # then detach: Ctrl-b, d
 ```
@@ -45,6 +45,22 @@ while it runs: each step pulls. Single steps by hand:
 - Out of memory when the server starts: `AGENT_WORKERS=2 ./run.sh agent` (fewer episodes in parallel).
 - Check after `agent-smoke`, in `results/agent-smoke-*/generations.jsonl`: `tool_calls` > 0 (the
   tool parser works), `output` contains a code block, no `error`.
+
+**Decision step: hint and self-check (added 2026-12-02).** One unattended run, ~5–7 h, all four models,
+added to the main runs (`qwen7b-v1`, ..., `qwen38-27b-v1`):
+```bash
+./run.sh decision      # then detach: Ctrl-b, d
+```
+- Two conditions, both instructions: `oracle_hint` (the oracle prompt plus one sentence naming the helper)
+  and `bm25_check` (a second turn after the model's own stored `bm25` answer, asking it to check that
+  answer for re-implemented code). 516 prompts per model.
+- Order: Qwen3-Coder (limit 2 h), Qwen3.8 (3 h), Qwen2.5-Coder-7B (4 h), DeepSeek (5 h). The two fast
+  vLLM models come first, so their results are in even if the GPU is needed back early: stopping the run
+  then loses only the step in progress, and re-running `./run.sh decision` resumes.
+- Like `c2c3`: it stops the OpenCode server, refuses to start on a busy GPU, kills a step at its limit,
+  pushes results after each step and `logs/decision-status.txt` at the end.
+- `bm25_check` refuses to start if a stored `bm25` answer is missing or its prompt differs from what the
+  current code builds (verified for all four runs on 2026-12-02).
 
 ---
 

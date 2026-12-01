@@ -47,6 +47,12 @@ DENSE_CONDITIONS = ("dense",)
 AGENT_CONDITIONS = ("agent",)
 # Position ablation (opt-in via --conditions): the oracle snippets with the helper first or last.
 POSITION_CONDITIONS = ("oracle_first", "oracle_last")
+# Decision-step interventions (opt-in): oracle_hint = the oracle context plus a sentence naming the helper
+# as already implementing part of the function (upper bound: the model is told what to reuse);
+# <base>_check = a second turn after the model's own answer under <base>, asking it to check that answer
+# against the code shown and rewrite it to call existing functions (see check_messages).
+HINT_CONDITIONS = ("oracle_hint",)
+CHECK_CONDITIONS = ("bm25_check", "oracle_check")
 
 
 # Helper names that also mean something else (builtins, methods of common types, stdlib functions)
@@ -169,6 +175,22 @@ AGENT_NOTE = ("Before answering, you can explore the repository with the tools `
               "calls. When you are done, reply without a tool call, giving the final answer as described above.")
 
 
+HINT_NOTE = ("Note: `{helper}` from `{path}`, shown above, already implements part of what this {kind} "
+             "does.")
+
+CHECK_NOTE = ("Now check your new version against the repository code shown above. If it re-implements "
+              "logic that one of those functions already provides, rewrite it to call that function instead "
+              "(with an import if needed). Keep the name, signature and behaviour unchanged. Reply with the "
+              "final complete version of `{name}` in a single ```python code block, even if nothing changes.")
+
+
+def check_messages(first_messages: list[dict], first_output: str, qualname: str) -> list[dict]:
+    """Second turn of a <base>_check condition: the <base> conversation, the model's own answer to it,
+    and the request to check that answer for re-implemented repository code."""
+    return [*first_messages, {"role": "assistant", "content": first_output},
+            {"role": "user", "content": CHECK_NOTE.format(name=qualname.rpartition(".")[2])}]
+
+
 def build_prompt(ctx: TaskContext, condition: str, instruction: str, k: int, max_file_chars: int,
                  system_prompt: bool = True, rename_helper: bool = False,
                  agent_steps: int = 12) -> tuple[list[dict], dict]:
@@ -183,17 +205,20 @@ def build_prompt(ctx: TaskContext, condition: str, instruction: str, k: int, max
         code, truncated = ctx.file_view(max_file_chars)
         code_title = f"Contents of `{path}`"
         helper_in_code = task["helper_same_module"] and f"def {helper_name}(" in code
-    elif condition in ("none", "bm25", "oracle", *POSITION_CONDITIONS, *DENSE_CONDITIONS, *AGENT_CONDITIONS):
+    elif condition in ("none", "bm25", "oracle", *POSITION_CONDITIONS, *DENSE_CONDITIONS, *AGENT_CONDITIONS,
+                       *HINT_CONDITIONS):
         # agent: the same view as none; the helper can only reach the model through its own tool calls
         code, code_title, helper_in_code = ctx.function_view(), f"Excerpt from `{path}`", False
         if condition == "bm25":
             snippets = ctx.retrieve(k)
         elif condition == "dense":
             snippets = ctx.dense(k)
-        elif condition == "oracle":
+        elif condition in ("oracle", *HINT_CONDITIONS):
             snippets = ctx.oracle(k)
         elif condition in POSITION_CONDITIONS:
             snippets = ctx.oracle(k, position=condition.removeprefix("oracle_"))
+    elif condition in CHECK_CONDITIONS:
+        raise ValueError(f"{condition} is a second turn: build it with check_messages")
     else:
         raise ValueError(f"unknown condition {condition}")
 
@@ -212,8 +237,11 @@ def build_prompt(ctx: TaskContext, condition: str, instruction: str, k: int, max
     parts.append(f"{code_title}:\n```python\n{code}```")
     if condition in AGENT_CONDITIONS:
         parts.append(AGENT_NOTE.format(max_steps=agent_steps))
+    if condition in HINT_CONDITIONS:
+        helper_path = next(s.path for s in snippets if s.origin == task["helper_qualname"])
+        parts.append(HINT_NOTE.format(helper=helper_name, path=helper_path, kind=kind))
     user = "\n\n".join(parts)
-    if rename_helper and condition in (*DENSE_CONDITIONS, *AGENT_CONDITIONS):
+    if rename_helper and condition in (*DENSE_CONDITIONS, *AGENT_CONDITIONS, *HINT_CONDITIONS):
         # the dense rankings and the repository the agent reads both use the real name
         raise ValueError(f"--rename-helper is not supported for {condition}")
     if rename_helper:   # the helper appears under a neutral name everywhere in the prompt

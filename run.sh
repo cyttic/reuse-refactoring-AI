@@ -19,6 +19,9 @@ QWEN38=RedHatAI/Qwen3.8-27B-INT4
 # and FlashInfer compiles with nvcc, which this server lacks. A bf16 cache uses vLLM's prebuilt FlashAttention.
 QWEN38_ARGS="--no-thinking --text-only --enforce-eager --kv-cache-dtype bfloat16"
 ALL_CONDITIONS=none,bm25,oracle,file,oracle_first,oracle_last
+# Decision step: the helper named outright (oracle_hint), and a second turn in which the model checks its
+# own BM25 answer for re-implemented code (bm25_check; continues the stored bm25 answers of the same run).
+DECISION_CONDITIONS=bm25_check,oracle_hint
 # Agentic condition: the model runs behind a vLLM OpenAI-compatible server with native tool calling.
 # Tool-call parsers per model; Qwen3.8 also needs the same memory flags as above, as server options.
 QWEN3_CODER_SERVE="--tool-call-parser qwen3_coder"
@@ -146,6 +149,12 @@ run_step() {    # run_step <experiment> <hours>
     sleep 10    # let the GPU memory be released before the next step
 }
 
+finish_steps() {    # finish_steps <procedure>: print the status of every step, save it, push the logs
+    echo "=== $1 finished $(date '+%Y-%m-%d %H:%M:%S')"
+    printf '  %s\n' "${STATUS[@]}" | tee "logs/$1-status.txt"
+    bash scripts/push_logs.sh || echo "could not push logs"
+}
+
 experiment() {
     case "$1" in
         qwen)     run "$QWEN" qwen7b-v1 ;;
@@ -198,9 +207,19 @@ experiment() {
                     STATUS+=("agent-$model: SKIPPED, smoke check failed")
                 fi
             done
-            echo "=== c2c3 finished $(date '+%Y-%m-%d %H:%M:%S')"
-            printf '  %s\n' "${STATUS[@]}" | tee "logs/c2c3-status.txt"
-            bash scripts/push_logs.sh || echo "could not push logs" ;;
+            finish_steps c2c3 ;;
+        decision)   # unattended: hint and self-check, all four models, added to the main runs; the two
+                    # vLLM models first (fast), so their results are in even if the GPU is needed early
+            ensure_gpu_free
+            run_step decision-qwen3coder 2
+            run_step decision-qwen38 3
+            run_step decision-qwen7b 4
+            run_step decision-deepseek 5
+            finish_steps decision ;;
+        decision-qwen3coder) CONDITIONS=$DECISION_CONDITIONS run_vllm "$QWEN3_CODER" qwen3coder30b-v1 ;;
+        decision-qwen38)     CONDITIONS=$DECISION_CONDITIONS run_vllm "$QWEN38" qwen38-27b-v1 $QWEN38_ARGS ;;
+        decision-qwen7b)     run "$QWEN" qwen7b-v1 --conditions "$DECISION_CONDITIONS" ;;
+        decision-deepseek)   run "$DEEPSEEK" deepseek67b-v1 --conditions "$DECISION_CONDITIONS" ;;
         *) return 1 ;;
     esac
 }
@@ -232,6 +251,14 @@ usage: ./run.sh <experiment>
   (single steps: dense-qwen7b, dense-deepseek, dense-qwen3coder,
    dense-qwen38, agent-smoke-qwen3coder, agent-smoke-qwen38,
    agent-qwen3coder, agent-qwen38)
+
+  decision     decision step, unattended (~5-7 h), all four models
+               added to the main runs: oracle_hint (the helper named
+               outright) and bm25_check (the model checks its own BM25
+               answer for re-implemented code); order qwen3coder,
+               qwen38, qwen7b, deepseek; status in logs/decision-status.txt
+  (single steps: decision-qwen3coder, decision-qwen38,
+   decision-qwen7b, decision-deepseek)
 
 Finished parts are skipped, so re-running the same experiment resumes it.
 EOF

@@ -15,7 +15,12 @@ import time
 from pathlib import Path
 
 from .index import RepoIndex
-from .prompting import AGENT_CONDITIONS, CONDITIONS, INSTRUCTIONS, TaskContext, build_prompt, load_tasks
+from .prompting import (AGENT_CONDITIONS, CHECK_CONDITIONS, CONDITIONS, INSTRUCTIONS, TaskContext, build_prompt,
+                        check_messages, load_tasks)
+
+
+def prompt_hash(messages: list[dict]) -> str:
+    return hashlib.sha256(json.dumps(messages).encode()).hexdigest()
 
 
 class GenerationFailed(str):
@@ -161,13 +166,19 @@ def main(argv: list[str] | None = None) -> None:
         dense = json.loads(args.dense_rankings.read_text())
         print(f"dense rankings: {args.dense_rankings} ({dense['model']})")
     done = set()
+    previous: dict[tuple, dict] = {}
     if args.out.exists():
-        done = {(r["task_id"], r["condition"], r["instruction"])
-                for r in map(json.loads, args.out.read_text().splitlines())}
+        for r in map(json.loads, args.out.read_text().splitlines()):
+            done.add((r["task_id"], r["condition"], r["instruction"]))
+            previous[(r["task_id"], r["condition"], r["instruction"])] = r
+    if args.rename_helper and any(c in CHECK_CONDITIONS for c in conditions):
+        parser.error("check conditions continue un-renamed conversations; run them without --rename-helper")
 
     indexes: dict[str, RepoIndex] = {}
     jobs = []
     not_renamable = 0
+    missing_first: list[str] = []   # check conditions: base answer not in --out yet
+    changed_first: list[str] = []   # ... or its prompt differs from what this code builds now
     for task in tasks:
         repo_root = args.repos_dir / task["repo"]
         if task["repo"] not in indexes:
@@ -182,15 +193,31 @@ def main(argv: list[str] | None = None) -> None:
             for instruction in instructions:
                 if (task["id"], condition, instruction) in done:
                     continue
-                messages, meta = build_prompt(ctx, condition, instruction, args.k, args.max_file_chars,
+                base = condition.removesuffix("_check") if condition in CHECK_CONDITIONS else condition
+                messages, meta = build_prompt(ctx, base, instruction, args.k, args.max_file_chars,
                                               system_prompt=not args.no_system_prompt,
                                               rename_helper=args.rename_helper, agent_steps=args.agent_steps)
+                if condition in CHECK_CONDITIONS:
+                    # Second turn after this model's own answer under the base condition, from this run.
+                    first = previous.get((task["id"], base, instruction))
+                    if first is None:
+                        missing_first.append(f"{task['id']} {base} {instruction}")
+                        continue
+                    if first["prompt_sha256"] != prompt_hash(messages) or first["model"] != args.model:
+                        changed_first.append(f"{task['id']} {base} {instruction}")
+                        continue
+                    messages = check_messages(messages, first["output"], task["caller_qualname"])
+                    meta.update(first_output=first["output"], first_prompt_sha256=first["prompt_sha256"],
+                                **({"first_error": first["error"]} if first.get("error") else {}))
                 jobs.append(({"task_id": task["id"], "condition": condition, "instruction": instruction,
-                              "model": args.model, **meta,
-                              "prompt_sha256": hashlib.sha256(json.dumps(messages).encode()).hexdigest()},
+                              "model": args.model, **meta, "prompt_sha256": prompt_hash(messages)},
                              messages, ctx, indexes[task["repo"]]))
     if args.rename_helper:
         print(f"{not_renamable} tasks skipped: helper name not unique or common")
+    if missing_first or changed_first:
+        raise SystemExit(f"check conditions: {len(missing_first)} first-turn answers missing from {args.out} "
+                         f"(run the base condition first), {len(changed_first)} built from a different prompt "
+                         f"than this code builds; e.g. {(missing_first + changed_first)[:3]}")
     print(f"{len(tasks)} tasks, {len(jobs)} prompts to generate ({len(done)} already done)")
     if args.dry_run or not jobs:
         if jobs:

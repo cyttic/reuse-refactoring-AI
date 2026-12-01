@@ -67,6 +67,8 @@ always shown, so same-module helpers — all 5 pilot tasks — leaked into every
 | C4 | `oracle` | Base + helper among k−1 BM25 distractors (same budget as C1, seeded position) | Upper bound for retrieval |
 | Cf | `file` | Whole module (realistic IDE-like view) | Reference |
 | C4f / C4l | `oracle_first` / `oracle_last` | Same snippets as C4, helper at rank 1 / rank k (position ablation, opt-in) | Lost-in-the-middle check |
+| C4h | `oracle_hint` | C4 plus one sentence: "`H` from `<path>`, shown above, already implements part of what this function does" (opt-in) | Upper bound for the decision step |
+| C1c | `bm25_check` | Second turn after the model's own C1 answer: check it against the code shown and rewrite it to call existing functions (opt-in; `oracle_check` likewise for C4) | Self-refine (NeurIPS 2023) |
 
 Instruction variants (crossed with every condition), following CodeIF (ACL 2025 Industry):
 - **I-generic:** "Refactor this function to reduce duplication."
@@ -95,6 +97,27 @@ tokens), tool results are shortened and the final answer is requested once (`con
 *In context* = a grep result showed the helper's definition line or read_file covered it. Extra funnel
 columns: no tool call → never saw the helper's name → saw the name but not the definition → ignored →
 broken → success. Run on the two 2025–26 models only; thinking stays off; temperature 0.
+
+### Decision-step conditions (added 2026-12-02)
+
+C2 and C3 showed that finding the helper is not the main loss: with the helper in context, models call it
+in only about half of the cases (the *ignored* stage), also for the agent and the oracle. Two conditions
+target this step, both crossed with the two instructions and run on all four models.
+
+**C4h `oracle_hint`.** The C4 prompt plus one sentence that names the helper and its file and says that it
+already implements part of the function. Nothing else changes, so C4h − C4 measures how much of the
+ignored stage is a failure to *recognise* the helper. Tasks still not reusing under C4h are failures to
+*act* even when told.
+
+**C1c `bm25_check`.** A second turn appended to the stored C1 conversation of the same model (the C1 answer
+is not regenerated): "Now check your new version against the repository code shown above. If it
+re-implements logic that one of those functions already provides, rewrite it to call that function
+instead (with an import if needed). Keep the name, signature and behaviour unchanged. Reply with the final
+complete version of `F` in a single ```python code block, even if nothing changes." A reply without a code
+block keeps the first answer (`check_kept_first`). The check does not name the helper and is the same for
+every task, so it is a deployable pipeline step; it is paired task by task with C1 (McNemar on the same
+tasks). The generator refuses to build a check prompt when the stored C1 prompt hash differs from the
+rebuilt one; all 4 × 258 C1 prompts were verified to match on 2026-12-02.
 
 ## 5. Models
 
