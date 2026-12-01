@@ -1,0 +1,8 @@
+{
+  "run": "qwen3coder30b-agent",
+  "model": "cyankiwi/Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit",
+  "extra_args": "--backend agent --conditions agent --server-url http://127.0.0.1:8011/v1 --served-model-name agent --workers 4",
+  "gpu": "NVIDIA RTX A5000, 24564 MiB",
+  "code_commit": "99dab19abf53c9ac2ea7a6e105e7f0b01fc59965",
+  "started": "2026-12-01 21:40:06"
+}
