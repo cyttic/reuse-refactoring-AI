@@ -1,0 +1,8 @@
+{
+  "run": "agent-smoke-qwen38",
+  "model": "RedHatAI/Qwen3.8-27B-INT4",
+  "extra_args": "--backend agent --conditions agent --server-url http://127.0.0.1:8011/v1 --served-model-name agent --workers 4 --limit 2 --no-thinking",
+  "gpu": "NVIDIA RTX A5000, 24564 MiB",
+  "code_commit": "d57041dc7007d0e47e15119f2655bf79094be9f0",
+  "started": "2026-12-01 21:37:46"
+}
