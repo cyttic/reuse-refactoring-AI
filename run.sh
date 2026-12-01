@@ -99,6 +99,53 @@ run_agent() {   # run_agent <model> <run name> "<vllm serve args>" [extra args f
     stop_server
 }
 
+ensure_gpu_free() {     # before an unattended run: stop the OpenCode server, refuse if the GPU stays busy
+    if tmux has-session -t qwen 2>/dev/null; then
+        echo "stopping the tmux session 'qwen' (OpenCode vLLM server) to free the GPU"
+        tmux kill-session -t qwen
+        sleep 15
+    fi
+    local used
+    used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)
+    if [ "${used:-0}" -gt 2000 ]; then
+        echo "The GPU still uses $used MiB; stop whatever uses it (nvidia-smi below), then start again."
+        nvidia-smi
+        return 1
+    fi
+    echo "GPU free ($used MiB used)"
+}
+
+STATUS=()
+run_step() {    # run_step <experiment> <hours>
+    # The step runs in its own process group. If it is still running after <hours>, the whole group
+    # (generation, tests, vLLM server) is killed, so a hang cannot keep the GPU busy all night. A failed
+    # or killed step does not stop the next one; finished prompts are kept, so a re-run resumes.
+    local name=$1 limit=$(($2 * 3600)) start=$SECONDS pid code
+    echo "=== step '$name' started $(date '+%H:%M:%S'), time limit $2 h"
+    setsid bash ./run.sh "$name" --inside &
+    pid=$!
+    while kill -0 "$pid" 2>/dev/null; do
+        if ((SECONDS - start > limit)); then
+            echo "=== step '$name' still running after $2 h: stopping it and everything it started"
+            kill -TERM -- "-$pid" 2>/dev/null || true
+            sleep 60
+            kill -KILL -- "-$pid" 2>/dev/null || true
+            break
+        fi
+        sleep 30
+    done
+    if wait "$pid"; then code=0; else code=$?; fi
+    local took="$(((SECONDS - start) / 60)) min"
+    if ((SECONDS - start > limit)); then
+        STATUS+=("$name: KILLED after $took (time limit)")
+    elif [ "$code" -eq 0 ]; then
+        STATUS+=("$name: ok ($took)")
+    else
+        STATUS+=("$name: FAILED with exit code $code ($took), see logs/$name.log")
+    fi
+    sleep 10    # let the GPU memory be released before the next step
+}
+
 experiment() {
     case "$1" in
         qwen)     run "$QWEN" qwen7b-v1 ;;
@@ -117,16 +164,43 @@ experiment() {
             CONDITIONS=none,bm25,oracle,file run_vllm "$QWEN38" qwen38-27b-renamed $QWEN38_ARGS --rename-helper ;;
         dense)      # C2: dense retrieval (rankings in data/retrieval/dense_rankings.json), all four models,
                     # added to the main runs like the position ablation
-            run "$QWEN" qwen7b-v1 --conditions dense
-            run "$DEEPSEEK" deepseek67b-v1 --conditions dense
-            CONDITIONS=dense run_vllm "$QWEN3_CODER" qwen3coder30b-v1
-            CONDITIONS=dense run_vllm "$QWEN38" qwen38-27b-v1 $QWEN38_ARGS ;;
+            experiment dense-qwen7b
+            experiment dense-deepseek
+            experiment dense-qwen3coder
+            experiment dense-qwen38 ;;
+        dense-qwen7b)     run "$QWEN" qwen7b-v1 --conditions dense ;;
+        dense-deepseek)   run "$DEEPSEEK" deepseek67b-v1 --conditions dense ;;
+        dense-qwen3coder) CONDITIONS=dense run_vllm "$QWEN3_CODER" qwen3coder30b-v1 ;;
+        dense-qwen38)     CONDITIONS=dense run_vllm "$QWEN38" qwen38-27b-v1 $QWEN38_ARGS ;;
         agent-smoke) # C3 check: 2 tasks x 2 instructions per model, ~10 min in total
-            run_agent "$QWEN3_CODER" agent-smoke-qwen3coder "$QWEN3_CODER_SERVE" --limit 2
-            run_agent "$QWEN38" agent-smoke-qwen38 "$QWEN38_SERVE" --limit 2 --no-thinking ;;
+            experiment agent-smoke-qwen3coder
+            experiment agent-smoke-qwen38 ;;
+        agent-smoke-qwen3coder) run_agent "$QWEN3_CODER" agent-smoke-qwen3coder "$QWEN3_CODER_SERVE" --limit 2 ;;
+        agent-smoke-qwen38)     run_agent "$QWEN38" agent-smoke-qwen38 "$QWEN38_SERVE" --limit 2 --no-thinking ;;
         agent)      # C3: agentic search, the two 2025-26 models (the 7B models are weak at tool calling)
-            run_agent "$QWEN3_CODER" qwen3coder30b-agent "$QWEN3_CODER_SERVE"
-            run_agent "$QWEN38" qwen38-27b-agent "$QWEN38_SERVE" --no-thinking ;;
+            experiment agent-qwen3coder
+            experiment agent-qwen38 ;;
+        agent-qwen3coder) run_agent "$QWEN3_CODER" qwen3coder30b-agent "$QWEN3_CODER_SERVE" ;;
+        agent-qwen38)     run_agent "$QWEN38" qwen38-27b-agent "$QWEN38_SERVE" --no-thinking ;;
+        c2c3)       # unattended: every C2 and C3 step, each with a time limit; see run_step
+            ensure_gpu_free
+            run_step dense-qwen7b 3
+            run_step dense-deepseek 3
+            run_step dense-qwen3coder 2
+            run_step dense-qwen38 2
+            run_step agent-smoke-qwen3coder 1
+            run_step agent-smoke-qwen38 1
+            for model in qwen3coder qwen38; do
+                hours=6; [ "$model" = qwen38 ] && hours=10
+                if .venv/bin/python scripts/check_agent_smoke.py "results/agent-smoke-$model"; then
+                    run_step "agent-$model" "$hours"
+                else
+                    STATUS+=("agent-$model: SKIPPED, smoke check failed")
+                fi
+            done
+            echo "=== c2c3 finished $(date '+%Y-%m-%d %H:%M:%S')"
+            printf '  %s\n' "${STATUS[@]}" | tee "logs/c2c3-status.txt"
+            bash scripts/push_logs.sh || echo "could not push logs" ;;
         *) return 1 ;;
     esac
 }
@@ -147,11 +221,17 @@ usage: ./run.sh <experiment>
   renamed     contamination check: both new models with the helper
               renamed in the prompt (~15 min + ~2.5 h)
 
+  c2c3         everything below, unattended (overnight, ~10-14 h): each
+               step with a time limit, full agent runs only after a
+               passing smoke check, status in logs/c2c3-status.txt
   dense        C2: dense retrieval, all four models, added to the
                main runs (~1 h + 1 h + 30 min + 45 min)
   agent-smoke  C3 check: agentic search on 2 tasks per model (~10 min)
   agent        C3: agentic search, Qwen3-Coder then Qwen3.8
                (~2-3 h + ~4-6 h); stop other vLLM servers first
+  (single steps: dense-qwen7b, dense-deepseek, dense-qwen3coder,
+   dense-qwen38, agent-smoke-qwen3coder, agent-smoke-qwen38,
+   agent-qwen3coder, agent-qwen38)
 
 Finished parts are skipped, so re-running the same experiment resumes it.
 EOF
