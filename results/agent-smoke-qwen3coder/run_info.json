@@ -1,0 +1,8 @@
+{
+  "run": "agent-smoke-qwen3coder",
+  "model": "cyankiwi/Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit",
+  "extra_args": "--backend agent --conditions agent --server-url http://127.0.0.1:8011/v1 --served-model-name agent --workers 4 --limit 2",
+  "gpu": "NVIDIA RTX A5000, 24564 MiB",
+  "code_commit": "6ad84595e9785f01fcc9b9ef34110a433d2d5913",
+  "started": "2026-12-01 21:36:37"
+}

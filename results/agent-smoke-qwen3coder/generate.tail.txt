@@ -1,0 +1,5 @@
+2 tasks, 4 prompts to generate (0 already done)
+  1/4 reuse   calls= 7 def_found=True     9s boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  2/4 generic calls= 4 def_found=True    10s boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  3/4 generic calls= 5 def_found=True    11s boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  4/4 reuse   calls= 4 def_found=True    11s boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
