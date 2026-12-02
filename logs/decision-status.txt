@@ -1,0 +1,4 @@
+  decision-qwen3coder: ok (45 min)
+  decision-qwen38: ok (63 min)
+  decision-qwen7b: ok (87 min)
+  decision-deepseek: ok (150 min)

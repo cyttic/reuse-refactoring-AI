@@ -3364,3 +3364,6 @@ experiment 'agent-qwen38' done
   agent-smoke-qwen38: ok (2 min)
   agent-qwen3coder: ok (43 min)
   agent-qwen38: ok (105 min)
+pushed logs/
+experiment 'c2c3' done
+=== 2026-12-02 00:08:19 stopped with exit code 0

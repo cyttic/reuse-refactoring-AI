@@ -1,0 +1,1149 @@
+=== 2026-12-02 03:34:37 starting 'decision-deepseek' (code a37e463)
+Already up to date.
+boltons: 4e5faa3
+cachetools: 6f23e2a
+click: 2247b35
+mistune: f7ec702
+parso: b26da16
+pycparser: 3ec766b
+pyflakes: f0a8b98
+pygments: 156d85f
+python-tabulate: 268615a
+sqlparse: 60cdc64
+tomlkit: eddd27e
+toolz: 451af60
+129 tasks, 516 prompts to generate (1806 already done)
+loading deepseek-ai/deepseek-coder-6.7b-instruct (downloads on first use) ...
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:02<14:08,  2.93s/it]Loading weights:   1%|          | 3/291 [00:03<05:26,  1.13s/it]Loading weights:   2%|▏         | 5/291 [00:04<02:56,  1.62it/s]Loading weights:   2%|▏         | 6/291 [00:04<02:37,  1.81it/s]Loading weights:   2%|▏         | 7/291 [00:05<02:32,  1.86it/s]Loading weights:   3%|▎         | 10/291 [00:05<01:15,  3.73it/s]Loading weights:   4%|▍         | 11/291 [00:05<01:37,  2.87it/s]Loading weights:   5%|▍         | 14/291 [00:06<01:37,  2.85it/s]Loading weights:   5%|▌         | 16/291 [00:07<01:27,  3.13it/s]Loading weights:   6%|▌         | 18/291 [00:07<01:09,  3.94it/s]Loading weights:   7%|▋         | 20/291 [00:08<01:21,  3.34it/s]Loading weights:   8%|▊         | 23/291 [00:09<01:36,  2.78it/s]Loading weights:   9%|▉         | 27/291 [00:10<01:02,  4.25it/s]Loading weights:  10%|▉         | 29/291 [00:10<01:12,  3.63it/s]Loading weights:  11%|█         | 32/291 [00:11<01:05,  3.94it/s]Loading weights:  11%|█▏        | 33/291 [00:12<01:22,  3.12it/s]Loading weights:  12%|█▏        | 36/291 [00:12<01:04,  3.95it/s]Loading weights:  13%|█▎        | 39/291 [00:13<00:51,  4.90it/s]Loading weights:  14%|█▍        | 41/291 [00:14<01:18,  3.18it/s]Loading weights:  16%|█▌        | 46/291 [00:14<00:45,  5.40it/s]Loading weights:  16%|█▋        | 48/291 [00:15<00:55,  4.36it/s]Loading weights:  17%|█▋        | 50/291 [00:16<01:10,  3.39it/s]Loading weights:  18%|█▊        | 51/291 [00:16<01:14,  3.23it/s]Loading weights:  19%|█▉        | 55/291 [00:17<00:54,  4.36it/s]Loading weights:  20%|█▉        | 57/291 [00:17<00:58,  4.03it/s]Loading weights:  20%|██        | 59/291 [00:17<00:45,  5.04it/s]Loading weights:  21%|██        | 60/291 [00:18<01:09,  3.30it/s]Loading weights:  22%|██▏       | 65/291 [00:19<00:48,  4.65it/s]Loading weights:  23%|██▎       | 68/291 [00:20<01:05,  3.39it/s]Loading weights:  24%|██▎       | 69/291 [00:21<01:07,  3.31it/s]Loading weights:  25%|██▍       | 72/291 [00:22<01:02,  3.50it/s]Loading weights:  26%|██▋       | 77/291 [00:22<00:44,  4.76it/s]Loading weights:  27%|██▋       | 78/291 [00:23<00:49,  4.32it/s]Loading weights:  28%|██▊       | 81/291 [00:23<00:48,  4.32it/s]Loading weights:  29%|██▉       | 85/291 [00:24<00:36,  5.62it/s]Loading weights:  30%|██▉       | 86/291 [00:24<00:44,  4.65it/s]Loading weights:  30%|██▉       | 87/291 [00:25<00:54,  3.76it/s]Loading weights:  31%|███▏      | 91/291 [00:25<00:38,  5.15it/s]Loading weights:  32%|███▏      | 92/291 [00:26<00:46,  4.31it/s]Loading weights:  33%|███▎      | 95/291 [00:27<01:01,  3.17it/s]Loading weights:  34%|███▍      | 99/291 [00:27<00:39,  4.85it/s]Loading weights:  35%|███▍      | 101/291 [00:28<00:49,  3.83it/s]Loading weights:  36%|███▌      | 104/291 [00:28<00:36,  5.09it/s]Loading weights:  36%|███▌      | 105/291 [00:29<00:47,  3.94it/s]Loading weights:  37%|███▋      | 107/291 [00:29<00:41,  4.41it/s]Loading weights:  37%|███▋      | 109/291 [00:29<00:37,  4.85it/s]Loading weights:  38%|███▊      | 110/291 [00:30<00:34,  5.31it/s]Loading weights:  38%|███▊      | 112/291 [00:31<00:52,  3.40it/s]Loading weights:  39%|███▉      | 114/291 [00:31<00:56,  3.13it/s]Loading weights:  40%|███▉      | 115/291 [00:31<00:49,  3.54it/s]Loading weights:  41%|████      | 118/291 [00:33<00:55,  3.12it/s]Loading weights:  42%|████▏     | 122/291 [00:33<00:38,  4.33it/s]Loading weights:  42%|████▏     | 123/291 [00:34<00:56,  2.97it/s]Loading weights:  43%|████▎     | 126/291 [00:34<00:42,  3.91it/s]Loading weights:  44%|████▍     | 129/291 [00:35<00:38,  4.21it/s]Loading weights:  45%|████▌     | 131/291 [00:36<00:43,  3.66it/s]Loading weights:  45%|████▌     | 132/291 [00:36<00:44,  3.58it/s]Loading weights:  46%|████▋     | 135/291 [00:37<00:35,  4.34it/s]Loading weights:  47%|████▋     | 136/291 [00:37<00:36,  4.24it/s]Loading weights:  47%|████▋     | 138/291 [00:38<00:52,  2.91it/s]Loading weights:  48%|████▊     | 139/291 [00:38<00:46,  3.26it/s]Loading weights:  48%|████▊     | 140/291 [00:38<00:43,  3.49it/s]Loading weights:  48%|████▊     | 141/291 [00:38<00:36,  4.06it/s]Loading weights:  50%|████▉     | 145/291 [00:39<00:26,  5.57it/s]Loading weights:  51%|█████     | 147/291 [00:39<00:28,  5.10it/s]Loading weights:  51%|█████     | 149/291 [00:40<00:33,  4.29it/s]Loading weights:  52%|█████▏    | 150/291 [00:41<00:45,  3.12it/s]Loading weights:  53%|█████▎    | 154/291 [00:42<00:34,  3.94it/s]Loading weights:  53%|█████▎    | 155/291 [00:43<00:52,  2.59it/s]Loading weights:  55%|█████▍    | 160/291 [00:43<00:25,  5.08it/s]Loading weights:  56%|█████▌    | 162/291 [00:43<00:26,  4.82it/s]Loading weights:  56%|█████▋    | 164/291 [00:44<00:24,  5.28it/s]Loading weights:  57%|█████▋    | 166/291 [00:45<00:42,  2.96it/s]Loading weights:  58%|█████▊    | 169/291 [00:45<00:30,  3.98it/s]Loading weights:  59%|█████▉    | 173/291 [00:46<00:27,  4.32it/s]Loading weights:  60%|██████    | 176/291 [00:47<00:23,  4.86it/s]Loading weights:  61%|██████    | 177/291 [00:47<00:29,  3.92it/s]Loading weights:  62%|██████▏   | 181/291 [00:48<00:25,  4.27it/s]Loading weights:  64%|██████▎   | 185/291 [00:49<00:26,  4.04it/s]Loading weights:  64%|██████▍   | 187/291 [00:49<00:23,  4.45it/s]Loading weights:  65%|██████▌   | 190/291 [00:50<00:18,  5.43it/s]Loading weights:  66%|██████▌   | 191/291 [00:50<00:22,  4.52it/s]Loading weights:  66%|██████▌   | 192/291 [00:50<00:20,  4.75it/s]Loading weights:  67%|██████▋   | 194/291 [00:51<00:22,  4.39it/s]Loading weights:  67%|██████▋   | 195/291 [00:52<00:35,  2.73it/s]Loading weights:  69%|██████▊   | 200/291 [00:52<00:19,  4.65it/s]Loading weights:  69%|██████▉   | 201/291 [00:53<00:22,  3.95it/s]Loading weights:  69%|██████▉   | 202/291 [00:53<00:20,  4.35it/s]Loading weights:  70%|███████   | 204/291 [00:54<00:22,  3.92it/s]Loading weights:  71%|███████   | 206/291 [00:54<00:16,  5.05it/s]Loading weights:  71%|███████▏  | 208/291 [00:54<00:15,  5.47it/s]Loading weights:  72%|███████▏  | 209/291 [00:55<00:21,  3.75it/s]Loading weights:  73%|███████▎  | 212/291 [00:55<00:17,  4.51it/s]Loading weights:  73%|███████▎  | 213/291 [00:56<00:20,  3.78it/s]Loading weights:  74%|███████▎  | 214/291 [00:56<00:19,  4.02it/s]Loading weights:  75%|███████▍  | 217/291 [00:56<00:13,  5.59it/s]Loading weights:  75%|███████▍  | 218/291 [00:56<00:13,  5.53it/s]Loading weights:  75%|███████▌  | 219/291 [00:57<00:15,  4.75it/s]Loading weights:  76%|███████▌  | 221/291 [00:58<00:22,  3.08it/s]Loading weights:  76%|███████▋  | 222/291 [00:58<00:19,  3.54it/s]Loading weights:  77%|███████▋  | 223/291 [00:58<00:16,  4.13it/s]Loading weights:  77%|███████▋  | 224/291 [00:58<00:15,  4.32it/s]Loading weights:  78%|███████▊  | 226/291 [00:58<00:12,  5.06it/s]Loading weights:  78%|███████▊  | 227/291 [00:59<00:16,  3.81it/s]Loading weights:  78%|███████▊  | 228/291 [00:59<00:20,  3.14it/s]Loading weights:  79%|███████▊  | 229/291 [01:00<00:26,  2.31it/s]Loading weights:  80%|████████  | 233/291 [01:00<00:11,  4.84it/s]Loading weights:  80%|████████  | 234/291 [01:01<00:20,  2.74it/s]Loading weights:  82%|████████▏ | 239/291 [01:02<00:12,  4.08it/s]Loading weights:  82%|████████▏ | 240/291 [01:02<00:12,  4.00it/s]Loading weights:  83%|████████▎ | 242/291 [01:03<00:09,  5.06it/s]Loading weights:  84%|████████▎ | 243/291 [01:03<00:13,  3.69it/s]Loading weights:  84%|████████▍ | 245/291 [01:04<00:11,  4.02it/s]Loading weights:  85%|████████▌ | 248/291 [01:05<00:11,  3.62it/s]Loading weights:  86%|████████▌ | 249/291 [01:05<00:11,  3.53it/s]Loading weights:  86%|████████▋ | 251/291 [01:05<00:08,  4.45it/s]Loading weights:  87%|████████▋ | 253/291 [01:05<00:07,  4.75it/s]Loading weights:  87%|████████▋ | 254/291 [01:06<00:10,  3.40it/s]Loading weights:  88%|████████▊ | 257/291 [01:07<00:08,  3.83it/s]Loading weights:  89%|████████▊ | 258/291 [01:07<00:10,  3.15it/s]Loading weights:  89%|████████▉ | 259/291 [01:08<00:09,  3.40it/s]Loading weights:  90%|████████▉ | 261/291 [01:08<00:06,  4.50it/s]Loading weights:  90%|█████████ | 263/291 [01:08<00:06,  4.16it/s]Loading weights:  91%|█████████▏| 266/291 [01:09<00:05,  4.25it/s]Loading weights:  92%|█████████▏| 267/291 [01:10<00:07,  3.10it/s]Loading weights:  93%|█████████▎| 271/291 [01:10<00:04,  4.93it/s]Loading weights:  93%|█████████▎| 272/291 [01:11<00:05,  3.74it/s]Loading weights:  95%|█████████▍| 275/291 [01:12<00:05,  3.20it/s]Loading weights:  96%|█████████▌| 279/291 [01:13<00:03,  3.41it/s]Loading weights:  98%|█████████▊| 284/291 [01:14<00:01,  3.55it/s]Loading weights: 100%|█████████▉| 290/291 [01:14<00:00,  5.72it/s]Loading weights: 100%|██████████| 291/291 [01:14<00:00,  3.89it/s]
+model loaded on cuda:0
+    prompt 1/64: 1512 tokens in, 194 out, 10s
+    prompt 2/64: 1654 tokens in, 312 out, 9s
+    prompt 3/64: 1272 tokens in, 325 out, 9s
+    prompt 4/64: 1292 tokens in, 325 out, 9s
+    prompt 5/64: 1266 tokens in, 204 out, 6s
+    prompt 6/64: 1375 tokens in, 298 out, 9s
+    prompt 7/64: 1068 tokens in, 278 out, 8s
+    prompt 8/64: 1088 tokens in, 286 out, 8s
+    prompt 9/64: 1180 tokens in, 246 out, 7s
+    prompt 10/64: 1181 tokens in, 158 out, 5s
+    prompt 11/64: 960 tokens in, 206 out, 6s
+    prompt 12/64: 980 tokens in, 164 out, 5s
+    prompt 13/64: 2042 tokens in, 165 out, 5s
+    prompt 14/64: 2303 tokens in, 184 out, 6s
+    prompt 15/64: 1739 tokens in, 120 out, 4s
+    prompt 16/64: 1759 tokens in, 303 out, 9s
+    prompt 17/64: 1848 tokens in, 307 out, 9s
+    prompt 18/64: 1934 tokens in, 351 out, 11s
+    prompt 19/64: 1540 tokens in, 354 out, 11s
+    prompt 20/64: 1560 tokens in, 318 out, 10s
+    prompt 21/64: 2937 tokens in, 389 out, 13s
+    prompt 22/64: 3247 tokens in, 418 out, 15s
+    prompt 23/64: 2546 tokens in, 351 out, 12s
+    prompt 24/64: 2566 tokens in, 310 out, 10s
+    prompt 25/64: 1230 tokens in, 117 out, 4s
+    prompt 26/64: 1810 tokens in, 143 out, 5s
+    prompt 27/64: 1058 tokens in, 116 out, 3s
+    prompt 28/64: 1078 tokens in, 178 out, 5s
+    prompt 29/64: 764 tokens in, 167 out, 5s
+    prompt 30/64: 807 tokens in, 178 out, 5s
+    prompt 31/64: 614 tokens in, 124 out, 3s
+    prompt 32/64: 634 tokens in, 125 out, 3s
+    prompt 33/64: 731 tokens in, 137 out, 4s
+    prompt 34/64: 959 tokens in, 210 out, 6s
+    prompt 35/64: 622 tokens in, 42 out, 1s
+    prompt 36/64: 642 tokens in, 42 out, 1s
+    prompt 37/64: 1893 tokens in, 200 out, 6s
+    prompt 38/64: 1944 tokens in, 244 out, 8s
+    prompt 39/64: 1643 tokens in, 133 out, 4s
+    prompt 40/64: 1663 tokens in, 203 out, 6s
+    prompt 41/64: 4288 tokens in, 426 out, 16s
+    prompt 42/64: 4319 tokens in, 601 out, 22s
+    prompt 43/64: 2811 tokens in, 577 out, 19s
+    prompt 44/64: 2831 tokens in, 613 out, 20s
+    prompt 45/64: 2352 tokens in, 455 out, 15s
+    prompt 46/64: 2264 tokens in, 418 out, 13s
+    prompt 47/64: 1941 tokens in, 353 out, 11s
+    prompt 48/64: 1961 tokens in, 355 out, 11s
+    prompt 49/64: 1354 tokens in, 201 out, 6s
+    prompt 50/64: 1311 tokens in, 214 out, 6s
+    prompt 51/64: 1029 tokens in, 267 out, 8s
+    prompt 52/64: 1049 tokens in, 177 out, 5s
+    prompt 53/64: 1221 tokens in, 251 out, 7s
+    prompt 54/64: 3101 tokens in, 358 out, 12s
+    prompt 55/64: 960 tokens in, 180 out, 5s
+    prompt 56/64: 980 tokens in, 180 out, 5s
+    prompt 57/64: 1509 tokens in, 221 out, 7s
+    prompt 58/64: 1480 tokens in, 389 out, 12s
+    prompt 59/64: 1097 tokens in, 192 out, 6s
+    prompt 60/64: 1117 tokens in, 247 out, 7s
+    prompt 61/64: 1736 tokens in, 249 out, 8s
+    prompt 62/64: 3407 tokens in, 214 out, 8s
+    prompt 63/64: 1285 tokens in, 181 out, 5s
+    prompt 64/64: 1305 tokens in, 173 out, 5s
+  64/516 prompts (518s for this chunk)
+    prompt 1/64: 1836 tokens in, 238 out, 7s
+    prompt 2/64: 1889 tokens in, 243 out, 8s
+    prompt 3/64: 1554 tokens in, 258 out, 8s
+    prompt 4/64: 1574 tokens in, 209 out, 6s
+    prompt 5/64: 2161 tokens in, 595 out, 19s
+    prompt 6/64: 2181 tokens in, 470 out, 15s
+    prompt 7/64: 1579 tokens in, 516 out, 15s
+    prompt 8/64: 1599 tokens in, 509 out, 15s
+    prompt 9/64: 1739 tokens in, 218 out, 7s
+    prompt 10/64: 1828 tokens in, 217 out, 7s
+    prompt 11/64: 1556 tokens in, 134 out, 4s
+    prompt 12/64: 1576 tokens in, 141 out, 4s
+    prompt 13/64: 3528 tokens in, 332 out, 12s
+    prompt 14/64: 3503 tokens in, 300 out, 11s
+    prompt 15/64: 3201 tokens in, 512 out, 18s
+    prompt 16/64: 3221 tokens in, 591 out, 20s
+    prompt 17/64: 1799 tokens in, 349 out, 11s
+    prompt 18/64: 1827 tokens in, 410 out, 13s
+    prompt 19/64: 1314 tokens in, 354 out, 10s
+    prompt 20/64: 1334 tokens in, 363 out, 11s
+    prompt 21/64: 1550 tokens in, 341 out, 10s
+    prompt 22/64: 1576 tokens in, 203 out, 6s
+    prompt 23/64: 1337 tokens in, 605 out, 18s
+    prompt 24/64: 1357 tokens in, 605 out, 18s
+    prompt 25/64: 1722 tokens in, 161 out, 5s
+    prompt 26/64: 1737 tokens in, 177 out, 6s
+    prompt 27/64: 1354 tokens in, 199 out, 6s
+    prompt 28/64: 1374 tokens in, 176 out, 5s
+    prompt 29/64: 1651 tokens in, 217 out, 7s
+    prompt 30/64: 1756 tokens in, 277 out, 9s
+    prompt 31/64: 1261 tokens in, 275 out, 8s
+    prompt 32/64: 1281 tokens in, 244 out, 7s
+    prompt 33/64: 1879 tokens in, 206 out, 6s
+    prompt 34/64: 1851 tokens in, 259 out, 8s
+    prompt 35/64: 1622 tokens in, 226 out, 7s
+    prompt 36/64: 1642 tokens in, 271 out, 8s
+    prompt 37/64: 3402 tokens in, 709 out, 25s
+    prompt 38/64: 3311 tokens in, 591 out, 20s
+    prompt 39/64: 2711 tokens in, 614 out, 20s
+    prompt 40/64: 2731 tokens in, 616 out, 20s
+    prompt 41/64: 2639 tokens in, 442 out, 15s
+    prompt 42/64: 2704 tokens in, 461 out, 15s
+    prompt 43/64: 1933 tokens in, 453 out, 14s
+    prompt 44/64: 1953 tokens in, 552 out, 17s
+    prompt 45/64: 2320 tokens in, 451 out, 14s
+    prompt 46/64: 2531 tokens in, 538 out, 18s
+    prompt 47/64: 1842 tokens in, 205 out, 6s
+    prompt 48/64: 1862 tokens in, 385 out, 12s
+    prompt 49/64: 6121 tokens in, 415 out, 18s
+    prompt 50/64: 6141 tokens in, 380 out, 16s
+    prompt 51/64: 5659 tokens in, 340 out, 14s
+    prompt 52/64: 5679 tokens in, 392 out, 16s
+    prompt 53/64: 3510 tokens in, 208 out, 8s
+    prompt 54/64: 3442 tokens in, 162 out, 6s
+    prompt 55/64: 2964 tokens in, 99 out, 4s
+    prompt 56/64: 2984 tokens in, 99 out, 4s
+    prompt 57/64: 2796 tokens in, 516 out, 17s
+    prompt 58/64: 2878 tokens in, 857 out, 29s
+    prompt 59/64: 1821 tokens in, 644 out, 20s
+    prompt 60/64: 1841 tokens in, 674 out, 21s
+    prompt 61/64: 3210 tokens in, 617 out, 21s
+    prompt 62/64: 3482 tokens in, 728 out, 25s
+    prompt 63/64: 2228 tokens in, 494 out, 16s
+    prompt 64/64: 2248 tokens in, 572 out, 18s
+  128/516 prompts (808s for this chunk)
+    prompt 1/64: 2913 tokens in, 499 out, 17s
+    prompt 2/64: 2955 tokens in, 584 out, 20s
+    prompt 3/64: 2333 tokens in, 565 out, 18s
+    prompt 4/64: 2353 tokens in, 564 out, 18s
+    prompt 5/64: 1987 tokens in, 504 out, 16s
+    prompt 6/64: 2111 tokens in, 367 out, 12s
+    prompt 7/64: 1105 tokens in, 370 out, 11s
+    prompt 8/64: 1125 tokens in, 324 out, 9s
+    prompt 9/64: 1693 tokens in, 238 out, 7s
+    prompt 10/64: 1708 tokens in, 264 out, 8s
+    prompt 11/64: 1413 tokens in, 267 out, 8s
+    prompt 12/64: 1433 tokens in, 166 out, 5s
+    prompt 13/64: 2276 tokens in, 195 out, 6s
+    prompt 14/64: 2361 tokens in, 585 out, 19s
+    prompt 15/64: 1397 tokens in, 354 out, 10s
+    prompt 16/64: 1417 tokens in, 490 out, 14s
+    prompt 17/64: 2050 tokens in, 226 out, 7s
+    prompt 18/64: 2072 tokens in, 124 out, 4s
+    prompt 19/64: 1373 tokens in, 214 out, 6s
+    prompt 20/64: 1393 tokens in, 221 out, 7s
+    prompt 21/64: 2192 tokens in, 292 out, 9s
+    prompt 22/64: 2047 tokens in, 255 out, 8s
+    prompt 23/64: 1539 tokens in, 397 out, 12s
+    prompt 24/64: 1559 tokens in, 480 out, 14s
+    prompt 25/64: 1522 tokens in, 245 out, 7s
+    prompt 26/64: 1505 tokens in, 245 out, 7s
+    prompt 27/64: 1218 tokens in, 400 out, 12s
+    prompt 28/64: 1238 tokens in, 222 out, 7s
+    prompt 29/64: 1468 tokens in, 319 out, 10s
+    prompt 30/64: 1315 tokens in, 148 out, 4s
+    prompt 31/64: 1107 tokens in, 247 out, 7s
+    prompt 32/64: 1127 tokens in, 262 out, 8s
+    prompt 33/64: 1289 tokens in, 159 out, 5s
+    prompt 34/64: 1329 tokens in, 185 out, 6s
+    prompt 35/64: 1092 tokens in, 235 out, 7s
+    prompt 36/64: 1112 tokens in, 152 out, 4s
+    prompt 37/64: 2132 tokens in, 419 out, 13s
+    prompt 38/64: 2137 tokens in, 416 out, 13s
+    prompt 39/64: 1648 tokens in, 518 out, 16s
+    prompt 40/64: 1668 tokens in, 435 out, 13s
+    prompt 41/64: 2097 tokens in, 369 out, 12s
+    prompt 42/64: 1831 tokens in, 226 out, 7s
+    prompt 43/64: 1421 tokens in, 573 out, 17s
+    prompt 44/64: 1441 tokens in, 352 out, 10s
+    prompt 45/64: 1913 tokens in, 399 out, 12s
+    prompt 46/64: 1940 tokens in, 334 out, 10s
+    prompt 47/64: 1548 tokens in, 392 out, 12s
+    prompt 48/64: 1568 tokens in, 299 out, 9s
+    prompt 49/64: 2070 tokens in, 373 out, 12s
+    prompt 50/64: 1848 tokens in, 197 out, 6s
+    prompt 51/64: 1422 tokens in, 607 out, 18s
+    prompt 52/64: 1442 tokens in, 551 out, 16s
+    prompt 53/64: 2250 tokens in, 239 out, 8s
+    prompt 54/64: 2151 tokens in, 461 out, 15s
+    prompt 55/64: 1605 tokens in, 355 out, 11s
+    prompt 56/64: 1625 tokens in, 463 out, 14s
+    prompt 57/64: 3352 tokens in, 329 out, 12s
+    prompt 58/64: 3426 tokens in, 317 out, 11s
+    prompt 59/64: 2814 tokens in, 395 out, 13s
+    prompt 60/64: 2834 tokens in, 759 out, 25s
+    prompt 61/64: 2268 tokens in, 485 out, 15s
+    prompt 62/64: 2471 tokens in, 486 out, 16s
+    prompt 63/64: 1765 tokens in, 646 out, 20s
+    prompt 64/64: 1785 tokens in, 437 out, 13s
+  192/516 prompts (722s for this chunk)
+    prompt 1/64: 1919 tokens in, 204 out, 6s
+    prompt 2/64: 1939 tokens in, 213 out, 7s
+    prompt 3/64: 1602 tokens in, 112 out, 4s
+    prompt 4/64: 1622 tokens in, 185 out, 6s
+    prompt 5/64: 4616 tokens in, 690 out, 26s
+    prompt 6/64: 4202 tokens in, 525 out, 19s
+    prompt 7/64: 3632 tokens in, 360 out, 13s
+    prompt 8/64: 3652 tokens in, 432 out, 15s
+    prompt 9/64: 1818 tokens in, 287 out, 9s
+    prompt 10/64: 1834 tokens in, 290 out, 9s
+    prompt 11/64: 1491 tokens in, 270 out, 8s
+    prompt 12/64: 1511 tokens in, 287 out, 9s
+    prompt 13/64: 5108 tokens in, 274 out, 11s
+    prompt 14/64: 4975 tokens in, 665 out, 26s
+    prompt 15/64: 4328 tokens in, 598 out, 22s
+    prompt 16/64: 4348 tokens in, 693 out, 26s
+    prompt 17/64: 2540 tokens in, 411 out, 13s
+    prompt 18/64: 2554 tokens in, 434 out, 14s
+    prompt 19/64: 2201 tokens in, 278 out, 9s
+    prompt 20/64: 2221 tokens in, 248 out, 8s
+    prompt 21/64: 1455 tokens in, 142 out, 4s
+    prompt 22/64: 1468 tokens in, 137 out, 4s
+    prompt 23/64: 1275 tokens in, 106 out, 3s
+    prompt 24/64: 1295 tokens in, 98 out, 3s
+    prompt 25/64: 3034 tokens in, 425 out, 14s
+    prompt 26/64: 3075 tokens in, 417 out, 14s
+    prompt 27/64: 2621 tokens in, 356 out, 12s
+    prompt 28/64: 2641 tokens in, 366 out, 12s
+    prompt 29/64: 5312 tokens in, 546 out, 22s
+    prompt 30/64: 5491 tokens in, 368 out, 15s
+    prompt 31/64: 4777 tokens in, 437 out, 17s
+    prompt 32/64: 4797 tokens in, 620 out, 24s
+    prompt 33/64: 4216 tokens in, 201 out, 8s
+    prompt 34/64: 4321 tokens in, 247 out, 10s
+    prompt 35/64: 3792 tokens in, 599 out, 22s
+    prompt 36/64: 3812 tokens in, 445 out, 16s
+    prompt 37/64: 5069 tokens in, 690 out, 27s
+    prompt 38/64: 5054 tokens in, 623 out, 24s
+    prompt 39/64: 4444 tokens in, 722 out, 27s
+    prompt 40/64: 4464 tokens in, 722 out, 27s
+    prompt 41/64: 1366 tokens in, 223 out, 7s
+    prompt 42/64: 1467 tokens in, 271 out, 8s
+    prompt 43/64: 1000 tokens in, 184 out, 5s
+    prompt 44/64: 1020 tokens in, 183 out, 5s
+    prompt 45/64: 3719 tokens in, 409 out, 15s
+    prompt 46/64: 3574 tokens in, 342 out, 12s
+    prompt 47/64: 3202 tokens in, 397 out, 14s
+    prompt 48/64: 3222 tokens in, 375 out, 13s
+    prompt 49/64: 2997 tokens in, 275 out, 10s
+    prompt 50/64: 3131 tokens in, 233 out, 8s
+    prompt 51/64: 2640 tokens in, 306 out, 10s
+    prompt 52/64: 2660 tokens in, 296 out, 10s
+    prompt 53/64: 3186 tokens in, 280 out, 10s
+    prompt 54/64: 3127 tokens in, 230 out, 8s
+    prompt 55/64: 2565 tokens in, 379 out, 12s
+    prompt 56/64: 2585 tokens in, 376 out, 12s
+    prompt 57/64: 2292 tokens in, 240 out, 8s
+    prompt 58/64: 2518 tokens in, 663 out, 22s
+    prompt 59/64: 1824 tokens in, 389 out, 12s
+    prompt 60/64: 1844 tokens in, 403 out, 12s
+    prompt 61/64: 2995 tokens in, 253 out, 9s
+    prompt 62/64: 3030 tokens in, 264 out, 9s
+    prompt 63/64: 2369 tokens in, 516 out, 17s
+    prompt 64/64: 2389 tokens in, 778 out, 25s
+  256/516 prompts (844s for this chunk)
+    prompt 1/64: 1428 tokens in, 165 out, 5s
+    prompt 2/64: 1483 tokens in, 292 out, 9s
+    prompt 3/64: 1124 tokens in, 213 out, 6s
+    prompt 4/64: 1144 tokens in, 339 out, 10s
+    prompt 5/64: 1702 tokens in, 256 out, 8s
+    prompt 6/64: 1829 tokens in, 183 out, 6s
+    prompt 7/64: 1456 tokens in, 340 out, 10s
+    prompt 8/64: 1476 tokens in, 355 out, 11s
+    prompt 9/64: 2037 tokens in, 400 out, 13s
+    prompt 10/64: 1971 tokens in, 272 out, 9s
+    prompt 11/64: 1563 tokens in, 444 out, 13s
+    prompt 12/64: 1583 tokens in, 279 out, 8s
+    prompt 13/64: 3096 tokens in, 648 out, 22s
+    prompt 14/64: 3143 tokens in, 506 out, 17s
+    prompt 15/64: 2440 tokens in, 478 out, 15s
+    prompt 16/64: 2460 tokens in, 505 out, 16s
+    prompt 17/64: 2336 tokens in, 252 out, 8s
+    prompt 18/64: 2539 tokens in, 251 out, 8s
+    prompt 19/64: 2163 tokens in, 199 out, 6s
+    prompt 20/64: 2183 tokens in, 164 out, 5s
+    prompt 21/64: 2279 tokens in, 533 out, 17s
+    prompt 22/64: 2299 tokens in, 489 out, 16s
+    prompt 23/64: 1600 tokens in, 471 out, 14s
+    prompt 24/64: 1620 tokens in, 462 out, 14s
+    prompt 25/64: 1958 tokens in, 371 out, 12s
+    prompt 26/64: 1824 tokens in, 399 out, 12s
+    prompt 27/64: 1435 tokens in, 297 out, 9s
+    prompt 28/64: 1455 tokens in, 331 out, 10s
+    prompt 29/64: 2810 tokens in, 643 out, 21s
+    prompt 30/64: 2830 tokens in, 676 out, 23s
+    prompt 31/64: 1509 tokens in, 430 out, 13s
+    prompt 32/64: 1529 tokens in, 426 out, 13s
+    prompt 33/64: 2565 tokens in, 243 out, 8s
+    prompt 34/64: 2585 tokens in, 238 out, 8s
+    prompt 35/64: 1377 tokens in, 251 out, 7s
+    prompt 36/64: 1397 tokens in, 378 out, 11s
+    prompt 37/64: 2750 tokens in, 531 out, 18s
+    prompt 38/64: 2946 tokens in, 242 out, 8s
+    prompt 39/64: 1928 tokens in, 342 out, 11s
+    prompt 40/64: 1948 tokens in, 377 out, 12s
+    prompt 41/64: 2138 tokens in, 535 out, 17s
+    prompt 42/64: 2152 tokens in, 478 out, 15s
+    prompt 43/64: 1670 tokens in, 490 out, 15s
+    prompt 44/64: 1690 tokens in, 508 out, 15s
+    prompt 45/64: 2931 tokens in, 499 out, 17s
+    prompt 46/64: 2879 tokens in, 435 out, 15s
+    prompt 47/64: 1931 tokens in, 545 out, 17s
+    prompt 48/64: 1951 tokens in, 625 out, 19s
+    prompt 49/64: 1173 tokens in, 345 out, 10s
+    prompt 50/64: 1188 tokens in, 288 out, 8s
+    prompt 51/64: 850 tokens in, 253 out, 7s
+    prompt 52/64: 870 tokens in, 247 out, 7s
+    prompt 53/64: 1667 tokens in, 217 out, 7s
+    prompt 54/64: 1690 tokens in, 193 out, 6s
+    prompt 55/64: 1417 tokens in, 202 out, 6s
+    prompt 56/64: 1437 tokens in, 202 out, 6s
+    prompt 57/64: 1875 tokens in, 215 out, 7s
+    prompt 58/64: 2522 tokens in, 172 out, 6s
+    prompt 59/64: 1607 tokens in, 195 out, 6s
+    prompt 60/64: 1627 tokens in, 288 out, 9s
+    prompt 61/64: 2047 tokens in, 182 out, 6s
+    prompt 62/64: 2152 tokens in, 471 out, 15s
+    prompt 63/64: 1645 tokens in, 407 out, 12s
+    prompt 64/64: 1665 tokens in, 405 out, 12s
+  320/516 prompts (724s for this chunk)
+    prompt 1/64: 3062 tokens in, 383 out, 13s
+    prompt 2/64: 3088 tokens in, 540 out, 18s
+    prompt 3/64: 2608 tokens in, 539 out, 18s
+    prompt 4/64: 2628 tokens in, 499 out, 16s
+    prompt 5/64: 3129 tokens in, 585 out, 20s
+    prompt 6/64: 3080 tokens in, 408 out, 14s
+    prompt 7/64: 2411 tokens in, 566 out, 18s
+    prompt 8/64: 2431 tokens in, 565 out, 18s
+    prompt 9/64: 2130 tokens in, 317 out, 10s
+    prompt 10/64: 2178 tokens in, 293 out, 9s
+    prompt 11/64: 1818 tokens in, 226 out, 7s
+    prompt 12/64: 1838 tokens in, 239 out, 7s
+    prompt 13/64: 2933 tokens in, 238 out, 8s
+    prompt 14/64: 2719 tokens in, 228 out, 8s
+    prompt 15/64: 2440 tokens in, 382 out, 12s
+    prompt 16/64: 2460 tokens in, 208 out, 7s
+    prompt 17/64: 1844 tokens in, 278 out, 9s
+    prompt 18/64: 1971 tokens in, 274 out, 9s
+    prompt 19/64: 1543 tokens in, 262 out, 8s
+    prompt 20/64: 1563 tokens in, 248 out, 8s
+    prompt 21/64: 2022 tokens in, 263 out, 8s
+    prompt 22/64: 2153 tokens in, 314 out, 10s
+    prompt 23/64: 1678 tokens in, 268 out, 8s
+    prompt 24/64: 1698 tokens in, 358 out, 11s
+    prompt 25/64: 1496 tokens in, 468 out, 14s
+    prompt 26/64: 1556 tokens in, 536 out, 16s
+    prompt 27/64: 816 tokens in, 279 out, 8s
+    prompt 28/64: 836 tokens in, 291 out, 8s
+    prompt 29/64: 2523 tokens in, 271 out, 9s
+    prompt 30/64: 2473 tokens in, 268 out, 9s
+    prompt 31/64: 2157 tokens in, 228 out, 7s
+    prompt 32/64: 2177 tokens in, 212 out, 7s
+    prompt 33/64: 1114 tokens in, 189 out, 6s
+    prompt 34/64: 1189 tokens in, 203 out, 6s
+    prompt 35/64: 878 tokens in, 149 out, 4s
+    prompt 36/64: 898 tokens in, 271 out, 8s
+    prompt 37/64: 3351 tokens in, 560 out, 19s
+    prompt 38/64: 3343 tokens in, 374 out, 13s
+    prompt 39/64: 3014 tokens in, 339 out, 12s
+    prompt 40/64: 3034 tokens in, 374 out, 13s
+    prompt 41/64: 4682 tokens in, 474 out, 18s
+    prompt 42/64: 3082 tokens in, 455 out, 16s
+    prompt 43/64: 2575 tokens in, 455 out, 15s
+    prompt 44/64: 2595 tokens in, 448 out, 15s
+    prompt 45/64: 4318 tokens in, 330 out, 13s
+    prompt 46/64: 4267 tokens in, 324 out, 12s
+    prompt 47/64: 3978 tokens in, 365 out, 13s
+    prompt 48/64: 3998 tokens in, 370 out, 14s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (16441 > 16384). Running this sequence through the model will result in indexing errors
+[transformers] This is a friendly reminder - the current text generation call has exceeded the model's predefined maximum length (16384). Depending on the model, you may observe exceptions, performance degradation, or nothing at all.
+    prompt 49/64: 16441 tokens in, 105 out, 11s
+    prompt 50/64: 16591 tokens in, 169 out, 15s
+    prompt 51/64: 15554 tokens in, 935 out, 62s
+    prompt 52/64: 15574 tokens in, 911 out, 60s
+    prompt 53/64: 1886 tokens in, 417 out, 13s
+    prompt 54/64: 1946 tokens in, 470 out, 15s
+    prompt 55/64: 1376 tokens in, 391 out, 12s
+    prompt 56/64: 1396 tokens in, 732 out, 22s
+    prompt 57/64: 2460 tokens in, 197 out, 7s
+    prompt 58/64: 3253 tokens in, 926 out, 32s
+    prompt 59/64: 2263 tokens in, 1259 out, 41s
+    prompt 60/64: 2283 tokens in, 1259 out, 41s
+    prompt 61/64: 4923 tokens in, 341 out, 14s
+    prompt 62/64: 4250 tokens in, 777 out, 29s
+    prompt 63/64: 3278 tokens in, 821 out, 28s
+    prompt 64/64: 3298 tokens in, 850 out, 29s
+  384/516 prompts (982s for this chunk)
+    prompt 1/64: 4055 tokens in, 467 out, 17s
+    prompt 2/64: 3952 tokens in, 414 out, 15s
+    prompt 3/64: 3376 tokens in, 715 out, 25s
+    prompt 4/64: 3396 tokens in, 1079 out, 38s
+    prompt 5/64: 2819 tokens in, 186 out, 7s
+    prompt 6/64: 2688 tokens in, 203 out, 7s
+    prompt 7/64: 2432 tokens in, 274 out, 9s
+    prompt 8/64: 2452 tokens in, 170 out, 6s
+    prompt 9/64: 1246 tokens in, 324 out, 9s
+    prompt 10/64: 1379 tokens in, 269 out, 8s
+    prompt 11/64: 820 tokens in, 273 out, 8s
+    prompt 12/64: 840 tokens in, 485 out, 14s
+    prompt 13/64: 2446 tokens in, 229 out, 8s
+    prompt 14/64: 2496 tokens in, 326 out, 11s
+    prompt 15/64: 2157 tokens in, 229 out, 7s
+    prompt 16/64: 2177 tokens in, 229 out, 7s
+    prompt 17/64: 1800 tokens in, 199 out, 6s
+    prompt 18/64: 1826 tokens in, 289 out, 9s
+    prompt 19/64: 1481 tokens in, 150 out, 5s
+    prompt 20/64: 1501 tokens in, 150 out, 5s
+    prompt 21/64: 1599 tokens in, 325 out, 10s
+    prompt 22/64: 1630 tokens in, 314 out, 10s
+    prompt 23/64: 1254 tokens in, 290 out, 8s
+    prompt 24/64: 1274 tokens in, 294 out, 9s
+    prompt 25/64: 2040 tokens in, 363 out, 11s
+    prompt 26/64: 2060 tokens in, 297 out, 9s
+    prompt 27/64: 1457 tokens in, 297 out, 9s
+    prompt 28/64: 1477 tokens in, 300 out, 9s
+    prompt 29/64: 1942 tokens in, 343 out, 11s
+    prompt 30/64: 1815 tokens in, 322 out, 10s
+    prompt 31/64: 1446 tokens in, 154 out, 5s
+    prompt 32/64: 1466 tokens in, 171 out, 5s
+    prompt 33/64: 1652 tokens in, 338 out, 10s
+    prompt 34/64: 1594 tokens in, 220 out, 7s
+    prompt 35/64: 1252 tokens in, 269 out, 8s
+    prompt 36/64: 1272 tokens in, 261 out, 8s
+    prompt 37/64: 2988 tokens in, 248 out, 9s
+    prompt 38/64: 2985 tokens in, 277 out, 10s
+    prompt 39/64: 2695 tokens in, 200 out, 7s
+    prompt 40/64: 2715 tokens in, 200 out, 7s
+    prompt 41/64: 1428 tokens in, 248 out, 7s
+    prompt 42/64: 1423 tokens in, 155 out, 5s
+    prompt 43/64: 1200 tokens in, 178 out, 5s
+    prompt 44/64: 1220 tokens in, 136 out, 4s
+    prompt 45/64: 1435 tokens in, 159 out, 5s
+    prompt 46/64: 1400 tokens in, 120 out, 4s
+    prompt 47/64: 1233 tokens in, 112 out, 3s
+    prompt 48/64: 1253 tokens in, 207 out, 6s
+    prompt 49/64: 2405 tokens in, 252 out, 8s
+    prompt 50/64: 2367 tokens in, 197 out, 7s
+    prompt 51/64: 1975 tokens in, 178 out, 6s
+    prompt 52/64: 1995 tokens in, 172 out, 6s
+    prompt 53/64: 4865 tokens in, 258 out, 10s
+    prompt 54/64: 4961 tokens in, 890 out, 35s
+    prompt 55/64: 3888 tokens in, 777 out, 28s
+    prompt 56/64: 3908 tokens in, 2048 out, 76s
+    prompt 57/64: 2540 tokens in, 398 out, 13s
+    prompt 58/64: 2657 tokens in, 398 out, 13s
+    prompt 59/64: 2128 tokens in, 234 out, 8s
+    prompt 60/64: 2148 tokens in, 324 out, 10s
+    prompt 61/64: 2395 tokens in, 321 out, 10s
+    prompt 62/64: 2409 tokens in, 276 out, 9s
+    prompt 63/64: 2053 tokens in, 279 out, 9s
+    prompt 64/64: 2073 tokens in, 451 out, 14s
+  448/516 prompts (692s for this chunk)
+    prompt 1/64: 6100 tokens in, 222 out, 10s
+    prompt 2/64: 5746 tokens in, 680 out, 28s
+    prompt 3/64: 4757 tokens in, 300 out, 12s
+    prompt 4/64: 4777 tokens in, 524 out, 20s
+    prompt 5/64: 4018 tokens in, 274 out, 10s
+    prompt 6/64: 4071 tokens in, 237 out, 9s
+    prompt 7/64: 3569 tokens in, 329 out, 12s
+    prompt 8/64: 3589 tokens in, 290 out, 11s
+    prompt 9/64: 1673 tokens in, 204 out, 6s
+    prompt 10/64: 1669 tokens in, 160 out, 5s
+    prompt 11/64: 1350 tokens in, 203 out, 6s
+    prompt 12/64: 1370 tokens in, 186 out, 6s
+    prompt 13/64: 4894 tokens in, 569 out, 22s
+    prompt 14/64: 4690 tokens in, 406 out, 16s
+    prompt 15/64: 4250 tokens in, 345 out, 13s
+    prompt 16/64: 4270 tokens in, 365 out, 14s
+    prompt 17/64: 3429 tokens in, 722 out, 25s
+    prompt 18/64: 3729 tokens in, 905 out, 32s
+    prompt 19/64: 2659 tokens in, 898 out, 30s
+    prompt 20/64: 2679 tokens in, 933 out, 31s
+    prompt 21/64: 1242 tokens in, 326 out, 9s
+    prompt 22/64: 1256 tokens in, 214 out, 6s
+    prompt 23/64: 1027 tokens in, 152 out, 4s
+    prompt 24/64: 1047 tokens in, 255 out, 7s
+    prompt 25/64: 1806 tokens in, 386 out, 12s
+    prompt 26/64: 1831 tokens in, 507 out, 16s
+    prompt 27/64: 1406 tokens in, 377 out, 11s
+    prompt 28/64: 1426 tokens in, 335 out, 10s
+    prompt 29/64: 1587 tokens in, 219 out, 7s
+    prompt 30/64: 1566 tokens in, 240 out, 7s
+    prompt 31/64: 1298 tokens in, 198 out, 6s
+    prompt 32/64: 1318 tokens in, 275 out, 8s
+    prompt 33/64: 1265 tokens in, 198 out, 6s
+    prompt 34/64: 1284 tokens in, 143 out, 4s
+    prompt 35/64: 987 tokens in, 138 out, 4s
+    prompt 36/64: 1007 tokens in, 107 out, 3s
+    prompt 37/64: 2039 tokens in, 594 out, 19s
+    prompt 38/64: 2073 tokens in, 498 out, 16s
+    prompt 39/64: 1335 tokens in, 741 out, 22s
+    prompt 40/64: 1355 tokens in, 515 out, 15s
+    prompt 41/64: 2418 tokens in, 119 out, 4s
+    prompt 42/64: 2300 tokens in, 335 out, 11s
+    prompt 43/64: 1809 tokens in, 358 out, 11s
+    prompt 44/64: 1829 tokens in, 269 out, 8s
+    prompt 45/64: 1790 tokens in, 100 out, 3s
+    prompt 46/64: 1887 tokens in, 351 out, 11s
+    prompt 47/64: 1467 tokens in, 270 out, 8s
+    prompt 48/64: 1487 tokens in, 343 out, 10s
+    prompt 49/64: 2454 tokens in, 431 out, 14s
+    prompt 50/64: 2474 tokens in, 367 out, 12s
+    prompt 51/64: 1930 tokens in, 337 out, 10s
+    prompt 52/64: 1950 tokens in, 401 out, 12s
+    prompt 53/64: 1671 tokens in, 255 out, 8s
+    prompt 54/64: 1691 tokens in, 222 out, 7s
+    prompt 55/64: 1460 tokens in, 86 out, 3s
+    prompt 56/64: 1480 tokens in, 220 out, 7s
+    prompt 57/64: 1491 tokens in, 227 out, 7s
+    prompt 58/64: 1589 tokens in, 362 out, 11s
+    prompt 59/64: 1236 tokens in, 218 out, 6s
+    prompt 60/64: 1256 tokens in, 215 out, 6s
+    prompt 61/64: 1860 tokens in, 272 out, 8s
+    prompt 62/64: 1811 tokens in, 207 out, 6s
+    prompt 63/64: 1616 tokens in, 122 out, 4s
+    prompt 64/64: 1636 tokens in, 111 out, 4s
+  512/516 prompts (705s for this chunk)
+    prompt 1/4: 2569 tokens in, 255 out, 9s
+    prompt 2/4: 2570 tokens in, 559 out, 18s
+    prompt 3/4: 2298 tokens in, 197 out, 6s
+    prompt 4/4: 2318 tokens in, 259 out, 8s
+  516/516 prompts (42s for this chunk)
+boltons: evaluating 48 generations
+  FAIL reuse=True  bm25_check generic boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  FAIL reuse=False bm25_check reuse   boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  FAIL reuse=True  oracle_hint generic boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  FAIL reuse=True  oracle_hint reuse   boltons::boltons.cacheutils.LRI.__setitem__::boltons.cacheutils.LRI._get_link_and_move_to_front_of_ll
+  pass reuse=True  bm25_check generic boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  FAIL reuse=False bm25_check reuse   boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=True  oracle_hint generic boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=True  oracle_hint reuse   boltons::boltons.cacheutils.LRI.pop::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=True  bm25_check generic boltons::boltons.cacheutils.LRI.popitem::boltons.cacheutils.LRI._remove_from_ll
+  FAIL reuse=False bm25_check reuse   boltons::boltons.cacheutils.LRI.popitem::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=True  oracle_hint generic boltons::boltons.cacheutils.LRI.popitem::boltons.cacheutils.LRI._remove_from_ll
+  pass reuse=True  oracle_hint reuse   boltons::boltons.cacheutils.LRI.popitem::boltons.cacheutils.LRI._remove_from_ll
+  FAIL reuse=False bm25_check generic boltons::boltons.fileutils.AtomicSaver.__enter__::boltons.fileutils.AtomicSaver.setup
+  pass reuse=True  bm25_check reuse   boltons::boltons.fileutils.AtomicSaver.__enter__::boltons.fileutils.AtomicSaver.setup
+  pass reuse=True  oracle_hint generic boltons::boltons.fileutils.AtomicSaver.__enter__::boltons.fileutils.AtomicSaver.setup
+  pass reuse=True  oracle_hint reuse   boltons::boltons.fileutils.AtomicSaver.__enter__::boltons.fileutils.AtomicSaver.setup
+  pass reuse=True  bm25_check generic boltons::boltons.formatutils.BaseFormatField.__init__::boltons.formatutils.BaseFormatField.set_fname
+  pass reuse=True  bm25_check reuse   boltons::boltons.formatutils.BaseFormatField.__init__::boltons.formatutils.BaseFormatField.set_fname
+  pass reuse=False oracle_hint generic boltons::boltons.formatutils.BaseFormatField.__init__::boltons.formatutils.BaseFormatField.set_fname
+  pass reuse=True  oracle_hint reuse   boltons::boltons.formatutils.BaseFormatField.__init__::boltons.formatutils.BaseFormatField.set_fname
+  pass reuse=True  bm25_check generic boltons::boltons.formatutils.tokenize_format_str::boltons.formatutils.infer_positional_format_args
+  FAIL reuse=True  bm25_check reuse   boltons::boltons.formatutils.tokenize_format_str::boltons.formatutils.infer_positional_format_args
+  pass reuse=True  oracle_hint generic boltons::boltons.formatutils.tokenize_format_str::boltons.formatutils.infer_positional_format_args
+  pass reuse=True  oracle_hint reuse   boltons::boltons.formatutils.tokenize_format_str::boltons.formatutils.infer_positional_format_args
+  FAIL reuse=False bm25_check generic boltons::boltons.ioutils.SpooledIOBase.buf::boltons.ioutils.SpooledIOBase.getvalue
+  FAIL reuse=False bm25_check reuse   boltons::boltons.ioutils.SpooledIOBase.buf::boltons.ioutils.SpooledIOBase.getvalue
+  FAIL reuse=False oracle_hint generic boltons::boltons.ioutils.SpooledIOBase.buf::boltons.ioutils.SpooledIOBase.getvalue
+  FAIL reuse=False oracle_hint reuse   boltons::boltons.ioutils.SpooledIOBase.buf::boltons.ioutils.SpooledIOBase.getvalue
+  pass reuse=True  bm25_check generic boltons::boltons.ioutils.SpooledIOBase.flush::boltons.ioutils.SpooledIOBase._checkClosed
+  FAIL reuse=False bm25_check reuse   boltons::boltons.ioutils.SpooledIOBase.flush::boltons.ioutils.SpooledIOBase._checkClosed
+  FAIL reuse=False oracle_hint generic boltons::boltons.ioutils.SpooledIOBase.flush::boltons.ioutils.SpooledIOBase._checkClosed
+  FAIL reuse=False oracle_hint reuse   boltons::boltons.ioutils.SpooledIOBase.flush::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=True  bm25_check generic boltons::boltons.ioutils.SpooledIOBase.isatty::boltons.ioutils.SpooledIOBase._checkClosed
+  FAIL reuse=False bm25_check reuse   boltons::boltons.ioutils.SpooledIOBase.isatty::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=True  oracle_hint generic boltons::boltons.ioutils.SpooledIOBase.isatty::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=True  oracle_hint reuse   boltons::boltons.ioutils.SpooledIOBase.isatty::boltons.ioutils.SpooledIOBase._checkClosed
+  FAIL reuse=False bm25_check generic boltons::boltons.ioutils.SpooledIOBase.writelines::boltons.ioutils.SpooledIOBase._checkClosed
+  FAIL reuse=False bm25_check reuse   boltons::boltons.ioutils.SpooledIOBase.writelines::boltons.ioutils.SpooledIOBase._checkClosed
+  pass reuse=True  oracle_hint generic boltons::boltons.ioutils.SpooledIOBase.writelines::boltons.ioutils.SpooledIOBase._checkClosed
+  FAIL reuse=False oracle_hint reuse   boltons::boltons.ioutils.SpooledIOBase.writelines::boltons.ioutils.SpooledIOBase._checkClosed
+  FAIL reuse=False bm25_check generic boltons::boltons.iterutils.chunked_iter::boltons.iterutils._validate_positive_int
+  FAIL reuse=False bm25_check reuse   boltons::boltons.iterutils.chunked_iter::boltons.iterutils._validate_positive_int
+  pass reuse=True  oracle_hint generic boltons::boltons.iterutils.chunked_iter::boltons.iterutils._validate_positive_int
+  pass reuse=True  oracle_hint reuse   boltons::boltons.iterutils.chunked_iter::boltons.iterutils._validate_positive_int
+  FAIL reuse=False bm25_check generic boltons::boltons.strutils.pluralize::boltons.strutils._match_case
+  FAIL reuse=False bm25_check reuse   boltons::boltons.strutils.pluralize::boltons.strutils._match_case
+  FAIL reuse=False oracle_hint generic boltons::boltons.strutils.pluralize::boltons.strutils._match_case
+  pass reuse=True  oracle_hint reuse   boltons::boltons.strutils.pluralize::boltons.strutils._match_case
+cachetools: evaluating 24 generations
+  pass reuse=False bm25_check generic cachetools::cachetools.TLRUCache.__getitem__::cachetools.TLRUCache.__getitem
+  FAIL reuse=False bm25_check reuse   cachetools::cachetools.TLRUCache.__getitem__::cachetools.TLRUCache.__getitem
+  pass reuse=False oracle_hint generic cachetools::cachetools.TLRUCache.__getitem__::cachetools.TLRUCache.__getitem
+  FAIL reuse=False oracle_hint reuse   cachetools::cachetools.TLRUCache.__getitem__::cachetools.TLRUCache.__getitem
+  pass reuse=False bm25_check generic cachetools::cachetools.TTLCache.__getitem__::cachetools.TTLCache.__getlink
+  FAIL reuse=False bm25_check reuse   cachetools::cachetools.TTLCache.__getitem__::cachetools.TTLCache.__getlink
+  pass reuse=True  oracle_hint generic cachetools::cachetools.TTLCache.__getitem__::cachetools.TTLCache.__getlink
+  pass reuse=True  oracle_hint reuse   cachetools::cachetools.TTLCache.__getitem__::cachetools.TTLCache.__getlink
+  FAIL reuse=False bm25_check generic cachetools::cachetools.TTLCache.__setitem__::cachetools.TTLCache.__getlink
+  FAIL reuse=False bm25_check reuse   cachetools::cachetools.TTLCache.__setitem__::cachetools.TTLCache.__getlink
+  FAIL reuse=True  oracle_hint generic cachetools::cachetools.TTLCache.__setitem__::cachetools.TTLCache.__getlink
+  pass reuse=True  oracle_hint reuse   cachetools::cachetools.TTLCache.__setitem__::cachetools.TTLCache.__getlink
+  pass reuse=False bm25_check generic cachetools::cachetools._descriptor._ClassMethodDescriptor.__call__::cachetools._descriptor._warn_classmethod
+  pass reuse=True  bm25_check reuse   cachetools::cachetools._descriptor._ClassMethodDescriptor.__call__::cachetools._descriptor._warn_classmethod
+  pass reuse=False oracle_hint generic cachetools::cachetools._descriptor._ClassMethodDescriptor.__call__::cachetools._descriptor._warn_classmethod
+  pass reuse=False oracle_hint reuse   cachetools::cachetools._descriptor._ClassMethodDescriptor.__call__::cachetools._descriptor._warn_classmethod
+  pass reuse=False bm25_check generic cachetools::cachetools._descriptor._ClassMethodDescriptor.cache_clear::cachetools._descriptor._warn_classmethod
+  pass reuse=False bm25_check reuse   cachetools::cachetools._descriptor._ClassMethodDescriptor.cache_clear::cachetools._descriptor._warn_classmethod
+  pass reuse=False oracle_hint generic cachetools::cachetools._descriptor._ClassMethodDescriptor.cache_clear::cachetools._descriptor._warn_classmethod
+  pass reuse=False oracle_hint reuse   cachetools::cachetools._descriptor._ClassMethodDescriptor.cache_clear::cachetools._descriptor._warn_classmethod
+  FAIL reuse=True  bm25_check generic cachetools::cachetools._descriptor._MethodDescriptor.__get__::cachetools._descriptor._MethodDescriptor.__get_unbound
+  FAIL reuse=True  bm25_check reuse   cachetools::cachetools._descriptor._MethodDescriptor.__get__::cachetools._descriptor._MethodDescriptor.__get_unbound
+  FAIL reuse=True  oracle_hint generic cachetools::cachetools._descriptor._MethodDescriptor.__get__::cachetools._descriptor._MethodDescriptor.__get_unbound
+  FAIL reuse=True  oracle_hint reuse   cachetools::cachetools._descriptor._MethodDescriptor.__get__::cachetools._descriptor._MethodDescriptor.__get_unbound
+click: evaluating 48 generations
+  pass reuse=True  bm25_check generic click::click._compat._stream_is_misconfigured::click._compat.is_ascii_encoding
+  pass reuse=True  bm25_check reuse   click::click._compat._stream_is_misconfigured::click._compat.is_ascii_encoding
+  pass reuse=True  oracle_hint generic click::click._compat._stream_is_misconfigured::click._compat.is_ascii_encoding
+  pass reuse=True  oracle_hint reuse   click::click._compat._stream_is_misconfigured::click._compat.is_ascii_encoding
+  FAIL reuse=True  bm25_check generic click::click._termui_impl.ProgressBar.generator::click._termui_impl.ProgressBar.update
+  FAIL reuse=True  bm25_check reuse   click::click._termui_impl.ProgressBar.generator::click._termui_impl.ProgressBar.update
+  pass reuse=False oracle_hint generic click::click._termui_impl.ProgressBar.generator::click._termui_impl.ProgressBar.update
+  FAIL reuse=True  oracle_hint reuse   click::click._termui_impl.ProgressBar.generator::click._termui_impl.ProgressBar.update
+  pass reuse=False bm25_check generic click::click._termui_impl._PagerWriter.write::click._compat.strip_ansi
+  pass reuse=False bm25_check reuse   click::click._termui_impl._PagerWriter.write::click._compat.strip_ansi
+  pass reuse=False oracle_hint generic click::click._termui_impl._PagerWriter.write::click._compat.strip_ansi
+  pass reuse=False oracle_hint reuse   click::click._termui_impl._PagerWriter.write::click._compat.strip_ansi
+  pass reuse=True  bm25_check generic click::click.core.Command.format_help::click.core.Command.format_usage
+  pass reuse=True  bm25_check reuse   click::click.core.Command.format_help::click.core.Command.format_usage
+  FAIL reuse=False oracle_hint generic click::click.core.Command.format_help::click.core.Command.format_usage
+  FAIL reuse=False oracle_hint reuse   click::click.core.Command.format_help::click.core.Command.format_usage
+  pass reuse=True  bm25_check generic click::click.core.Command.get_usage::click.core.Command.format_usage
+  pass reuse=True  bm25_check reuse   click::click.core.Command.get_usage::click.core.Command.format_usage
+  pass reuse=True  oracle_hint generic click::click.core.Command.get_usage::click.core.Command.format_usage
+  pass reuse=True  oracle_hint reuse   click::click.core.Command.get_usage::click.core.Command.format_usage
+  FAIL reuse=False bm25_check generic click::click.core.Context.__exit__::click.core.Context._close_with_exception_info
+  FAIL reuse=True  bm25_check reuse   click::click.core.Context.__exit__::click.core.Context._close_with_exception_info
+  pass reuse=False oracle_hint generic click::click.core.Context.__exit__::click.core.Context._close_with_exception_info
+  pass reuse=True  oracle_hint reuse   click::click.core.Context.__exit__::click.core.Context._close_with_exception_info
+  FAIL reuse=False bm25_check generic click::click.core.Context.close::click.core.Context._close_with_exception_info
+  pass reuse=False bm25_check reuse   click::click.core.Context.close::click.core.Context._close_with_exception_info
+  pass reuse=False oracle_hint generic click::click.core.Context.close::click.core.Context._close_with_exception_info
+  pass reuse=False oracle_hint reuse   click::click.core.Context.close::click.core.Context._close_with_exception_info
+  pass reuse=True  bm25_check generic click::click.formatting.HelpFormatter.write_dl::click.formatting.measure_table
+  pass reuse=True  bm25_check reuse   click::click.formatting.HelpFormatter.write_dl::click.formatting.measure_table
+  pass reuse=True  oracle_hint generic click::click.formatting.HelpFormatter.write_dl::click.formatting.measure_table
+  pass reuse=True  oracle_hint reuse   click::click.formatting.HelpFormatter.write_dl::click.formatting.measure_table
+  pass reuse=True  bm25_check generic click::click.parser._OptionParser.parse_args::click.parser._OptionParser._process_args_for_args
+  pass reuse=True  bm25_check reuse   click::click.parser._OptionParser.parse_args::click.parser._OptionParser._process_args_for_args
+  FAIL reuse=False oracle_hint generic click::click.parser._OptionParser.parse_args::click.parser._OptionParser._process_args_for_args
+  FAIL reuse=False oracle_hint reuse   click::click.parser._OptionParser.parse_args::click.parser._OptionParser._process_args_for_args
+  FAIL reuse=False bm25_check generic click::click.shell_completion.ShellComplete.complete::click.shell_completion.ShellComplete.get_completions
+  pass reuse=False bm25_check reuse   click::click.shell_completion.ShellComplete.complete::click.shell_completion.ShellComplete.get_completions
+  pass reuse=False oracle_hint generic click::click.shell_completion.ShellComplete.complete::click.shell_completion.ShellComplete.get_completions
+  pass reuse=False oracle_hint reuse   click::click.shell_completion.ShellComplete.complete::click.shell_completion.ShellComplete.get_completions
+  pass reuse=False bm25_check generic click::click.termui._readline_prompt::click._compat.strip_ansi
+  pass reuse=False bm25_check reuse   click::click.termui._readline_prompt::click._compat.strip_ansi
+  pass reuse=False oracle_hint generic click::click.termui._readline_prompt::click._compat.strip_ansi
+  pass reuse=True  oracle_hint reuse   click::click.termui._readline_prompt::click._compat.strip_ansi
+  pass reuse=True  bm25_check generic click::click.termui.unstyle::click._compat.strip_ansi
+  pass reuse=True  bm25_check reuse   click::click.termui.unstyle::click._compat.strip_ansi
+  pass reuse=True  oracle_hint generic click::click.termui.unstyle::click._compat.strip_ansi
+  pass reuse=True  oracle_hint reuse   click::click.termui.unstyle::click._compat.strip_ansi
+mistune: evaluating 60 generations
+  FAIL reuse=False bm25_check generic mistune::mistune.block_parser.BlockParser.parse_fenced_code::mistune.helpers.unescape_char
+  FAIL reuse=False bm25_check reuse   mistune::mistune.block_parser.BlockParser.parse_fenced_code::mistune.helpers.unescape_char
+  FAIL reuse=False oracle_hint generic mistune::mistune.block_parser.BlockParser.parse_fenced_code::mistune.helpers.unescape_char
+  FAIL reuse=False oracle_hint reuse   mistune::mistune.block_parser.BlockParser.parse_fenced_code::mistune.helpers.unescape_char
+  FAIL reuse=False bm25_check generic mistune::mistune.block_parser.BlockParser.parse_ref_link::mistune.util.unikey
+  FAIL reuse=False bm25_check reuse   mistune::mistune.block_parser.BlockParser.parse_ref_link::mistune.util.unikey
+  FAIL reuse=False oracle_hint generic mistune::mistune.block_parser.BlockParser.parse_ref_link::mistune.util.unikey
+  FAIL reuse=False oracle_hint reuse   mistune::mistune.block_parser.BlockParser.parse_ref_link::mistune.util.unikey
+  FAIL reuse=False bm25_check generic mistune::mistune.inline_parser.InlineParser.finalize_tokens::mistune._inline.emphasis.finalize_emphasis_tokens
+  pass reuse=False bm25_check reuse   mistune::mistune.inline_parser.InlineParser.finalize_tokens::mistune._inline.emphasis.finalize_emphasis_tokens
+  pass reuse=False oracle_hint generic mistune::mistune.inline_parser.InlineParser.finalize_tokens::mistune._inline.emphasis.finalize_emphasis_tokens
+  pass reuse=False oracle_hint reuse   mistune::mistune.inline_parser.InlineParser.finalize_tokens::mistune._inline.emphasis.finalize_emphasis_tokens
+  pass reuse=False bm25_check generic mistune::mistune.inline_parser.InlineParser.parse_escape::mistune.helpers.unescape_char
+  FAIL reuse=False bm25_check reuse   mistune::mistune.inline_parser.InlineParser.parse_escape::mistune.helpers.unescape_char
+  pass reuse=False oracle_hint generic mistune::mistune.inline_parser.InlineParser.parse_escape::mistune.helpers.unescape_char
+  FAIL reuse=False oracle_hint reuse   mistune::mistune.inline_parser.InlineParser.parse_escape::mistune.helpers.unescape_char
+  pass reuse=True  bm25_check generic mistune::mistune.list_parser._build_list_item_source::mistune.util.strip_end
+  pass reuse=True  bm25_check reuse   mistune::mistune.list_parser._build_list_item_source::mistune.util.strip_end
+  FAIL reuse=False oracle_hint generic mistune::mistune.list_parser._build_list_item_source::mistune.util.strip_end
+  FAIL reuse=False oracle_hint reuse   mistune::mistune.list_parser._build_list_item_source::mistune.util.strip_end
+  FAIL reuse=False bm25_check generic mistune::mistune.plugins.footnotes.parse_inline_footnote::mistune.util.unikey
+  pass reuse=False bm25_check reuse   mistune::mistune.plugins.footnotes.parse_inline_footnote::mistune.util.unikey
+  pass reuse=True  oracle_hint generic mistune::mistune.plugins.footnotes.parse_inline_footnote::mistune.util.unikey
+  pass reuse=True  oracle_hint reuse   mistune::mistune.plugins.footnotes.parse_inline_footnote::mistune.util.unikey
+  FAIL reuse=False bm25_check generic mistune::mistune.plugins.footnotes.parse_ref_footnote::mistune.util.unikey
+  FAIL reuse=False bm25_check reuse   mistune::mistune.plugins.footnotes.parse_ref_footnote::mistune.util.unikey
+  pass reuse=True  oracle_hint generic mistune::mistune.plugins.footnotes.parse_ref_footnote::mistune.util.unikey
+  pass reuse=True  oracle_hint reuse   mistune::mistune.plugins.footnotes.parse_ref_footnote::mistune.util.unikey
+  FAIL reuse=False bm25_check generic mistune::mistune.renderers.html.HTMLRenderer.block_code::mistune.util.safe_entity
+  FAIL reuse=False bm25_check reuse   mistune::mistune.renderers.html.HTMLRenderer.block_code::mistune.util.safe_entity
+  FAIL reuse=False oracle_hint generic mistune::mistune.renderers.html.HTMLRenderer.block_code::mistune.util.safe_entity
+  FAIL reuse=False oracle_hint reuse   mistune::mistune.renderers.html.HTMLRenderer.block_code::mistune.util.safe_entity
+  FAIL reuse=False bm25_check generic mistune::mistune.renderers.html.HTMLRenderer.escape_attribute::mistune.util.safe_entity
+  FAIL reuse=False bm25_check reuse   mistune::mistune.renderers.html.HTMLRenderer.escape_attribute::mistune.util.safe_entity
+  FAIL reuse=False oracle_hint generic mistune::mistune.renderers.html.HTMLRenderer.escape_attribute::mistune.util.safe_entity
+  FAIL reuse=False oracle_hint reuse   mistune::mistune.renderers.html.HTMLRenderer.escape_attribute::mistune.util.safe_entity
+  pass reuse=True  bm25_check generic mistune::mistune.renderers.html.HTMLRenderer.escape_raw::mistune.util.escape
+  pass reuse=True  bm25_check reuse   mistune::mistune.renderers.html.HTMLRenderer.escape_raw::mistune.util.escape
+  pass reuse=True  oracle_hint generic mistune::mistune.renderers.html.HTMLRenderer.escape_raw::mistune.util.escape
+  pass reuse=True  oracle_hint reuse   mistune::mistune.renderers.html.HTMLRenderer.escape_raw::mistune.util.escape
+  pass reuse=True  bm25_check generic mistune::mistune.renderers.html.HTMLRenderer.text::mistune.util.escape
+  pass reuse=True  bm25_check reuse   mistune::mistune.renderers.html.HTMLRenderer.text::mistune.util.escape
+  pass reuse=True  oracle_hint generic mistune::mistune.renderers.html.HTMLRenderer.text::mistune.util.escape
+  pass reuse=True  oracle_hint reuse   mistune::mistune.renderers.html.HTMLRenderer.text::mistune.util.escape
+  FAIL reuse=True  bm25_check generic mistune::mistune.renderers.markdown.MarkdownRenderer.__call__::mistune.util.strip_end
+  FAIL reuse=True  bm25_check reuse   mistune::mistune.renderers.markdown.MarkdownRenderer.__call__::mistune.util.strip_end
+  FAIL reuse=False oracle_hint generic mistune::mistune.renderers.markdown.MarkdownRenderer.__call__::mistune.util.strip_end
+  FAIL reuse=True  oracle_hint reuse   mistune::mistune.renderers.markdown.MarkdownRenderer.__call__::mistune.util.strip_end
+  pass reuse=False bm25_check generic mistune::mistune.renderers.markdown.MarkdownRenderer.list::mistune.renderers._list.render_list
+  pass reuse=True  bm25_check reuse   mistune::mistune.renderers.markdown.MarkdownRenderer.list::mistune.renderers._list.render_list
+  pass reuse=False oracle_hint generic mistune::mistune.renderers.markdown.MarkdownRenderer.list::mistune.renderers._list.render_list
+  pass reuse=False oracle_hint reuse   mistune::mistune.renderers.markdown.MarkdownRenderer.list::mistune.renderers._list.render_list
+  pass reuse=True  bm25_check generic mistune::mistune.renderers.rst.RSTRenderer.__call__::mistune.util.strip_end
+  FAIL reuse=True  bm25_check reuse   mistune::mistune.renderers.rst.RSTRenderer.__call__::mistune.util.strip_end
+  FAIL reuse=True  oracle_hint generic mistune::mistune.renderers.rst.RSTRenderer.__call__::mistune.util.strip_end
+  FAIL reuse=False oracle_hint reuse   mistune::mistune.renderers.rst.RSTRenderer.__call__::mistune.util.strip_end
+  pass reuse=False bm25_check generic mistune::mistune.renderers.rst.RSTRenderer.list::mistune.renderers._list.render_list
+  pass reuse=True  bm25_check reuse   mistune::mistune.renderers.rst.RSTRenderer.list::mistune.renderers._list.render_list
+  FAIL reuse=False oracle_hint generic mistune::mistune.renderers.rst.RSTRenderer.list::mistune.renderers._list.render_list
+  pass reuse=False oracle_hint reuse   mistune::mistune.renderers.rst.RSTRenderer.list::mistune.renderers._list.render_list
+parso: evaluating 48 generations
+  FAIL reuse=True  bm25_check generic parso::parso.cache._remove_cache_and_update_lock::parso.cache._get_cache_clear_lock_path
+  FAIL reuse=True  bm25_check reuse   parso::parso.cache._remove_cache_and_update_lock::parso.cache._get_cache_clear_lock_path
+  pass reuse=True  oracle_hint generic parso::parso.cache._remove_cache_and_update_lock::parso.cache._get_cache_clear_lock_path
+  pass reuse=True  oracle_hint reuse   parso::parso.cache._remove_cache_and_update_lock::parso.cache._get_cache_clear_lock_path
+  FAIL reuse=False bm25_check generic parso::parso.cache.try_to_save_module::parso.cache._set_cache_item
+  FAIL reuse=False bm25_check reuse   parso::parso.cache.try_to_save_module::parso.cache._set_cache_item
+  pass reuse=True  oracle_hint generic parso::parso.cache.try_to_save_module::parso.cache._set_cache_item
+  FAIL reuse=True  oracle_hint reuse   parso::parso.cache.try_to_save_module::parso.cache._set_cache_item
+  FAIL reuse=False bm25_check generic parso::parso.grammar.load_grammar::parso.utils.parse_version_string
+  FAIL reuse=True  bm25_check reuse   parso::parso.grammar.load_grammar::parso.utils.parse_version_string
+  FAIL reuse=False oracle_hint generic parso::parso.grammar.load_grammar::parso.utils.parse_version_string
+  FAIL reuse=False oracle_hint reuse   parso::parso.grammar.load_grammar::parso.utils.parse_version_string
+  FAIL reuse=True  bm25_check generic parso::parso.normalizer.Normalizer.visit_leaf::parso.normalizer.Normalizer._check_type_rules
+  FAIL reuse=True  bm25_check reuse   parso::parso.normalizer.Normalizer.visit_leaf::parso.normalizer.Normalizer._check_type_rules
+  pass reuse=False oracle_hint generic parso::parso.normalizer.Normalizer.visit_leaf::parso.normalizer.Normalizer._check_type_rules
+  pass reuse=True  oracle_hint reuse   parso::parso.normalizer.Normalizer.visit_leaf::parso.normalizer.Normalizer._check_type_rules
+  FAIL reuse=False bm25_check generic parso::parso.parser.BaseParser._add_token::parso.parser.BaseParser._pop
+  FAIL reuse=True  bm25_check reuse   parso::parso.parser.BaseParser._add_token::parso.parser.BaseParser._pop
+  pass reuse=True  oracle_hint generic parso::parso.parser.BaseParser._add_token::parso.parser.BaseParser._pop
+  pass reuse=True  oracle_hint reuse   parso::parso.parser.BaseParser._add_token::parso.parser.BaseParser._pop
+  pass reuse=True  bm25_check generic parso::parso.pgen2.grammar_parser.GrammarParser._parse_atom::parso.pgen2.grammar_parser.GrammarParser._expect
+  pass reuse=True  bm25_check reuse   parso::parso.pgen2.grammar_parser.GrammarParser._parse_atom::parso.pgen2.grammar_parser.GrammarParser._expect
+  FAIL reuse=True  oracle_hint generic parso::parso.pgen2.grammar_parser.GrammarParser._parse_atom::parso.pgen2.grammar_parser.GrammarParser._expect
+  FAIL reuse=True  oracle_hint reuse   parso::parso.pgen2.grammar_parser.GrammarParser._parse_atom::parso.pgen2.grammar_parser.GrammarParser._expect
+  FAIL reuse=False bm25_check generic parso::parso.python.diff.DiffParser._parse::parso.python.diff.DiffParser._try_parse_part
+  FAIL reuse=False bm25_check reuse   parso::parso.python.diff.DiffParser._parse::parso.python.diff.DiffParser._try_parse_part
+  FAIL reuse=False oracle_hint generic parso::parso.python.diff.DiffParser._parse::parso.python.diff.DiffParser._try_parse_part
+  FAIL reuse=False oracle_hint reuse   parso::parso.python.diff.DiffParser._parse::parso.python.diff.DiffParser._try_parse_part
+  pass reuse=True  bm25_check generic parso::parso.python.diff._ends_with_newline::parso.python.diff._skip_dedent_error_leaves
+  pass reuse=True  bm25_check reuse   parso::parso.python.diff._ends_with_newline::parso.python.diff._skip_dedent_error_leaves
+  pass reuse=False oracle_hint generic parso::parso.python.diff._ends_with_newline::parso.python.diff._skip_dedent_error_leaves
+  pass reuse=True  oracle_hint reuse   parso::parso.python.diff._ends_with_newline::parso.python.diff._skip_dedent_error_leaves
+  pass reuse=True  bm25_check generic parso::parso.python.errors._FStringRule._check_format_spec::parso.python.errors._FStringRule._check_fstring_contents
+  FAIL reuse=False bm25_check reuse   parso::parso.python.errors._FStringRule._check_format_spec::parso.python.errors._FStringRule._check_fstring_contents
+  pass reuse=True  oracle_hint generic parso::parso.python.errors._FStringRule._check_format_spec::parso.python.errors._FStringRule._check_fstring_contents
+  pass reuse=True  oracle_hint reuse   parso::parso.python.errors._FStringRule._check_format_spec::parso.python.errors._FStringRule._check_fstring_contents
+  FAIL reuse=False bm25_check generic parso::parso.python.errors._FStringRule._check_fstring_expr::parso.python.errors._FStringRule._check_format_spec
+  FAIL reuse=False bm25_check reuse   parso::parso.python.errors._FStringRule._check_fstring_expr::parso.python.errors._FStringRule._check_format_spec
+  FAIL reuse=False oracle_hint generic parso::parso.python.errors._FStringRule._check_fstring_expr::parso.python.errors._FStringRule._check_format_spec
+  FAIL reuse=False oracle_hint reuse   parso::parso.python.errors._FStringRule._check_fstring_expr::parso.python.errors._FStringRule._check_format_spec
+  FAIL reuse=True  bm25_check generic parso::parso.python.pep8.PEP8Normalizer._reset_newlines::parso.python.pep8.PEP8Normalizer._get_wanted_blank_lines_count
+  FAIL reuse=True  bm25_check reuse   parso::parso.python.pep8.PEP8Normalizer._reset_newlines::parso.python.pep8.PEP8Normalizer._get_wanted_blank_lines_count
+  FAIL reuse=False oracle_hint generic parso::parso.python.pep8.PEP8Normalizer._reset_newlines::parso.python.pep8.PEP8Normalizer._get_wanted_blank_lines_count
+  FAIL reuse=False oracle_hint reuse   parso::parso.python.pep8.PEP8Normalizer._reset_newlines::parso.python.pep8.PEP8Normalizer._get_wanted_blank_lines_count
+  FAIL reuse=False bm25_check generic parso::parso.utils.parse_version_string::parso.utils._parse_version
+  FAIL reuse=True  bm25_check reuse   parso::parso.utils.parse_version_string::parso.utils._parse_version
+  pass reuse=False oracle_hint generic parso::parso.utils.parse_version_string::parso.utils._parse_version
+  pass reuse=False oracle_hint reuse   parso::parso.utils.parse_version_string::parso.utils._parse_version
+pycparser: evaluating 48 generations
+  FAIL reuse=False bm25_check generic pycparser::pycparser.c_lexer.CLexer._attribute_arguments::pycparser.c_lexer.CLexer._attribute_token
+  FAIL reuse=False bm25_check reuse   pycparser::pycparser.c_lexer.CLexer._attribute_arguments::pycparser.c_lexer.CLexer._attribute_token
+  FAIL reuse=False oracle_hint generic pycparser::pycparser.c_lexer.CLexer._attribute_arguments::pycparser.c_lexer.CLexer._attribute_token
+  FAIL reuse=False oracle_hint reuse   pycparser::pycparser.c_lexer.CLexer._attribute_arguments::pycparser.c_lexer.CLexer._attribute_token
+  pass reuse=True  bm25_check generic pycparser::pycparser.c_parser.CParser._accept::pycparser.c_parser.CParser._peek
+  pass reuse=True  bm25_check reuse   pycparser::pycparser.c_parser.CParser._accept::pycparser.c_parser.CParser._peek
+  pass reuse=True  oracle_hint generic pycparser::pycparser.c_parser.CParser._accept::pycparser.c_parser.CParser._peek
+  pass reuse=True  oracle_hint reuse   pycparser::pycparser.c_parser.CParser._accept::pycparser.c_parser.CParser._peek
+  pass reuse=False bm25_check generic pycparser::pycparser.c_parser.CParser._build_parameter_declaration::pycparser.c_parser.CParser._build_type_name
+  FAIL reuse=False bm25_check reuse   pycparser::pycparser.c_parser.CParser._build_parameter_declaration::pycparser.c_parser.CParser._build_type_name
+  pass reuse=False oracle_hint generic pycparser::pycparser.c_parser.CParser._build_parameter_declaration::pycparser.c_parser.CParser._build_type_name
+  pass reuse=True  oracle_hint reuse   pycparser::pycparser.c_parser.CParser._build_parameter_declaration::pycparser.c_parser.CParser._build_type_name
+  FAIL reuse=False bm25_check generic pycparser::pycparser.c_parser.CParser._parse_atomic_specifier::pycparser.c_parser.CParser._parse_type_name
+  FAIL reuse=False bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_atomic_specifier::pycparser.c_parser.CParser._parse_type_name
+  pass reuse=False oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_atomic_specifier::pycparser.c_parser.CParser._parse_type_name
+  pass reuse=False oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_atomic_specifier::pycparser.c_parser.CParser._parse_type_name
+  FAIL reuse=True  bm25_check generic pycparser::pycparser.c_parser.CParser._parse_attribute_specifier_sequence::pycparser.c_parser.CParser._advance
+  FAIL reuse=False bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_attribute_specifier_sequence::pycparser.c_parser.CParser._advance
+  FAIL reuse=False oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_attribute_specifier_sequence::pycparser.c_parser.CParser._advance
+  FAIL reuse=False oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_attribute_specifier_sequence::pycparser.c_parser.CParser._advance
+  FAIL reuse=False bm25_check generic pycparser::pycparser.c_parser.CParser._parse_block_item::pycparser.c_parser.CParser._attribute_statement
+  FAIL reuse=False bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_block_item::pycparser.c_parser.CParser._attribute_statement
+  pass reuse=False oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_block_item::pycparser.c_parser.CParser._attribute_statement
+  pass reuse=False oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_block_item::pycparser.c_parser.CParser._attribute_statement
+  FAIL reuse=True  bm25_check generic pycparser::pycparser.c_parser.CParser._parse_decl_suffixes::pycparser.c_parser.CParser._parse_function_decl
+  FAIL reuse=True  bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_decl_suffixes::pycparser.c_parser.CParser._parse_function_decl
+  FAIL reuse=True  oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_decl_suffixes::pycparser.c_parser.CParser._parse_function_decl
+  FAIL reuse=True  oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_decl_suffixes::pycparser.c_parser.CParser._parse_function_decl
+  FAIL reuse=False bm25_check generic pycparser::pycparser.c_parser.CParser._parse_expression_opt::pycparser.c_parser.CParser._parse_expression
+  FAIL reuse=False bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_expression_opt::pycparser.c_parser.CParser._parse_expression
+  FAIL reuse=False oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_expression_opt::pycparser.c_parser.CParser._parse_expression
+  FAIL reuse=False oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_expression_opt::pycparser.c_parser.CParser._parse_expression
+  pass reuse=False bm25_check generic pycparser::pycparser.c_parser.CParser._parse_identifier_list_opt::pycparser.c_parser.CParser._parse_identifier_list
+  pass reuse=True  bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_identifier_list_opt::pycparser.c_parser.CParser._parse_identifier_list
+  pass reuse=True  oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_identifier_list_opt::pycparser.c_parser.CParser._parse_identifier_list
+  pass reuse=True  oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_identifier_list_opt::pycparser.c_parser.CParser._parse_identifier_list
+  FAIL reuse=True  bm25_check generic pycparser::pycparser.c_parser.CParser._parse_parameter_type_list::pycparser.c_parser.CParser._parse_parameter_list
+  FAIL reuse=False bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_parameter_type_list::pycparser.c_parser.CParser._parse_parameter_list
+  pass reuse=False oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_parameter_type_list::pycparser.c_parser.CParser._parse_parameter_list
+  FAIL reuse=True  oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_parameter_type_list::pycparser.c_parser.CParser._parse_parameter_list
+  pass reuse=False bm25_check generic pycparser::pycparser.c_parser.CParser._parse_statement::pycparser.c_parser.CParser._attribute_statement
+  FAIL reuse=False bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_statement::pycparser.c_parser.CParser._attribute_statement
+  pass reuse=False oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_statement::pycparser.c_parser.CParser._attribute_statement
+  pass reuse=False oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_statement::pycparser.c_parser.CParser._attribute_statement
+  FAIL reuse=False bm25_check generic pycparser::pycparser.c_parser.CParser._parse_typeof_specifier::pycparser.c_parser.CParser._advance
+  pass reuse=True  bm25_check reuse   pycparser::pycparser.c_parser.CParser._parse_typeof_specifier::pycparser.c_parser.CParser._advance
+  FAIL reuse=False oracle_hint generic pycparser::pycparser.c_parser.CParser._parse_typeof_specifier::pycparser.c_parser.CParser._advance
+  FAIL reuse=True  oracle_hint reuse   pycparser::pycparser.c_parser.CParser._parse_typeof_specifier::pycparser.c_parser.CParser._advance
+pyflakes: evaluating 32 generations
+  pass reuse=False bm25_check generic pyflakes::pyflakes.api.check::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False bm25_check reuse   pyflakes::pyflakes.api.check::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False oracle_hint generic pyflakes::pyflakes.api.check::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False oracle_hint reuse   pyflakes::pyflakes.api.check::pyflakes.reporter._makeDefaultReporter
+  FAIL reuse=False bm25_check generic pyflakes::pyflakes.api.checkPath::pyflakes.reporter._makeDefaultReporter
+  FAIL reuse=False bm25_check reuse   pyflakes::pyflakes.api.checkPath::pyflakes.reporter._makeDefaultReporter
+  FAIL reuse=False oracle_hint generic pyflakes::pyflakes.api.checkPath::pyflakes.reporter._makeDefaultReporter
+  FAIL reuse=False oracle_hint reuse   pyflakes::pyflakes.api.checkPath::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False bm25_check generic pyflakes::pyflakes.api.main::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False bm25_check reuse   pyflakes::pyflakes.api.main::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False oracle_hint generic pyflakes::pyflakes.api.main::pyflakes.reporter._makeDefaultReporter
+  pass reuse=True  oracle_hint reuse   pyflakes::pyflakes.api.main::pyflakes.reporter._makeDefaultReporter
+  pass reuse=False bm25_check generic pyflakes::pyflakes.checker.Checker.CONSTANT::pyflakes.checker.Checker.deferFunction
+  pass reuse=False bm25_check reuse   pyflakes::pyflakes.checker.Checker.CONSTANT::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=False oracle_hint generic pyflakes::pyflakes.checker.Checker.CONSTANT::pyflakes.checker.Checker.deferFunction
+  pass reuse=False oracle_hint reuse   pyflakes::pyflakes.checker.Checker.CONSTANT::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=False bm25_check generic pyflakes::pyflakes.checker.Checker.FUNCTIONDEF::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=False bm25_check reuse   pyflakes::pyflakes.checker.Checker.FUNCTIONDEF::pyflakes.checker.Checker.deferFunction
+  pass reuse=False oracle_hint generic pyflakes::pyflakes.checker.Checker.FUNCTIONDEF::pyflakes.checker.Checker.deferFunction
+  pass reuse=False oracle_hint reuse   pyflakes::pyflakes.checker.Checker.FUNCTIONDEF::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=False bm25_check generic pyflakes::pyflakes.checker.Checker.__init__::pyflakes.checker.Checker.handleChildren
+  FAIL reuse=False bm25_check reuse   pyflakes::pyflakes.checker.Checker.__init__::pyflakes.checker.Checker.handleChildren
+  FAIL reuse=False oracle_hint generic pyflakes::pyflakes.checker.Checker.__init__::pyflakes.checker.Checker.handleChildren
+  FAIL reuse=False oracle_hint reuse   pyflakes::pyflakes.checker.Checker.__init__::pyflakes.checker.Checker.handleChildren
+  FAIL reuse=False bm25_check generic pyflakes::pyflakes.checker.Checker.handleDoctests::pyflakes.checker.Checker.handleChildren
+  FAIL reuse=False bm25_check reuse   pyflakes::pyflakes.checker.Checker.handleDoctests::pyflakes.checker.Checker.handleChildren
+  pass reuse=False oracle_hint generic pyflakes::pyflakes.checker.Checker.handleDoctests::pyflakes.checker.Checker.handleChildren
+  FAIL reuse=False oracle_hint reuse   pyflakes::pyflakes.checker.Checker.handleDoctests::pyflakes.checker.Checker.handleChildren
+  FAIL reuse=False bm25_check generic pyflakes::pyflakes.checker.Checker.handle_annotation_always_deferred::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=True  bm25_check reuse   pyflakes::pyflakes.checker.Checker.handle_annotation_always_deferred::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=True  oracle_hint generic pyflakes::pyflakes.checker.Checker.handle_annotation_always_deferred::pyflakes.checker.Checker.deferFunction
+  FAIL reuse=True  oracle_hint reuse   pyflakes::pyflakes.checker.Checker.handle_annotation_always_deferred::pyflakes.checker.Checker.deferFunction
+pygments: evaluating 48 generations
+  pass reuse=True  bm25_check generic pygments::pygments.filters.KeywordCaseFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=True  bm25_check reuse   pygments::pygments.filters.KeywordCaseFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=True  oracle_hint generic pygments::pygments.filters.KeywordCaseFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=True  oracle_hint reuse   pygments::pygments.filters.KeywordCaseFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=True  bm25_check generic pygments::pygments.filters.SymbolFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=True  bm25_check reuse   pygments::pygments.filters.SymbolFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=True  oracle_hint generic pygments::pygments.filters.SymbolFilter.__init__::pygments.util.get_choice_opt
+  pass reuse=True  oracle_hint reuse   pygments::pygments.filters.SymbolFilter.__init__::pygments.util.get_choice_opt
+  FAIL reuse=False bm25_check generic pygments::pygments.formatter._lookup_style::pygments.styles.get_style_by_name
+  pass reuse=False bm25_check reuse   pygments::pygments.formatter._lookup_style::pygments.styles.get_style_by_name
+  pass reuse=False oracle_hint generic pygments::pygments.formatter._lookup_style::pygments.styles.get_style_by_name
+  pass reuse=False oracle_hint reuse   pygments::pygments.formatter._lookup_style::pygments.styles.get_style_by_name
+  FAIL reuse=False bm25_check generic pygments::pygments.formatters.other.RawTokenFormatter.__init__::pygments.console.colorize
+  pass reuse=False bm25_check reuse   pygments::pygments.formatters.other.RawTokenFormatter.__init__::pygments.console.colorize
+  FAIL reuse=False oracle_hint generic pygments::pygments.formatters.other.RawTokenFormatter.__init__::pygments.console.colorize
+  pass reuse=False oracle_hint reuse   pygments::pygments.formatters.other.RawTokenFormatter.__init__::pygments.console.colorize
+  pass reuse=False bm25_check generic pygments::pygments.formatters.terminal.TerminalFormatter.format_unencoded::pygments.formatters.terminal.TerminalFormatter._get_color
+  FAIL reuse=False bm25_check reuse   pygments::pygments.formatters.terminal.TerminalFormatter.format_unencoded::pygments.formatters.terminal.TerminalFormatter._get_color
+  FAIL reuse=False oracle_hint generic pygments::pygments.formatters.terminal.TerminalFormatter.format_unencoded::pygments.formatters.terminal.TerminalFormatter._get_color
+  FAIL reuse=False oracle_hint reuse   pygments::pygments.formatters.terminal.TerminalFormatter.format_unencoded::pygments.formatters.terminal.TerminalFormatter._get_color
+  pass reuse=False bm25_check generic pygments::pygments.formatters.terminal256.EscapeSequence.reset_string::pygments.formatters.terminal256.EscapeSequence.escape
+  pass reuse=False bm25_check reuse   pygments::pygments.formatters.terminal256.EscapeSequence.reset_string::pygments.formatters.terminal256.EscapeSequence.escape
+  pass reuse=False oracle_hint generic pygments::pygments.formatters.terminal256.EscapeSequence.reset_string::pygments.formatters.terminal256.EscapeSequence.escape
+  pass reuse=True  oracle_hint reuse   pygments::pygments.formatters.terminal256.EscapeSequence.reset_string::pygments.formatters.terminal256.EscapeSequence.escape
+  FAIL reuse=False bm25_check generic pygments::pygments.formatters.terminal256.Terminal256Formatter._color_index::pygments.formatters.terminal256.Terminal256Formatter._closest_color
+  FAIL reuse=True  bm25_check reuse   pygments::pygments.formatters.terminal256.Terminal256Formatter._color_index::pygments.formatters.terminal256.Terminal256Formatter._closest_color
+  FAIL reuse=True  oracle_hint generic pygments::pygments.formatters.terminal256.Terminal256Formatter._color_index::pygments.formatters.terminal256.Terminal256Formatter._closest_color
+  FAIL reuse=True  oracle_hint reuse   pygments::pygments.formatters.terminal256.Terminal256Formatter._color_index::pygments.formatters.terminal256.Terminal256Formatter._closest_color
+  pass reuse=False bm25_check generic pygments::pygments.lexer.words.get::pygments.regexopt.regex_opt
+  pass reuse=False bm25_check reuse   pygments::pygments.lexer.words.get::pygments.regexopt.regex_opt
+  pass reuse=False oracle_hint generic pygments::pygments.lexer.words.get::pygments.regexopt.regex_opt
+  pass reuse=True  oracle_hint reuse   pygments::pygments.lexer.words.get::pygments.regexopt.regex_opt
+  pass reuse=True  bm25_check generic pygments::pygments.lexers.dotnet.CSharpLexer.__init__::pygments.util.get_choice_opt
+  FAIL reuse=True  bm25_check reuse   pygments::pygments.lexers.dotnet.CSharpLexer.__init__::pygments.util.get_choice_opt
+  pass reuse=True  oracle_hint generic pygments::pygments.lexers.dotnet.CSharpLexer.__init__::pygments.util.get_choice_opt
+  pass reuse=True  oracle_hint reuse   pygments::pygments.lexers.dotnet.CSharpLexer.__init__::pygments.util.get_choice_opt
+  FAIL reuse=False bm25_check generic pygments::pygments.lexers.dsls.SnowballLexer.get_tokens_unprocessed::pygments.lexers.dsls.SnowballLexer._reset_stringescapes
+  FAIL reuse=False bm25_check reuse   pygments::pygments.lexers.dsls.SnowballLexer.get_tokens_unprocessed::pygments.lexers.dsls.SnowballLexer._reset_stringescapes
+  pass reuse=True  oracle_hint generic pygments::pygments.lexers.dsls.SnowballLexer.get_tokens_unprocessed::pygments.lexers.dsls.SnowballLexer._reset_stringescapes
+  pass reuse=True  oracle_hint reuse   pygments::pygments.lexers.dsls.SnowballLexer.get_tokens_unprocessed::pygments.lexers.dsls.SnowballLexer._reset_stringescapes
+  pass reuse=False bm25_check generic pygments::pygments.lexers.robotframework.RowTokenizer._start_table::pygments.lexers.robotframework.normalize
+  pass reuse=False bm25_check reuse   pygments::pygments.lexers.robotframework.RowTokenizer._start_table::pygments.lexers.robotframework.normalize
+  pass reuse=False oracle_hint generic pygments::pygments.lexers.robotframework.RowTokenizer._start_table::pygments.lexers.robotframework.normalize
+  FAIL reuse=False oracle_hint reuse   pygments::pygments.lexers.robotframework.RowTokenizer._start_table::pygments.lexers.robotframework.normalize
+  FAIL reuse=False bm25_check generic pygments::pygments.util.html_doctype_matches::pygments.util.doctype_matches
+  pass reuse=False bm25_check reuse   pygments::pygments.util.html_doctype_matches::pygments.util.doctype_matches
+  pass reuse=False oracle_hint generic pygments::pygments.util.html_doctype_matches::pygments.util.doctype_matches
+  pass reuse=True  oracle_hint reuse   pygments::pygments.util.html_doctype_matches::pygments.util.doctype_matches
+python-tabulate: evaluating 16 generations
+  FAIL reuse=True  bm25_check generic python-tabulate::tabulate._align_header::tabulate._padright
+  FAIL reuse=False bm25_check reuse   python-tabulate::tabulate._align_header::tabulate._padright
+  pass reuse=True  oracle_hint generic python-tabulate::tabulate._align_header::tabulate._padright
+  pass reuse=True  oracle_hint reuse   python-tabulate::tabulate._align_header::tabulate._padright
+  pass reuse=False bm25_check generic python-tabulate::tabulate._append_multiline_row::tabulate._append_basic_row
+  pass reuse=False bm25_check reuse   python-tabulate::tabulate._append_multiline_row::tabulate._append_basic_row
+  FAIL reuse=False oracle_hint generic python-tabulate::tabulate._append_multiline_row::tabulate._append_basic_row
+  FAIL reuse=False oracle_hint reuse   python-tabulate::tabulate._append_multiline_row::tabulate._append_basic_row
+  pass reuse=False bm25_check generic python-tabulate::tabulate._prepend_row_index::tabulate._reinsert_separating_lines
+  FAIL reuse=False bm25_check reuse   python-tabulate::tabulate._prepend_row_index::tabulate._reinsert_separating_lines
+  pass reuse=False oracle_hint generic python-tabulate::tabulate._prepend_row_index::tabulate._reinsert_separating_lines
+  pass reuse=False oracle_hint reuse   python-tabulate::tabulate._prepend_row_index::tabulate._reinsert_separating_lines
+  FAIL reuse=False bm25_check generic python-tabulate::tabulate.tabulate::tabulate._reinsert_separating_lines
+  FAIL reuse=False bm25_check reuse   python-tabulate::tabulate.tabulate::tabulate._reinsert_separating_lines
+  FAIL reuse=False oracle_hint generic python-tabulate::tabulate.tabulate::tabulate._reinsert_separating_lines
+  FAIL reuse=False oracle_hint reuse   python-tabulate::tabulate.tabulate::tabulate._reinsert_separating_lines
+sqlparse: evaluating 48 generations
+  FAIL reuse=False bm25_check generic sqlparse::sqlparse.engine.filter_stack.FilterStack.run::sqlparse.lexer.tokenize
+  FAIL reuse=False bm25_check reuse   sqlparse::sqlparse.engine.filter_stack.FilterStack.run::sqlparse.lexer.tokenize
+  pass reuse=False oracle_hint generic sqlparse::sqlparse.engine.filter_stack.FilterStack.run::sqlparse.lexer.tokenize
+  FAIL reuse=False oracle_hint reuse   sqlparse::sqlparse.engine.filter_stack.FilterStack.run::sqlparse.lexer.tokenize
+  pass reuse=False bm25_check generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.__init__::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=True  bm25_check reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.__init__::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=False oracle_hint generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.__init__::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=False oracle_hint reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.__init__::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  FAIL reuse=True  bm25_check generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel::sqlparse.engine.statement_splitter.StatementSplitter._handle_closing_keyword
+  FAIL reuse=True  bm25_check reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel::sqlparse.engine.statement_splitter.StatementSplitter._handle_closing_keyword
+  pass reuse=True  oracle_hint generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel::sqlparse.engine.statement_splitter.StatementSplitter._handle_closing_keyword
+  pass reuse=True  oracle_hint reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel::sqlparse.engine.statement_splitter.StatementSplitter._handle_closing_keyword
+  pass reuse=True  bm25_check generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.process::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  FAIL reuse=True  bm25_check reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.process::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=True  oracle_hint generic sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.process::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=True  oracle_hint reuse   sqlparse::sqlparse.engine.statement_splitter.StatementSplitter.process::sqlparse.engine.statement_splitter.StatementSplitter._reset
+  pass reuse=True  bm25_check generic sqlparse::sqlparse.filters.others.SerializerUnicode.process::sqlparse.utils.split_unquoted_newlines
+  pass reuse=True  bm25_check reuse   sqlparse::sqlparse.filters.others.SerializerUnicode.process::sqlparse.utils.split_unquoted_newlines
+  pass reuse=False oracle_hint generic sqlparse::sqlparse.filters.others.SerializerUnicode.process::sqlparse.utils.split_unquoted_newlines
+  pass reuse=True  oracle_hint reuse   sqlparse::sqlparse.filters.others.SerializerUnicode.process::sqlparse.utils.split_unquoted_newlines
+  pass reuse=True  bm25_check generic sqlparse::sqlparse.filters.others.StripWhitespaceFilter.process::sqlparse.filters.others.StripWhitespaceFilter._stripws
+  FAIL reuse=False bm25_check reuse   sqlparse::sqlparse.filters.others.StripWhitespaceFilter.process::sqlparse.filters.others.StripWhitespaceFilter._stripws
+  pass reuse=False oracle_hint generic sqlparse::sqlparse.filters.others.StripWhitespaceFilter.process::sqlparse.filters.others.StripWhitespaceFilter._stripws
+  pass reuse=False oracle_hint reuse   sqlparse::sqlparse.filters.others.StripWhitespaceFilter.process::sqlparse.filters.others.StripWhitespaceFilter._stripws
+  FAIL reuse=True  bm25_check generic sqlparse::sqlparse.lexer.Lexer.default_initialization::sqlparse.lexer.Lexer.clear
+  pass reuse=True  bm25_check reuse   sqlparse::sqlparse.lexer.Lexer.default_initialization::sqlparse.lexer.Lexer.clear
+  pass reuse=True  oracle_hint generic sqlparse::sqlparse.lexer.Lexer.default_initialization::sqlparse.lexer.Lexer.clear
+  pass reuse=True  oracle_hint reuse   sqlparse::sqlparse.lexer.Lexer.default_initialization::sqlparse.lexer.Lexer.clear
+  FAIL reuse=True  bm25_check generic sqlparse::sqlparse.sql.Token.__repr__::sqlparse.sql.Token._get_repr_value
+  FAIL reuse=True  bm25_check reuse   sqlparse::sqlparse.sql.Token.__repr__::sqlparse.sql.Token._get_repr_value
+  pass reuse=True  oracle_hint generic sqlparse::sqlparse.sql.Token.__repr__::sqlparse.sql.Token._get_repr_value
+  pass reuse=True  oracle_hint reuse   sqlparse::sqlparse.sql.Token.__repr__::sqlparse.sql.Token._get_repr_value
+  pass reuse=True  bm25_check generic sqlparse::sqlparse.sql.TokenList._get_first_name::sqlparse.utils.remove_quotes
+  pass reuse=True  bm25_check reuse   sqlparse::sqlparse.sql.TokenList._get_first_name::sqlparse.utils.remove_quotes
+  pass reuse=True  oracle_hint generic sqlparse::sqlparse.sql.TokenList._get_first_name::sqlparse.utils.remove_quotes
+  pass reuse=True  oracle_hint reuse   sqlparse::sqlparse.sql.TokenList._get_first_name::sqlparse.utils.remove_quotes
+  FAIL reuse=True  bm25_check generic sqlparse::sqlparse.sql.TokenList.token_next::sqlparse.sql.TokenList._token_matching
+  FAIL reuse=True  bm25_check reuse   sqlparse::sqlparse.sql.TokenList.token_next::sqlparse.sql.TokenList._token_matching
+  pass reuse=True  oracle_hint generic sqlparse::sqlparse.sql.TokenList.token_next::sqlparse.sql.TokenList._token_matching
+  pass reuse=True  oracle_hint reuse   sqlparse::sqlparse.sql.TokenList.token_next::sqlparse.sql.TokenList._token_matching
+  pass reuse=True  bm25_check generic sqlparse::sqlparse.sql.TokenList.token_next_by::sqlparse.sql.TokenList._token_matching
+  pass reuse=True  bm25_check reuse   sqlparse::sqlparse.sql.TokenList.token_next_by::sqlparse.sql.TokenList._token_matching
+  FAIL reuse=True  oracle_hint generic sqlparse::sqlparse.sql.TokenList.token_next_by::sqlparse.sql.TokenList._token_matching
+  FAIL reuse=True  oracle_hint reuse   sqlparse::sqlparse.sql.TokenList.token_next_by::sqlparse.sql.TokenList._token_matching
+  FAIL reuse=False bm25_check generic sqlparse::sqlparse.sql.TokenList.token_not_matching::sqlparse.sql.TokenList._token_matching
+  FAIL reuse=False bm25_check reuse   sqlparse::sqlparse.sql.TokenList.token_not_matching::sqlparse.sql.TokenList._token_matching
+  FAIL reuse=False oracle_hint generic sqlparse::sqlparse.sql.TokenList.token_not_matching::sqlparse.sql.TokenList._token_matching
+  FAIL reuse=False oracle_hint reuse   sqlparse::sqlparse.sql.TokenList.token_not_matching::sqlparse.sql.TokenList._token_matching
+tomlkit: evaluating 48 generations
+  FAIL reuse=False bm25_check generic tomlkit::tomlkit.api.array::tomlkit.api.value
+  pass reuse=True  bm25_check reuse   tomlkit::tomlkit.api.array::tomlkit.api.value
+  pass reuse=False oracle_hint generic tomlkit::tomlkit.api.array::tomlkit.api.value
+  pass reuse=False oracle_hint reuse   tomlkit::tomlkit.api.array::tomlkit.api.value
+  FAIL reuse=False bm25_check generic tomlkit::tomlkit.api.load::tomlkit.api.parse
+  pass reuse=True  bm25_check reuse   tomlkit::tomlkit.api.load::tomlkit.api.parse
+  pass reuse=False oracle_hint generic tomlkit::tomlkit.api.load::tomlkit.api.parse
+  pass reuse=True  oracle_hint reuse   tomlkit::tomlkit.api.load::tomlkit.api.parse
+  pass reuse=True  bm25_check generic tomlkit::tomlkit.api.loads::tomlkit.api.parse
+  pass reuse=True  bm25_check reuse   tomlkit::tomlkit.api.loads::tomlkit.api.parse
+  pass reuse=True  oracle_hint generic tomlkit::tomlkit.api.loads::tomlkit.api.parse
+  pass reuse=True  oracle_hint reuse   tomlkit::tomlkit.api.loads::tomlkit.api.parse
+  pass reuse=True  bm25_check generic tomlkit::tomlkit.container.Container.__setitem__::tomlkit.container.Container._replace
+  FAIL reuse=False bm25_check reuse   tomlkit::tomlkit.container.Container.__setitem__::tomlkit.container.Container._replace
+  pass reuse=True  oracle_hint generic tomlkit::tomlkit.container.Container.__setitem__::tomlkit.container.Container._replace
+  pass reuse=True  oracle_hint reuse   tomlkit::tomlkit.container.Container.__setitem__::tomlkit.container.Container._replace
+  FAIL reuse=False bm25_check generic tomlkit::tomlkit.container.Container._render_table::tomlkit.container._emits_header
+  FAIL reuse=False bm25_check reuse   tomlkit::tomlkit.container.Container._render_table::tomlkit.container._emits_header
+  FAIL reuse=False oracle_hint generic tomlkit::tomlkit.container.Container._render_table::tomlkit.container._emits_header
+  FAIL reuse=False oracle_hint reuse   tomlkit::tomlkit.container.Container._render_table::tomlkit.container._emits_header
+  pass reuse=False bm25_check generic tomlkit::tomlkit.container.OutOfOrderTableProxy.__delitem__::tomlkit.container.OutOfOrderTableProxy._remove_table
+  FAIL reuse=False bm25_check reuse   tomlkit::tomlkit.container.OutOfOrderTableProxy.__delitem__::tomlkit.container.OutOfOrderTableProxy._remove_table
+  pass reuse=False oracle_hint generic tomlkit::tomlkit.container.OutOfOrderTableProxy.__delitem__::tomlkit.container.OutOfOrderTableProxy._remove_table
+  pass reuse=False oracle_hint reuse   tomlkit::tomlkit.container.OutOfOrderTableProxy.__delitem__::tomlkit.container.OutOfOrderTableProxy._remove_table
+  FAIL reuse=True  bm25_check generic tomlkit::tomlkit.items.Array.__init__::tomlkit.items.Array._reindex
+  FAIL reuse=True  bm25_check reuse   tomlkit::tomlkit.items.Array.__init__::tomlkit.items.Array._reindex
+  FAIL reuse=True  oracle_hint generic tomlkit::tomlkit.items.Array.__init__::tomlkit.items.Array._reindex
+  pass reuse=True  oracle_hint reuse   tomlkit::tomlkit.items.Array.__init__::tomlkit.items.Array._reindex
+  FAIL reuse=False bm25_check generic tomlkit::tomlkit.items.Array.insert::tomlkit.items.Array._reindex
+  FAIL reuse=False bm25_check reuse   tomlkit::tomlkit.items.Array.insert::tomlkit.items.Array._reindex
+  FAIL reuse=True  oracle_hint generic tomlkit::tomlkit.items.Array.insert::tomlkit.items.Array._reindex
+  FAIL reuse=True  oracle_hint reuse   tomlkit::tomlkit.items.Array.insert::tomlkit.items.Array._reindex
+  FAIL reuse=False bm25_check generic tomlkit::tomlkit.items.InlineTable.append::tomlkit.items.InlineTable._validate_child
+  FAIL reuse=False bm25_check reuse   tomlkit::tomlkit.items.InlineTable.append::tomlkit.items.InlineTable._validate_child
+  pass reuse=True  oracle_hint generic tomlkit::tomlkit.items.InlineTable.append::tomlkit.items.InlineTable._validate_child
+  pass reuse=True  oracle_hint reuse   tomlkit::tomlkit.items.InlineTable.append::tomlkit.items.InlineTable._validate_child
+  pass reuse=True  bm25_check generic tomlkit::tomlkit.items.Time._new::tomlkit.items._format_time
+  pass reuse=True  bm25_check reuse   tomlkit::tomlkit.items.Time._new::tomlkit.items._format_time
+  pass reuse=True  oracle_hint generic tomlkit::tomlkit.items.Time._new::tomlkit.items._format_time
+  pass reuse=True  oracle_hint reuse   tomlkit::tomlkit.items.Time._new::tomlkit.items._format_time
+  FAIL reuse=True  bm25_check generic tomlkit::tomlkit.parser.Parser._parse_key_value::tomlkit.parser.Parser._parse_key
+  FAIL reuse=True  bm25_check reuse   tomlkit::tomlkit.parser.Parser._parse_key_value::tomlkit.parser.Parser._parse_key
+  FAIL reuse=True  oracle_hint generic tomlkit::tomlkit.parser.Parser._parse_key_value::tomlkit.parser.Parser._parse_key
+  FAIL reuse=True  oracle_hint reuse   tomlkit::tomlkit.parser.Parser._parse_key_value::tomlkit.parser.Parser._parse_key
+  FAIL reuse=True  bm25_check generic tomlkit::tomlkit.parser.Parser._parse_value::tomlkit.parser.Parser._parse_basic_string
+  FAIL reuse=True  bm25_check reuse   tomlkit::tomlkit.parser.Parser._parse_value::tomlkit.parser.Parser._parse_basic_string
+  FAIL reuse=True  oracle_hint generic tomlkit::tomlkit.parser.Parser._parse_value::tomlkit.parser.Parser._parse_basic_string
+  FAIL reuse=True  oracle_hint reuse   tomlkit::tomlkit.parser.Parser._parse_value::tomlkit.parser.Parser._parse_basic_string
+toolz: evaluating 48 generations
+  pass reuse=True  bm25_check generic toolz::toolz._signatures.check_keywords::toolz.functoolz.has_keywords
+  pass reuse=False bm25_check reuse   toolz::toolz._signatures.check_keywords::toolz.functoolz.has_keywords
+  pass reuse=False oracle_hint generic toolz::toolz._signatures.check_keywords::toolz.functoolz.has_keywords
+  FAIL reuse=False oracle_hint reuse   toolz::toolz._signatures.check_keywords::toolz.functoolz.has_keywords
+  FAIL reuse=False bm25_check generic toolz::toolz._signatures.check_partial::toolz.functoolz.is_partial_args
+  pass reuse=False bm25_check reuse   toolz::toolz._signatures.check_partial::toolz.functoolz.is_partial_args
+  pass reuse=True  oracle_hint generic toolz::toolz._signatures.check_partial::toolz.functoolz.is_partial_args
+  pass reuse=True  oracle_hint reuse   toolz::toolz._signatures.check_partial::toolz.functoolz.is_partial_args
+  FAIL reuse=False bm25_check generic toolz::toolz._signatures.check_required_args::toolz.functoolz.num_required_args
+  pass reuse=True  bm25_check reuse   toolz::toolz._signatures.check_required_args::toolz.functoolz.num_required_args
+  FAIL reuse=False oracle_hint generic toolz::toolz._signatures.check_required_args::toolz.functoolz.num_required_args
+  pass reuse=False oracle_hint reuse   toolz::toolz._signatures.check_required_args::toolz.functoolz.num_required_args
+  FAIL reuse=False bm25_check generic toolz::toolz._signatures.check_varargs::toolz.functoolz.has_varargs
+  FAIL reuse=False bm25_check reuse   toolz::toolz._signatures.check_varargs::toolz.functoolz.has_varargs
+  FAIL reuse=False oracle_hint generic toolz::toolz._signatures.check_varargs::toolz.functoolz.has_varargs
+  FAIL reuse=False oracle_hint reuse   toolz::toolz._signatures.check_varargs::toolz.functoolz.has_varargs
+  pass reuse=False bm25_check generic toolz::toolz._signatures.expand_sig::toolz._signatures.num_pos_args
+  pass reuse=False bm25_check reuse   toolz::toolz._signatures.expand_sig::toolz._signatures.num_pos_args
+  pass reuse=False oracle_hint generic toolz::toolz._signatures.expand_sig::toolz._signatures.num_pos_args
+  FAIL reuse=True  oracle_hint reuse   toolz::toolz._signatures.expand_sig::toolz._signatures.num_pos_args
+  FAIL reuse=False bm25_check generic toolz::toolz.dicttoolz.dissoc::toolz.dicttoolz._get_factory
+  FAIL reuse=False bm25_check reuse   toolz::toolz.dicttoolz.dissoc::toolz.dicttoolz._get_factory
+  pass reuse=True  oracle_hint generic toolz::toolz.dicttoolz.dissoc::toolz.dicttoolz._get_factory
+  pass reuse=True  oracle_hint reuse   toolz::toolz.dicttoolz.dissoc::toolz.dicttoolz._get_factory
+  FAIL reuse=False bm25_check generic toolz::toolz.dicttoolz.merge::toolz.dicttoolz._get_factory
+  pass reuse=False bm25_check reuse   toolz::toolz.dicttoolz.merge::toolz.dicttoolz._get_factory
+  pass reuse=False oracle_hint generic toolz::toolz.dicttoolz.merge::toolz.dicttoolz._get_factory
+  pass reuse=False oracle_hint reuse   toolz::toolz.dicttoolz.merge::toolz.dicttoolz._get_factory
+  pass reuse=False bm25_check generic toolz::toolz.dicttoolz.merge_with::toolz.dicttoolz._get_factory
+  FAIL reuse=False bm25_check reuse   toolz::toolz.dicttoolz.merge_with::toolz.dicttoolz._get_factory
+  pass reuse=True  oracle_hint generic toolz::toolz.dicttoolz.merge_with::toolz.dicttoolz._get_factory
+  FAIL reuse=True  oracle_hint reuse   toolz::toolz.dicttoolz.merge_with::toolz.dicttoolz._get_factory
+  pass reuse=False bm25_check generic toolz::toolz.itertoolz.concatv::toolz.itertoolz.concat
+  pass reuse=False bm25_check reuse   toolz::toolz.itertoolz.concatv::toolz.itertoolz.concat
+  pass reuse=False oracle_hint generic toolz::toolz.itertoolz.concatv::toolz.itertoolz.concat
+  pass reuse=False oracle_hint reuse   toolz::toolz.itertoolz.concatv::toolz.itertoolz.concat
+  FAIL reuse=True  bm25_check generic toolz::toolz.itertoolz.interpose::toolz.itertoolz.concat
+  FAIL reuse=True  bm25_check reuse   toolz::toolz.itertoolz.interpose::toolz.itertoolz.concat
+  FAIL reuse=True  oracle_hint generic toolz::toolz.itertoolz.interpose::toolz.itertoolz.concat
+  FAIL reuse=True  oracle_hint reuse   toolz::toolz.itertoolz.interpose::toolz.itertoolz.concat
+  FAIL reuse=False bm25_check generic toolz::toolz.itertoolz.mapcat::toolz.itertoolz.concat
+  pass reuse=False bm25_check reuse   toolz::toolz.itertoolz.mapcat::toolz.itertoolz.concat
+  FAIL reuse=True  oracle_hint generic toolz::toolz.itertoolz.mapcat::toolz.itertoolz.concat
+  FAIL reuse=True  oracle_hint reuse   toolz::toolz.itertoolz.mapcat::toolz.itertoolz.concat
+  FAIL reuse=True  bm25_check generic toolz::toolz.recipes.countby::toolz.itertoolz.frequencies
+  pass reuse=False bm25_check reuse   toolz::toolz.recipes.countby::toolz.itertoolz.frequencies
+  pass reuse=False oracle_hint generic toolz::toolz.recipes.countby::toolz.itertoolz.frequencies
+  pass reuse=False oracle_hint reuse   toolz::toolz.recipes.countby::toolz.itertoolz.frequencies
+## Overall
+
+*compliant*: signature kept and no existing code redefined (violations are dropped before testing); *valid*: tests pass and compliant; *reuses any*: calls the target helper or another repository function the input did not call (check these by hand).
+
+| model | condition | instruction | n | applied | tests pass | compliant | valid | reuses helper | reuses any | valid & reuses helper | defines new helper | hallucinated import |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek-coder-6.7b-instruct | bm25 | generic | 129 | 91% (117/129) | 57% (74/129) | 69% (89/129) | 45% (58/129) | 33% (42/129) | 33% (42/129) | 19% (25/129) | 30% (39/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | bm25 | reuse | 129 | 97% (125/129) | 55% (71/129) | 72% (93/129) | 45% (58/129) | 47% (60/129) | 47% (61/129) | 24% (31/129) | 36% (46/129) | 2% (3/129) |
+| deepseek-coder-6.7b-instruct | bm25_check | generic | 129 | 94% (121/129) | 45% (58/129) | 76% (98/129) | 37% (48/129) | 40% (52/129) | 47% (60/129) | 22% (29/129) | 15% (19/129) | 4% (5/129) |
+| deepseek-coder-6.7b-instruct | bm25_check | reuse | 129 | 97% (125/129) | 43% (55/129) | 74% (96/129) | 35% (45/129) | 43% (55/129) | 46% (59/129) | 19% (25/129) | 19% (25/129) | 9% (12/129) |
+| deepseek-coder-6.7b-instruct | dense | generic | 129 | 93% (120/129) | 60% (78/129) | 74% (96/129) | 48% (62/129) | 22% (28/129) | 22% (28/129) | 11% (14/129) | 36% (47/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | dense | reuse | 129 | 92% (119/129) | 56% (72/129) | 72% (93/129) | 42% (54/129) | 31% (40/129) | 33% (42/129) | 16% (20/129) | 34% (44/129) | 2% (2/129) |
+| deepseek-coder-6.7b-instruct | file | generic | 129 | 84% (108/129) | 65% (84/129) | 53% (68/129) | 47% (60/129) | 18% (23/129) | 19% (25/129) | 9% (12/129) | 16% (20/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | file | reuse | 129 | 84% (108/129) | 63% (81/129) | 53% (69/129) | 43% (55/129) | 19% (24/129) | 21% (27/129) | 10% (13/129) | 18% (23/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | none | generic | 129 | 88% (114/129) | 45% (58/129) | 63% (81/129) | 36% (46/129) | 4% (5/129) | 4% (5/129) | 0% (0/129) | 48% (62/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | none | reuse | 129 | 89% (115/129) | 46% (59/129) | 64% (83/129) | 37% (48/129) | 5% (7/129) | 5% (7/129) | 1% (1/129) | 49% (63/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | oracle | generic | 129 | 96% (124/129) | 55% (71/129) | 72% (93/129) | 42% (54/129) | 36% (46/129) | 36% (47/129) | 18% (23/129) | 36% (46/129) | 2% (2/129) |
+| deepseek-coder-6.7b-instruct | oracle | reuse | 129 | 96% (124/129) | 53% (68/129) | 72% (93/129) | 42% (54/129) | 45% (58/129) | 47% (60/129) | 24% (31/129) | 40% (51/129) | 2% (3/129) |
+| deepseek-coder-6.7b-instruct | oracle_first | generic | 129 | 91% (117/129) | 53% (69/129) | 69% (89/129) | 43% (55/129) | 36% (47/129) | 36% (47/129) | 19% (25/129) | 29% (37/129) | 2% (2/129) |
+| deepseek-coder-6.7b-instruct | oracle_first | reuse | 129 | 96% (124/129) | 58% (75/129) | 75% (97/129) | 48% (62/129) | 58% (75/129) | 58% (75/129) | 32% (41/129) | 29% (38/129) | 2% (3/129) |
+| deepseek-coder-6.7b-instruct | oracle_hint | generic | 129 | 95% (123/129) | 64% (83/129) | 83% (107/129) | 57% (74/129) | 43% (55/129) | 43% (55/129) | 31% (40/129) | 22% (28/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | oracle_hint | reuse | 129 | 98% (127/129) | 60% (78/129) | 83% (107/129) | 50% (65/129) | 55% (71/129) | 56% (72/129) | 36% (46/129) | 25% (32/129) | 2% (3/129) |
+| deepseek-coder-6.7b-instruct | oracle_last | generic | 129 | 96% (124/129) | 64% (82/129) | 76% (98/129) | 52% (67/129) | 36% (47/129) | 36% (47/129) | 24% (31/129) | 33% (43/129) | 1% (1/129) |
+| deepseek-coder-6.7b-instruct | oracle_last | reuse | 129 | 95% (123/129) | 59% (76/129) | 73% (94/129) | 47% (60/129) | 43% (55/129) | 43% (56/129) | 26% (34/129) | 34% (44/129) | 1% (1/129) |
+
+
+## Reuse funnel
+
+Stages: helper in context → helper called (given in context) → tests pass (given called). Loss columns count tasks lost at each stage; the last column counts reuse without the helper in context (e.g. from training data).
+
+| model | condition | instruction | helper in context | called (of in context) | pass (of called) | lost: not in context | lost: ignored | …of which reused another fn | lost: broken | called without context |
+|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek-coder-6.7b-instruct | bm25 | generic | 76% (98/129) | 39% (38/98) | 66% (25/38) | 31 | 60 | 0 | 13 | 4 |
+| deepseek-coder-6.7b-instruct | bm25 | reuse | 76% (98/129) | 58% (57/98) | 63% (36/57) | 31 | 41 | 1 | 21 | 3 |
+| deepseek-coder-6.7b-instruct | bm25_check | generic | 76% (98/129) | 49% (48/98) | 65% (31/48) | 31 | 50 | 3 | 17 | 4 |
+| deepseek-coder-6.7b-instruct | bm25_check | reuse | 76% (98/129) | 54% (53/98) | 57% (30/53) | 31 | 45 | 2 | 23 | 2 |
+| deepseek-coder-6.7b-instruct | dense | generic | 54% (70/129) | 30% (21/70) | 76% (16/21) | 59 | 49 | 0 | 5 | 7 |
+| deepseek-coder-6.7b-instruct | dense | reuse | 54% (70/129) | 44% (31/70) | 71% (22/31) | 59 | 39 | 0 | 9 | 9 |
+| deepseek-coder-6.7b-instruct | file | generic | 62% (80/129) | 28% (22/80) | 86% (19/22) | 49 | 58 | 1 | 3 | 1 |
+| deepseek-coder-6.7b-instruct | file | reuse | 62% (80/129) | 28% (22/80) | 91% (20/22) | 49 | 58 | 1 | 2 | 2 |
+| deepseek-coder-6.7b-instruct | none | generic | 0% (0/129) | – | – | 129 | 0 | 0 | 0 | 5 |
+| deepseek-coder-6.7b-instruct | none | reuse | 0% (0/129) | – | – | 129 | 0 | 0 | 0 | 7 |
+| deepseek-coder-6.7b-instruct | oracle | generic | 100% (129/129) | 36% (46/129) | 59% (27/46) | 0 | 83 | 1 | 19 | 0 |
+| deepseek-coder-6.7b-instruct | oracle | reuse | 100% (129/129) | 45% (58/129) | 64% (37/58) | 0 | 71 | 2 | 21 | 0 |
+| deepseek-coder-6.7b-instruct | oracle_first | generic | 100% (129/129) | 36% (47/129) | 62% (29/47) | 0 | 82 | 0 | 18 | 0 |
+| deepseek-coder-6.7b-instruct | oracle_first | reuse | 100% (129/129) | 58% (75/129) | 67% (50/75) | 0 | 54 | 0 | 25 | 0 |
+| deepseek-coder-6.7b-instruct | oracle_hint | generic | 100% (129/129) | 43% (55/129) | 73% (40/55) | 0 | 74 | 0 | 15 | 0 |
+| deepseek-coder-6.7b-instruct | oracle_hint | reuse | 100% (129/129) | 55% (71/129) | 73% (52/71) | 0 | 58 | 1 | 19 | 0 |
+| deepseek-coder-6.7b-instruct | oracle_last | generic | 100% (129/129) | 36% (47/129) | 70% (33/47) | 0 | 82 | 0 | 14 | 0 |
+| deepseek-coder-6.7b-instruct | oracle_last | reuse | 100% (129/129) | 43% (55/129) | 71% (39/55) | 0 | 74 | 1 | 16 | 0 |
+
+
+## Retrieval of the helper (BM25 and dense, top k)
+
+| model | condition | instruction | n | recall@k | MRR |
+|---|---|---|---|---|---|
+| deepseek-coder-6.7b-instruct | bm25 | generic | 129 | 76% (98/129) | 0.58 |
+| deepseek-coder-6.7b-instruct | bm25 | reuse | 129 | 76% (98/129) | 0.58 |
+| deepseek-coder-6.7b-instruct | dense | generic | 129 | 54% (70/129) | 0.37 |
+| deepseek-coder-6.7b-instruct | dense | reuse | 129 | 54% (70/129) | 0.37 |
+
+
+## Second turn: the model checks its own answer for re-implemented code
+
+Each *_check answer next to the same model's first answer (condition without *_check*) on the same task. *kept first answer*: the reply had no code block, so the first answer was evaluated again.
+
+| model | condition | instruction | n | valid & reuses helper: first answer | …after check | started calling helper | stopped calling helper | became invalid | became valid | kept first answer |
+|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek-coder-6.7b-instruct | bm25_check | generic | 129 | 19% (25/129) | 22% (29/129) | 11 | 1 | 20 | 10 | 0% (0/129) |
+| deepseek-coder-6.7b-instruct | bm25_check | reuse | 129 | 24% (31/129) | 19% (25/129) | 3 | 8 | 19 | 6 | 0% (0/129) |
+
+Created autostash: b7b43d5
+Applied autostash.
+pushed results/deepseek67b-v1
+experiment 'decision-deepseek' done
+=== 2026-12-02 06:04:51 stopped with exit code 0
