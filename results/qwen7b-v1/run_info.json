@@ -37,6 +37,14 @@
       "gpu": "NVIDIA RTX A5000, 24564 MiB",
       "code_commit": "64b6ce1865856bb5fc469f32aaebb74ed0c366d7",
       "started": "2026-12-01 18:28:53"
+    },
+    {
+      "run": "qwen7b-v1",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "extra_args": "--backend hf --conditions bm25_check,oracle_hint",
+      "gpu": "NVIDIA RTX A5000, 24564 MiB",
+      "code_commit": "4387cdc4ad4a76d75bd6bb89687f3e8d085f759e",
+      "started": "2026-12-02 02:06:57"
     }
   ]
 }
