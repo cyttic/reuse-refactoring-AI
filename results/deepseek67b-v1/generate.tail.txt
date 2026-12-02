@@ -1,300 +1,300 @@
-    prompt 41/64: 1775 tokens in, 335 out, 10s
-    prompt 42/64: 1795 tokens in, 269 out, 8s
-    prompt 43/64: 1775 tokens in, 358 out, 11s
-    prompt 44/64: 1795 tokens in, 269 out, 8s
-    prompt 45/64: 1433 tokens in, 303 out, 9s
-    prompt 46/64: 1453 tokens in, 303 out, 9s
-    prompt 47/64: 1433 tokens in, 270 out, 8s
-    prompt 48/64: 1453 tokens in, 321 out, 10s
-    prompt 49/64: 1896 tokens in, 373 out, 12s
-    prompt 50/64: 1916 tokens in, 337 out, 10s
-    prompt 51/64: 1896 tokens in, 373 out, 12s
-    prompt 52/64: 1916 tokens in, 373 out, 12s
-    prompt 53/64: 1429 tokens in, 154 out, 5s
-    prompt 54/64: 1449 tokens in, 154 out, 5s
-    prompt 55/64: 1429 tokens in, 91 out, 3s
-    prompt 56/64: 1449 tokens in, 142 out, 4s
-    prompt 57/64: 1205 tokens in, 228 out, 7s
-    prompt 58/64: 1225 tokens in, 187 out, 6s
-    prompt 59/64: 1205 tokens in, 213 out, 6s
-    prompt 60/64: 1225 tokens in, 210 out, 6s
-    prompt 61/64: 1585 tokens in, 119 out, 4s
-    prompt 62/64: 1605 tokens in, 111 out, 4s
-    prompt 63/64: 1585 tokens in, 187 out, 6s
-    prompt 64/64: 1605 tokens in, 197 out, 6s
-  512/516 prompts (902s for this chunk)
-    prompt 1/4: 2265 tokens in, 282 out, 9s
-    prompt 2/4: 2285 tokens in, 216 out, 7s
-    prompt 3/4: 2265 tokens in, 199 out, 7s
-    prompt 4/4: 2285 tokens in, 199 out, 7s
-  516/516 prompts (30s for this chunk)
-129 tasks, 0 prompts to generate (1548 already done)
-dense rankings: data/retrieval/dense_rankings.json (Qwen/Qwen3-Embedding-0.6B)
-129 tasks, 258 prompts to generate (1548 already done)
-loading deepseek-ai/deepseek-coder-6.7b-instruct (downloads on first use) ...
-Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:01<05:47,  1.20s/it]Loading weights:   1%|          | 2/291 [00:02<06:22,  1.32s/it]Loading weights:   1%|          | 3/291 [00:03<04:47,  1.00it/s]Loading weights:   2%|▏         | 5/291 [00:03<02:48,  1.69it/s]Loading weights:   2%|▏         | 6/291 [00:04<02:33,  1.86it/s]Loading weights:   2%|▏         | 7/291 [00:04<02:01,  2.35it/s]Loading weights:   3%|▎         | 8/291 [00:04<01:47,  2.63it/s]Loading weights:   3%|▎         | 10/291 [00:04<01:13,  3.81it/s]Loading weights:   4%|▍         | 11/291 [00:05<01:15,  3.71it/s]Loading weights:   4%|▍         | 12/291 [00:05<01:34,  2.96it/s]Loading weights:   5%|▍         | 14/291 [00:06<01:30,  3.07it/s]Loading weights:   5%|▌         | 15/291 [00:06<01:36,  2.85it/s]Loading weights:   6%|▌         | 17/291 [00:07<01:17,  3.52it/s]Loading weights:   7%|▋         | 19/291 [00:08<01:50,  2.46it/s]Loading weights:   7%|▋         | 20/291 [00:08<01:41,  2.66it/s]Loading weights:   8%|▊         | 24/291 [00:09<01:12,  3.66it/s]Loading weights:  10%|▉         | 28/291 [00:10<01:12,  3.64it/s]Loading weights:  11%|█         | 32/291 [00:11<01:08,  3.76it/s]Loading weights:  12%|█▏        | 34/291 [00:11<01:03,  4.05it/s]Loading weights:  12%|█▏        | 36/291 [00:12<01:11,  3.56it/s]Loading weights:  14%|█▍        | 41/291 [00:13<00:50,  4.95it/s]Loading weights:  14%|█▍        | 42/291 [00:13<01:07,  3.69it/s]Loading weights:  15%|█▌        | 45/291 [00:14<00:47,  5.18it/s]Loading weights:  16%|█▌        | 47/291 [00:14<00:48,  5.03it/s]Loading weights:  17%|█▋        | 49/291 [00:14<00:43,  5.61it/s]Loading weights:  17%|█▋        | 50/291 [00:15<01:16,  3.14it/s]Loading weights:  18%|█▊        | 51/291 [00:16<01:12,  3.32it/s]Loading weights:  19%|█▊        | 54/291 [00:16<00:43,  5.42it/s]Loading weights:  19%|█▉        | 56/291 [00:17<01:06,  3.55it/s]Loading weights:  20%|██        | 59/291 [00:18<01:09,  3.35it/s]Loading weights:  21%|██▏       | 62/291 [00:18<00:51,  4.45it/s]Loading weights:  22%|██▏       | 63/291 [00:19<01:05,  3.47it/s]Loading weights:  22%|██▏       | 65/291 [00:19<00:51,  4.42it/s]Loading weights:  23%|██▎       | 68/291 [00:19<00:53,  4.17it/s]Loading weights:  24%|██▎       | 69/291 [00:20<00:51,  4.31it/s]Loading weights:  24%|██▍       | 70/291 [00:20<00:50,  4.39it/s]Loading weights:  24%|██▍       | 71/291 [00:20<00:45,  4.88it/s]Loading weights:  25%|██▌       | 73/291 [00:20<00:44,  4.91it/s]Loading weights:  26%|██▌       | 75/291 [00:22<01:24,  2.56it/s]Loading weights:  27%|██▋       | 79/291 [00:22<00:45,  4.65it/s]Loading weights:  28%|██▊       | 81/291 [00:22<00:43,  4.79it/s]Loading weights:  28%|██▊       | 82/291 [00:23<00:44,  4.68it/s]Loading weights:  29%|██▉       | 84/291 [00:23<00:34,  5.99it/s]Loading weights:  30%|██▉       | 86/291 [00:24<00:50,  4.10it/s]Loading weights:  30%|██▉       | 87/291 [00:24<01:04,  3.18it/s]Loading weights:  31%|███▏      | 91/291 [00:25<00:56,  3.56it/s]Loading weights:  33%|███▎      | 95/291 [00:26<00:42,  4.64it/s]Loading weights:  33%|███▎      | 96/291 [00:27<00:56,  3.42it/s]Loading weights:  34%|███▍      | 100/291 [00:27<00:42,  4.45it/s]Loading weights:  35%|███▌      | 102/291 [00:27<00:41,  4.60it/s]Loading weights:  36%|███▌      | 104/291 [00:29<01:01,  3.06it/s]Loading weights:  37%|███▋      | 109/291 [00:29<00:41,  4.36it/s]Loading weights:  38%|███▊      | 112/291 [00:31<00:52,  3.42it/s]Loading weights:  39%|███▉      | 114/291 [00:31<00:44,  4.00it/s]Loading weights:  40%|███▉      | 116/291 [00:31<00:39,  4.44it/s]Loading weights:  41%|████      | 118/291 [00:31<00:34,  5.03it/s]Loading weights:  41%|████      | 119/291 [00:32<00:54,  3.14it/s]Loading weights:  41%|████      | 120/291 [00:33<01:05,  2.62it/s]Loading weights:  43%|████▎     | 124/291 [00:33<00:37,  4.40it/s]Loading weights:  44%|████▎     | 127/291 [00:34<00:38,  4.25it/s]Loading weights:  44%|████▍     | 129/291 [00:34<00:33,  4.90it/s]Loading weights:  45%|████▌     | 131/291 [00:35<00:39,  4.10it/s]Loading weights:  45%|████▌     | 132/291 [00:36<00:48,  3.25it/s]Loading weights:  46%|████▋     | 135/291 [00:37<00:46,  3.36it/s]Loading weights:  48%|████▊     | 140/291 [00:38<00:45,  3.35it/s]Loading weights:  50%|████▉     | 145/291 [00:39<00:34,  4.21it/s]Loading weights:  51%|█████     | 149/291 [00:40<00:37,  3.81it/s]Loading weights:  53%|█████▎    | 153/291 [00:41<00:31,  4.32it/s]Loading weights:  53%|█████▎    | 154/291 [00:41<00:38,  3.56it/s]Loading weights:  54%|█████▍    | 157/291 [00:42<00:32,  4.12it/s]Loading weights:  55%|█████▍    | 159/291 [00:42<00:27,  4.76it/s]Loading weights:  55%|█████▍    | 160/291 [00:42<00:29,  4.49it/s]Loading weights:  56%|█████▌    | 163/291 [00:43<00:20,  6.10it/s]Loading weights:  56%|█████▋    | 164/291 [00:43<00:21,  6.00it/s]Loading weights:  57%|█████▋    | 165/291 [00:44<00:46,  2.71it/s]Loading weights:  58%|█████▊    | 168/291 [00:44<00:28,  4.34it/s]Loading weights:  58%|█████▊    | 170/291 [00:45<00:27,  4.34it/s]Loading weights:  59%|█████▉    | 172/291 [00:45<00:21,  5.56it/s]Loading weights:  60%|█████▉    | 174/291 [00:46<00:30,  3.86it/s]Loading weights:  60%|██████    | 176/291 [00:46<00:27,  4.21it/s]Loading weights:  61%|██████    | 177/291 [00:47<00:34,  3.26it/s]Loading weights:  61%|██████    | 178/291 [00:47<00:30,  3.70it/s]Loading weights:  62%|██████▏   | 181/291 [00:48<00:30,  3.65it/s]Loading weights:  63%|██████▎   | 184/291 [00:48<00:28,  3.81it/s]Loading weights:  64%|██████▍   | 186/291 [00:49<00:27,  3.88it/s]Loading weights:  65%|██████▌   | 190/291 [00:49<00:16,  6.08it/s]Loading weights:  66%|██████▌   | 191/291 [00:50<00:21,  4.55it/s]Loading weights:  66%|██████▌   | 192/291 [00:50<00:23,  4.17it/s]Loading weights:  67%|██████▋   | 194/291 [00:51<00:25,  3.84it/s]Loading weights:  67%|██████▋   | 195/291 [00:51<00:31,  3.02it/s]Loading weights:  68%|██████▊   | 199/291 [00:51<00:17,  5.39it/s]Loading weights:  69%|██████▉   | 202/291 [00:52<00:15,  5.68it/s]Loading weights:  70%|██████▉   | 203/291 [00:53<00:24,  3.59it/s]Loading weights:  70%|███████   | 204/291 [00:53<00:24,  3.54it/s]Loading weights:  71%|███████   | 206/291 [00:53<00:18,  4.62it/s]Loading weights:  71%|███████   | 207/291 [00:54<00:32,  2.57it/s]Loading weights:  73%|███████▎  | 212/291 [00:55<00:15,  4.94it/s]Loading weights:  73%|███████▎  | 213/291 [00:55<00:20,  3.89it/s]Loading weights:  75%|███████▍  | 217/291 [00:57<00:20,  3.62it/s]Loading weights:  75%|███████▍  | 218/291 [00:57<00:18,  3.91it/s]Loading weights:  76%|███████▌  | 221/291 [00:58<00:18,  3.74it/s]Loading weights:  78%|███████▊  | 227/291 [00:59<00:14,  4.30it/s]Loading weights:  79%|███████▊  | 229/291 [00:59<00:14,  4.24it/s]Loading weights:  79%|███████▉  | 231/291 [01:00<00:13,  4.30it/s]Loading weights:  81%|████████  | 235/291 [01:01<00:13,  4.27it/s]Loading weights:  82%|████████▏ | 238/291 [01:01<00:09,  5.63it/s]Loading weights:  82%|████████▏ | 240/291 [01:02<00:14,  3.59it/s]Loading weights:  84%|████████▍ | 244/291 [01:02<00:09,  4.96it/s]Loading weights:  84%|████████▍ | 245/291 [01:03<00:09,  4.85it/s]Loading weights:  85%|████████▍ | 246/291 [01:03<00:10,  4.28it/s]Loading weights:  85%|████████▌ | 248/291 [01:04<00:12,  3.39it/s]Loading weights:  86%|████████▌ | 249/291 [01:04<00:13,  3.20it/s]Loading weights:  86%|████████▋ | 251/291 [01:04<00:09,  4.39it/s]Loading weights:  87%|████████▋ | 253/291 [01:05<00:09,  3.80it/s]Loading weights:  87%|████████▋ | 254/291 [01:06<00:13,  2.76it/s]Loading weights:  89%|████████▊ | 258/291 [01:06<00:07,  4.19it/s]Loading weights:  89%|████████▉ | 259/291 [01:07<00:08,  3.89it/s]Loading weights:  90%|█████████ | 262/291 [01:08<00:07,  3.70it/s]Loading weights:  90%|█████████ | 263/291 [01:08<00:08,  3.48it/s]Loading weights:  91%|█████████ | 264/291 [01:08<00:07,  3.48it/s]Loading weights:  92%|█████████▏| 267/291 [01:09<00:05,  4.40it/s]Loading weights:  92%|█████████▏| 269/291 [01:09<00:04,  4.93it/s]Loading weights:  93%|█████████▎| 271/291 [01:09<00:03,  5.35it/s]Loading weights:  93%|█████████▎| 272/291 [01:10<00:04,  4.40it/s]Loading weights:  94%|█████████▍| 274/291 [01:10<00:02,  5.67it/s]Loading weights:  95%|█████████▍| 275/291 [01:10<00:04,  3.75it/s]Loading weights:  95%|█████████▍| 276/291 [01:11<00:05,  2.86it/s]Loading weights:  96%|█████████▌| 278/291 [01:11<00:03,  3.52it/s]Loading weights:  97%|█████████▋| 281/291 [01:12<00:02,  4.25it/s]Loading weights:  97%|█████████▋| 282/291 [01:12<00:01,  4.72it/s]Loading weights:  98%|█████████▊| 284/291 [01:14<00:02,  2.61it/s]Loading weights: 100%|██████████| 291/291 [01:14<00:00,  3.93it/s]
-model loaded on cuda:0
-    prompt 1/64: 1213 tokens in, 356 out, 13s
-    prompt 2/64: 1233 tokens in, 307 out, 9s
-    prompt 3/64: 930 tokens in, 223 out, 6s
-    prompt 4/64: 950 tokens in, 260 out, 7s
-    prompt 5/64: 898 tokens in, 161 out, 5s
-    prompt 6/64: 918 tokens in, 200 out, 6s
-    prompt 7/64: 1607 tokens in, 263 out, 8s
-    prompt 8/64: 1627 tokens in, 78 out, 3s
-    prompt 9/64: 1201 tokens in, 414 out, 12s
-    prompt 10/64: 1221 tokens in, 391 out, 11s
-    prompt 11/64: 1772 tokens in, 274 out, 8s
-    prompt 12/64: 1792 tokens in, 274 out, 8s
-    prompt 13/64: 626 tokens in, 135 out, 4s
-    prompt 14/64: 646 tokens in, 248 out, 7s
-    prompt 15/64: 526 tokens in, 120 out, 3s
-    prompt 16/64: 546 tokens in, 126 out, 3s
-    prompt 17/64: 571 tokens in, 230 out, 6s
-    prompt 18/64: 591 tokens in, 187 out, 5s
-    prompt 19/64: 613 tokens in, 87 out, 2s
-    prompt 20/64: 633 tokens in, 169 out, 5s
-    prompt 21/64: 3007 tokens in, 458 out, 16s
-    prompt 22/64: 3027 tokens in, 438 out, 15s
-    prompt 23/64: 1616 tokens in, 249 out, 8s
-    prompt 24/64: 1636 tokens in, 247 out, 8s
-    prompt 25/64: 988 tokens in, 304 out, 9s
-    prompt 26/64: 1008 tokens in, 206 out, 6s
-    prompt 27/64: 914 tokens in, 224 out, 6s
-    prompt 28/64: 934 tokens in, 376 out, 11s
-    prompt 29/64: 1043 tokens in, 249 out, 7s
-    prompt 30/64: 1063 tokens in, 2048 out, 62s
-    prompt 31/64: 1664 tokens in, 354 out, 11s
-    prompt 32/64: 1684 tokens in, 394 out, 12s
-    prompt 33/64: 1556 tokens in, 295 out, 9s
-    prompt 34/64: 1576 tokens in, 268 out, 8s
-    prompt 35/64: 1962 tokens in, 772 out, 24s
-    prompt 36/64: 1982 tokens in, 794 out, 25s
-    prompt 37/64: 1110 tokens in, 129 out, 4s
-    prompt 38/64: 1130 tokens in, 134 out, 4s
-    prompt 39/64: 3168 tokens in, 420 out, 15s
-    prompt 40/64: 3188 tokens in, 591 out, 20s
-    prompt 41/64: 3037 tokens in, 197 out, 7s
-    prompt 42/64: 3057 tokens in, 124 out, 5s
-    prompt 43/64: 1411 tokens in, 145 out, 4s
-    prompt 44/64: 1431 tokens in, 147 out, 4s
-    prompt 45/64: 1125 tokens in, 378 out, 11s
-    prompt 46/64: 1145 tokens in, 404 out, 12s
-    prompt 47/64: 1224 tokens in, 357 out, 10s
-    prompt 48/64: 1244 tokens in, 419 out, 12s
-    prompt 49/64: 1343 tokens in, 303 out, 9s
-    prompt 50/64: 1363 tokens in, 169 out, 5s
-    prompt 51/64: 2456 tokens in, 748 out, 24s
-    prompt 52/64: 2476 tokens in, 790 out, 26s
-    prompt 53/64: 1577 tokens in, 668 out, 20s
-    prompt 54/64: 1597 tokens in, 669 out, 20s
-    prompt 55/64: 1669 tokens in, 448 out, 14s
-    prompt 56/64: 1689 tokens in, 683 out, 21s
-    prompt 57/64: 2493 tokens in, 353 out, 12s
-    prompt 58/64: 2513 tokens in, 636 out, 21s
-    prompt 59/64: 2760 tokens in, 87 out, 3s
-    prompt 60/64: 2780 tokens in, 71 out, 3s
-    prompt 61/64: 1759 tokens in, 522 out, 16s
-    prompt 62/64: 1779 tokens in, 544 out, 17s
-    prompt 63/64: 2112 tokens in, 781 out, 25s
-    prompt 64/64: 2132 tokens in, 484 out, 15s
-  64/258 prompts (726s for this chunk)
-    prompt 1/64: 2400 tokens in, 562 out, 18s
-    prompt 2/64: 2420 tokens in, 563 out, 18s
-    prompt 3/64: 1341 tokens in, 366 out, 11s
-    prompt 4/64: 1361 tokens in, 381 out, 11s
-    prompt 5/64: 1693 tokens in, 265 out, 8s
-    prompt 6/64: 1713 tokens in, 263 out, 8s
-    prompt 7/64: 1701 tokens in, 631 out, 19s
-    prompt 8/64: 1721 tokens in, 649 out, 20s
-    prompt 9/64: 1701 tokens in, 295 out, 9s
-    prompt 10/64: 1721 tokens in, 271 out, 8s
-    prompt 11/64: 1443 tokens in, 322 out, 10s
-    prompt 12/64: 1463 tokens in, 335 out, 10s
-    prompt 13/64: 784 tokens in, 236 out, 7s
-    prompt 14/64: 804 tokens in, 211 out, 6s
-    prompt 15/64: 781 tokens in, 142 out, 4s
-    prompt 16/64: 801 tokens in, 158 out, 4s
-    prompt 17/64: 761 tokens in, 188 out, 5s
-    prompt 18/64: 781 tokens in, 175 out, 5s
-    prompt 19/64: 968 tokens in, 543 out, 15s
-    prompt 20/64: 988 tokens in, 413 out, 12s
-    prompt 21/64: 1050 tokens in, 438 out, 13s
-    prompt 22/64: 1070 tokens in, 417 out, 12s
-    prompt 23/64: 996 tokens in, 788 out, 23s
-    prompt 24/64: 1016 tokens in, 654 out, 19s
-    prompt 25/64: 1051 tokens in, 465 out, 13s
-    prompt 26/64: 1071 tokens in, 450 out, 13s
-    prompt 27/64: 1432 tokens in, 371 out, 11s
-    prompt 28/64: 1452 tokens in, 380 out, 11s
-    prompt 29/64: 2780 tokens in, 747 out, 25s
-    prompt 30/64: 2800 tokens in, 508 out, 17s
-    prompt 31/64: 2858 tokens in, 675 out, 23s
-    prompt 32/64: 2878 tokens in, 781 out, 26s
-    prompt 33/64: 1430 tokens in, 212 out, 6s
-    prompt 34/64: 1450 tokens in, 286 out, 9s
-    prompt 35/64: 1970 tokens in, 507 out, 16s
-    prompt 36/64: 1990 tokens in, 534 out, 17s
-    prompt 37/64: 1613 tokens in, 337 out, 10s
-    prompt 38/64: 1633 tokens in, 326 out, 10s
-    prompt 39/64: 2731 tokens in, 544 out, 18s
-    prompt 40/64: 2751 tokens in, 897 out, 30s
-    prompt 41/64: 1409 tokens in, 276 out, 8s
-    prompt 42/64: 1429 tokens in, 129 out, 4s
-    prompt 43/64: 1298 tokens in, 203 out, 6s
-    prompt 44/64: 1318 tokens in, 97 out, 3s
-    prompt 45/64: 1287 tokens in, 374 out, 11s
-    prompt 46/64: 1307 tokens in, 370 out, 11s
-    prompt 47/64: 3483 tokens in, 658 out, 23s
-    prompt 48/64: 3503 tokens in, 618 out, 22s
-    prompt 49/64: 1637 tokens in, 501 out, 15s
-    prompt 50/64: 1657 tokens in, 478 out, 14s
-    prompt 51/64: 2805 tokens in, 775 out, 26s
-    prompt 52/64: 2825 tokens in, 775 out, 26s
-    prompt 53/64: 967 tokens in, 168 out, 5s
-    prompt 54/64: 987 tokens in, 199 out, 6s
-    prompt 55/64: 2960 tokens in, 279 out, 10s
-    prompt 56/64: 2980 tokens in, 486 out, 16s
-    prompt 57/64: 2610 tokens in, 333 out, 11s
-    prompt 58/64: 2630 tokens in, 341 out, 11s
-    prompt 59/64: 2657 tokens in, 446 out, 15s
-    prompt 60/64: 2677 tokens in, 632 out, 21s
-    prompt 61/64: 2531 tokens in, 412 out, 13s
-    prompt 62/64: 2551 tokens in, 1125 out, 37s
-    prompt 63/64: 2734 tokens in, 565 out, 19s
-    prompt 64/64: 2754 tokens in, 533 out, 18s
-  128/258 prompts (882s for this chunk)
-    prompt 1/64: 1500 tokens in, 315 out, 9s
-    prompt 2/64: 1520 tokens in, 222 out, 7s
-    prompt 3/64: 1081 tokens in, 269 out, 8s
-    prompt 4/64: 1101 tokens in, 344 out, 10s
-    prompt 5/64: 1368 tokens in, 930 out, 28s
-    prompt 6/64: 1388 tokens in, 384 out, 11s
-    prompt 7/64: 2500 tokens in, 463 out, 15s
-    prompt 8/64: 2520 tokens in, 839 out, 27s
-    prompt 9/64: 2171 tokens in, 119 out, 4s
-    prompt 10/64: 2191 tokens in, 119 out, 4s
-    prompt 11/64: 1703 tokens in, 414 out, 13s
-    prompt 12/64: 1723 tokens in, 1225 out, 38s
-    prompt 13/64: 1739 tokens in, 491 out, 15s
-    prompt 14/64: 1759 tokens in, 417 out, 13s
-    prompt 15/64: 1439 tokens in, 827 out, 25s
-    prompt 16/64: 1459 tokens in, 777 out, 23s
-    prompt 17/64: 990 tokens in, 413 out, 12s
-    prompt 18/64: 1010 tokens in, 390 out, 11s
-    prompt 19/64: 2695 tokens in, 511 out, 17s
-    prompt 20/64: 2715 tokens in, 562 out, 19s
-    prompt 21/64: 2807 tokens in, 545 out, 18s
-    prompt 22/64: 2827 tokens in, 446 out, 15s
-    prompt 23/64: 1477 tokens in, 525 out, 16s
-    prompt 24/64: 1497 tokens in, 552 out, 16s
-    prompt 25/64: 817 tokens in, 232 out, 7s
-    prompt 26/64: 837 tokens in, 300 out, 8s
-    prompt 27/64: 958 tokens in, 201 out, 6s
-    prompt 28/64: 978 tokens in, 194 out, 6s
-    prompt 29/64: 1361 tokens in, 318 out, 9s
-    prompt 30/64: 1381 tokens in, 333 out, 10s
-    prompt 31/64: 1421 tokens in, 500 out, 15s
-    prompt 32/64: 1441 tokens in, 241 out, 7s
-    prompt 33/64: 1113 tokens in, 385 out, 11s
-    prompt 34/64: 1133 tokens in, 304 out, 9s
-    prompt 35/64: 1819 tokens in, 415 out, 13s
-    prompt 36/64: 1839 tokens in, 476 out, 15s
-    prompt 37/64: 1187 tokens in, 208 out, 6s
-    prompt 38/64: 1207 tokens in, 280 out, 8s
-    prompt 39/64: 2545 tokens in, 477 out, 16s
-    prompt 40/64: 2565 tokens in, 547 out, 18s
-    prompt 41/64: 1510 tokens in, 255 out, 8s
-    prompt 42/64: 1530 tokens in, 296 out, 9s
-    prompt 43/64: 1263 tokens in, 434 out, 13s
-    prompt 44/64: 1283 tokens in, 471 out, 14s
-    prompt 45/64: 1368 tokens in, 406 out, 12s
-    prompt 46/64: 1388 tokens in, 314 out, 9s
-    prompt 47/64: 1612 tokens in, 305 out, 9s
-    prompt 48/64: 1632 tokens in, 337 out, 10s
-    prompt 49/64: 827 tokens in, 235 out, 7s
-    prompt 50/64: 847 tokens in, 249 out, 7s
-    prompt 51/64: 1922 tokens in, 309 out, 10s
-    prompt 52/64: 1942 tokens in, 281 out, 9s
-    prompt 53/64: 1205 tokens in, 499 out, 14s
-    prompt 54/64: 1225 tokens in, 362 out, 11s
-    prompt 55/64: 1349 tokens in, 318 out, 9s
-    prompt 56/64: 1369 tokens in, 260 out, 8s
+    prompt 33/64: 4216 tokens in, 201 out, 8s
+    prompt 34/64: 4321 tokens in, 247 out, 10s
+    prompt 35/64: 3792 tokens in, 599 out, 22s
+    prompt 36/64: 3812 tokens in, 445 out, 16s
+    prompt 37/64: 5069 tokens in, 690 out, 27s
+    prompt 38/64: 5054 tokens in, 623 out, 24s
+    prompt 39/64: 4444 tokens in, 722 out, 27s
+    prompt 40/64: 4464 tokens in, 722 out, 27s
+    prompt 41/64: 1366 tokens in, 223 out, 7s
+    prompt 42/64: 1467 tokens in, 271 out, 8s
+    prompt 43/64: 1000 tokens in, 184 out, 5s
+    prompt 44/64: 1020 tokens in, 183 out, 5s
+    prompt 45/64: 3719 tokens in, 409 out, 15s
+    prompt 46/64: 3574 tokens in, 342 out, 12s
+    prompt 47/64: 3202 tokens in, 397 out, 14s
+    prompt 48/64: 3222 tokens in, 375 out, 13s
+    prompt 49/64: 2997 tokens in, 275 out, 10s
+    prompt 50/64: 3131 tokens in, 233 out, 8s
+    prompt 51/64: 2640 tokens in, 306 out, 10s
+    prompt 52/64: 2660 tokens in, 296 out, 10s
+    prompt 53/64: 3186 tokens in, 280 out, 10s
+    prompt 54/64: 3127 tokens in, 230 out, 8s
+    prompt 55/64: 2565 tokens in, 379 out, 12s
+    prompt 56/64: 2585 tokens in, 376 out, 12s
+    prompt 57/64: 2292 tokens in, 240 out, 8s
+    prompt 58/64: 2518 tokens in, 663 out, 22s
+    prompt 59/64: 1824 tokens in, 389 out, 12s
+    prompt 60/64: 1844 tokens in, 403 out, 12s
+    prompt 61/64: 2995 tokens in, 253 out, 9s
+    prompt 62/64: 3030 tokens in, 264 out, 9s
+    prompt 63/64: 2369 tokens in, 516 out, 17s
+    prompt 64/64: 2389 tokens in, 778 out, 25s
+  256/516 prompts (844s for this chunk)
+    prompt 1/64: 1428 tokens in, 165 out, 5s
+    prompt 2/64: 1483 tokens in, 292 out, 9s
+    prompt 3/64: 1124 tokens in, 213 out, 6s
+    prompt 4/64: 1144 tokens in, 339 out, 10s
+    prompt 5/64: 1702 tokens in, 256 out, 8s
+    prompt 6/64: 1829 tokens in, 183 out, 6s
+    prompt 7/64: 1456 tokens in, 340 out, 10s
+    prompt 8/64: 1476 tokens in, 355 out, 11s
+    prompt 9/64: 2037 tokens in, 400 out, 13s
+    prompt 10/64: 1971 tokens in, 272 out, 9s
+    prompt 11/64: 1563 tokens in, 444 out, 13s
+    prompt 12/64: 1583 tokens in, 279 out, 8s
+    prompt 13/64: 3096 tokens in, 648 out, 22s
+    prompt 14/64: 3143 tokens in, 506 out, 17s
+    prompt 15/64: 2440 tokens in, 478 out, 15s
+    prompt 16/64: 2460 tokens in, 505 out, 16s
+    prompt 17/64: 2336 tokens in, 252 out, 8s
+    prompt 18/64: 2539 tokens in, 251 out, 8s
+    prompt 19/64: 2163 tokens in, 199 out, 6s
+    prompt 20/64: 2183 tokens in, 164 out, 5s
+    prompt 21/64: 2279 tokens in, 533 out, 17s
+    prompt 22/64: 2299 tokens in, 489 out, 16s
+    prompt 23/64: 1600 tokens in, 471 out, 14s
+    prompt 24/64: 1620 tokens in, 462 out, 14s
+    prompt 25/64: 1958 tokens in, 371 out, 12s
+    prompt 26/64: 1824 tokens in, 399 out, 12s
+    prompt 27/64: 1435 tokens in, 297 out, 9s
+    prompt 28/64: 1455 tokens in, 331 out, 10s
+    prompt 29/64: 2810 tokens in, 643 out, 21s
+    prompt 30/64: 2830 tokens in, 676 out, 23s
+    prompt 31/64: 1509 tokens in, 430 out, 13s
+    prompt 32/64: 1529 tokens in, 426 out, 13s
+    prompt 33/64: 2565 tokens in, 243 out, 8s
+    prompt 34/64: 2585 tokens in, 238 out, 8s
+    prompt 35/64: 1377 tokens in, 251 out, 7s
+    prompt 36/64: 1397 tokens in, 378 out, 11s
+    prompt 37/64: 2750 tokens in, 531 out, 18s
+    prompt 38/64: 2946 tokens in, 242 out, 8s
+    prompt 39/64: 1928 tokens in, 342 out, 11s
+    prompt 40/64: 1948 tokens in, 377 out, 12s
+    prompt 41/64: 2138 tokens in, 535 out, 17s
+    prompt 42/64: 2152 tokens in, 478 out, 15s
+    prompt 43/64: 1670 tokens in, 490 out, 15s
+    prompt 44/64: 1690 tokens in, 508 out, 15s
+    prompt 45/64: 2931 tokens in, 499 out, 17s
+    prompt 46/64: 2879 tokens in, 435 out, 15s
+    prompt 47/64: 1931 tokens in, 545 out, 17s
+    prompt 48/64: 1951 tokens in, 625 out, 19s
+    prompt 49/64: 1173 tokens in, 345 out, 10s
+    prompt 50/64: 1188 tokens in, 288 out, 8s
+    prompt 51/64: 850 tokens in, 253 out, 7s
+    prompt 52/64: 870 tokens in, 247 out, 7s
+    prompt 53/64: 1667 tokens in, 217 out, 7s
+    prompt 54/64: 1690 tokens in, 193 out, 6s
+    prompt 55/64: 1417 tokens in, 202 out, 6s
+    prompt 56/64: 1437 tokens in, 202 out, 6s
+    prompt 57/64: 1875 tokens in, 215 out, 7s
+    prompt 58/64: 2522 tokens in, 172 out, 6s
+    prompt 59/64: 1607 tokens in, 195 out, 6s
+    prompt 60/64: 1627 tokens in, 288 out, 9s
+    prompt 61/64: 2047 tokens in, 182 out, 6s
+    prompt 62/64: 2152 tokens in, 471 out, 15s
+    prompt 63/64: 1645 tokens in, 407 out, 12s
+    prompt 64/64: 1665 tokens in, 405 out, 12s
+  320/516 prompts (724s for this chunk)
+    prompt 1/64: 3062 tokens in, 383 out, 13s
+    prompt 2/64: 3088 tokens in, 540 out, 18s
+    prompt 3/64: 2608 tokens in, 539 out, 18s
+    prompt 4/64: 2628 tokens in, 499 out, 16s
+    prompt 5/64: 3129 tokens in, 585 out, 20s
+    prompt 6/64: 3080 tokens in, 408 out, 14s
+    prompt 7/64: 2411 tokens in, 566 out, 18s
+    prompt 8/64: 2431 tokens in, 565 out, 18s
+    prompt 9/64: 2130 tokens in, 317 out, 10s
+    prompt 10/64: 2178 tokens in, 293 out, 9s
+    prompt 11/64: 1818 tokens in, 226 out, 7s
+    prompt 12/64: 1838 tokens in, 239 out, 7s
+    prompt 13/64: 2933 tokens in, 238 out, 8s
+    prompt 14/64: 2719 tokens in, 228 out, 8s
+    prompt 15/64: 2440 tokens in, 382 out, 12s
+    prompt 16/64: 2460 tokens in, 208 out, 7s
+    prompt 17/64: 1844 tokens in, 278 out, 9s
+    prompt 18/64: 1971 tokens in, 274 out, 9s
+    prompt 19/64: 1543 tokens in, 262 out, 8s
+    prompt 20/64: 1563 tokens in, 248 out, 8s
+    prompt 21/64: 2022 tokens in, 263 out, 8s
+    prompt 22/64: 2153 tokens in, 314 out, 10s
+    prompt 23/64: 1678 tokens in, 268 out, 8s
+    prompt 24/64: 1698 tokens in, 358 out, 11s
+    prompt 25/64: 1496 tokens in, 468 out, 14s
+    prompt 26/64: 1556 tokens in, 536 out, 16s
+    prompt 27/64: 816 tokens in, 279 out, 8s
+    prompt 28/64: 836 tokens in, 291 out, 8s
+    prompt 29/64: 2523 tokens in, 271 out, 9s
+    prompt 30/64: 2473 tokens in, 268 out, 9s
+    prompt 31/64: 2157 tokens in, 228 out, 7s
+    prompt 32/64: 2177 tokens in, 212 out, 7s
+    prompt 33/64: 1114 tokens in, 189 out, 6s
+    prompt 34/64: 1189 tokens in, 203 out, 6s
+    prompt 35/64: 878 tokens in, 149 out, 4s
+    prompt 36/64: 898 tokens in, 271 out, 8s
+    prompt 37/64: 3351 tokens in, 560 out, 19s
+    prompt 38/64: 3343 tokens in, 374 out, 13s
+    prompt 39/64: 3014 tokens in, 339 out, 12s
+    prompt 40/64: 3034 tokens in, 374 out, 13s
+    prompt 41/64: 4682 tokens in, 474 out, 18s
+    prompt 42/64: 3082 tokens in, 455 out, 16s
+    prompt 43/64: 2575 tokens in, 455 out, 15s
+    prompt 44/64: 2595 tokens in, 448 out, 15s
+    prompt 45/64: 4318 tokens in, 330 out, 13s
+    prompt 46/64: 4267 tokens in, 324 out, 12s
+    prompt 47/64: 3978 tokens in, 365 out, 13s
+    prompt 48/64: 3998 tokens in, 370 out, 14s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (16441 > 16384). Running this sequence through the model will result in indexing errors
 [transformers] This is a friendly reminder - the current text generation call has exceeded the model's predefined maximum length (16384). Depending on the model, you may observe exceptions, performance degradation, or nothing at all.
-    prompt 57/64: 15969 tokens in, 587 out, 41s
-    prompt 58/64: 15989 tokens in, 587 out, 41s
-    prompt 59/64: 1780 tokens in, 368 out, 11s
-    prompt 60/64: 1800 tokens in, 348 out, 11s
-    prompt 61/64: 880 tokens in, 203 out, 6s
-    prompt 62/64: 900 tokens in, 137 out, 4s
-    prompt 63/64: 3034 tokens in, 1247 out, 43s
-    prompt 64/64: 3054 tokens in, 1264 out, 43s
-  192/258 prompts (895s for this chunk)
-    prompt 1/64: 2111 tokens in, 766 out, 24s
-    prompt 2/64: 2131 tokens in, 880 out, 28s
-    prompt 3/64: 862 tokens in, 254 out, 7s
-    prompt 4/64: 882 tokens in, 2048 out, 61s
-    prompt 5/64: 839 tokens in, 388 out, 11s
-    prompt 6/64: 859 tokens in, 392 out, 11s
-    prompt 7/64: 952 tokens in, 383 out, 11s
-    prompt 8/64: 972 tokens in, 365 out, 10s
-    prompt 9/64: 606 tokens in, 334 out, 9s
-    prompt 10/64: 626 tokens in, 296 out, 8s
-    prompt 11/64: 1028 tokens in, 371 out, 11s
-    prompt 12/64: 1048 tokens in, 374 out, 11s
-    prompt 13/64: 1366 tokens in, 333 out, 10s
-    prompt 14/64: 1386 tokens in, 460 out, 14s
-    prompt 15/64: 1379 tokens in, 409 out, 12s
-    prompt 16/64: 1399 tokens in, 457 out, 13s
-    prompt 17/64: 1166 tokens in, 412 out, 12s
-    prompt 18/64: 1186 tokens in, 439 out, 13s
-    prompt 19/64: 3692 tokens in, 213 out, 8s
-    prompt 20/64: 3712 tokens in, 213 out, 8s
-    prompt 21/64: 1352 tokens in, 107 out, 3s
-    prompt 22/64: 1372 tokens in, 151 out, 5s
-    prompt 23/64: 1345 tokens in, 2048 out, 63s
-    prompt 24/64: 1365 tokens in, 2048 out, 63s
-    prompt 25/64: 1930 tokens in, 605 out, 19s
-    prompt 26/64: 1950 tokens in, 291 out, 9s
-    prompt 27/64: 3566 tokens in, 1047 out, 37s
-    prompt 28/64: 3586 tokens in, 1057 out, 38s
-    prompt 29/64: 1210 tokens in, 348 out, 10s
-    prompt 30/64: 1230 tokens in, 444 out, 13s
-    prompt 31/64: 2076 tokens in, 198 out, 6s
-    prompt 32/64: 2096 tokens in, 317 out, 10s
-    prompt 33/64: 3568 tokens in, 702 out, 25s
-    prompt 34/64: 3588 tokens in, 878 out, 31s
-    prompt 35/64: 3696 tokens in, 386 out, 14s
-    prompt 36/64: 3716 tokens in, 379 out, 14s
-    prompt 37/64: 1191 tokens in, 266 out, 8s
-    prompt 38/64: 1211 tokens in, 267 out, 8s
-    prompt 39/64: 2342 tokens in, 444 out, 14s
-    prompt 40/64: 2362 tokens in, 2048 out, 68s
-    prompt 41/64: 3864 tokens in, 1015 out, 37s
-    prompt 42/64: 3884 tokens in, 511 out, 19s
-    prompt 43/64: 978 tokens in, 287 out, 8s
-    prompt 44/64: 998 tokens in, 419 out, 12s
-    prompt 45/64: 979 tokens in, 306 out, 9s
-    prompt 46/64: 999 tokens in, 455 out, 13s
-    prompt 47/64: 1189 tokens in, 263 out, 8s
-    prompt 48/64: 1209 tokens in, 267 out, 8s
-    prompt 49/64: 1088 tokens in, 282 out, 8s
-    prompt 50/64: 1108 tokens in, 330 out, 10s
-    prompt 51/64: 1573 tokens in, 531 out, 16s
-    prompt 52/64: 1593 tokens in, 535 out, 16s
-    prompt 53/64: 1386 tokens in, 298 out, 9s
-    prompt 54/64: 1406 tokens in, 360 out, 11s
-    prompt 55/64: 1392 tokens in, 286 out, 8s
-    prompt 56/64: 1412 tokens in, 287 out, 9s
-    prompt 57/64: 1263 tokens in, 395 out, 12s
-    prompt 58/64: 1283 tokens in, 693 out, 20s
-    prompt 59/64: 1049 tokens in, 154 out, 4s
-    prompt 60/64: 1069 tokens in, 154 out, 5s
-    prompt 61/64: 1114 tokens in, 201 out, 6s
-    prompt 62/64: 1134 tokens in, 197 out, 6s
-    prompt 63/64: 1104 tokens in, 209 out, 6s
-    prompt 64/64: 1124 tokens in, 189 out, 6s
-  256/258 prompts (1014s for this chunk)
-    prompt 1/2: 2347 tokens in, 204 out, 7s
-    prompt 2/2: 2367 tokens in, 216 out, 7s
-  258/258 prompts (14s for this chunk)
+    prompt 49/64: 16441 tokens in, 105 out, 11s
+    prompt 50/64: 16591 tokens in, 169 out, 15s
+    prompt 51/64: 15554 tokens in, 935 out, 62s
+    prompt 52/64: 15574 tokens in, 911 out, 60s
+    prompt 53/64: 1886 tokens in, 417 out, 13s
+    prompt 54/64: 1946 tokens in, 470 out, 15s
+    prompt 55/64: 1376 tokens in, 391 out, 12s
+    prompt 56/64: 1396 tokens in, 732 out, 22s
+    prompt 57/64: 2460 tokens in, 197 out, 7s
+    prompt 58/64: 3253 tokens in, 926 out, 32s
+    prompt 59/64: 2263 tokens in, 1259 out, 41s
+    prompt 60/64: 2283 tokens in, 1259 out, 41s
+    prompt 61/64: 4923 tokens in, 341 out, 14s
+    prompt 62/64: 4250 tokens in, 777 out, 29s
+    prompt 63/64: 3278 tokens in, 821 out, 28s
+    prompt 64/64: 3298 tokens in, 850 out, 29s
+  384/516 prompts (982s for this chunk)
+    prompt 1/64: 4055 tokens in, 467 out, 17s
+    prompt 2/64: 3952 tokens in, 414 out, 15s
+    prompt 3/64: 3376 tokens in, 715 out, 25s
+    prompt 4/64: 3396 tokens in, 1079 out, 38s
+    prompt 5/64: 2819 tokens in, 186 out, 7s
+    prompt 6/64: 2688 tokens in, 203 out, 7s
+    prompt 7/64: 2432 tokens in, 274 out, 9s
+    prompt 8/64: 2452 tokens in, 170 out, 6s
+    prompt 9/64: 1246 tokens in, 324 out, 9s
+    prompt 10/64: 1379 tokens in, 269 out, 8s
+    prompt 11/64: 820 tokens in, 273 out, 8s
+    prompt 12/64: 840 tokens in, 485 out, 14s
+    prompt 13/64: 2446 tokens in, 229 out, 8s
+    prompt 14/64: 2496 tokens in, 326 out, 11s
+    prompt 15/64: 2157 tokens in, 229 out, 7s
+    prompt 16/64: 2177 tokens in, 229 out, 7s
+    prompt 17/64: 1800 tokens in, 199 out, 6s
+    prompt 18/64: 1826 tokens in, 289 out, 9s
+    prompt 19/64: 1481 tokens in, 150 out, 5s
+    prompt 20/64: 1501 tokens in, 150 out, 5s
+    prompt 21/64: 1599 tokens in, 325 out, 10s
+    prompt 22/64: 1630 tokens in, 314 out, 10s
+    prompt 23/64: 1254 tokens in, 290 out, 8s
+    prompt 24/64: 1274 tokens in, 294 out, 9s
+    prompt 25/64: 2040 tokens in, 363 out, 11s
+    prompt 26/64: 2060 tokens in, 297 out, 9s
+    prompt 27/64: 1457 tokens in, 297 out, 9s
+    prompt 28/64: 1477 tokens in, 300 out, 9s
+    prompt 29/64: 1942 tokens in, 343 out, 11s
+    prompt 30/64: 1815 tokens in, 322 out, 10s
+    prompt 31/64: 1446 tokens in, 154 out, 5s
+    prompt 32/64: 1466 tokens in, 171 out, 5s
+    prompt 33/64: 1652 tokens in, 338 out, 10s
+    prompt 34/64: 1594 tokens in, 220 out, 7s
+    prompt 35/64: 1252 tokens in, 269 out, 8s
+    prompt 36/64: 1272 tokens in, 261 out, 8s
+    prompt 37/64: 2988 tokens in, 248 out, 9s
+    prompt 38/64: 2985 tokens in, 277 out, 10s
+    prompt 39/64: 2695 tokens in, 200 out, 7s
+    prompt 40/64: 2715 tokens in, 200 out, 7s
+    prompt 41/64: 1428 tokens in, 248 out, 7s
+    prompt 42/64: 1423 tokens in, 155 out, 5s
+    prompt 43/64: 1200 tokens in, 178 out, 5s
+    prompt 44/64: 1220 tokens in, 136 out, 4s
+    prompt 45/64: 1435 tokens in, 159 out, 5s
+    prompt 46/64: 1400 tokens in, 120 out, 4s
+    prompt 47/64: 1233 tokens in, 112 out, 3s
+    prompt 48/64: 1253 tokens in, 207 out, 6s
+    prompt 49/64: 2405 tokens in, 252 out, 8s
+    prompt 50/64: 2367 tokens in, 197 out, 7s
+    prompt 51/64: 1975 tokens in, 178 out, 6s
+    prompt 52/64: 1995 tokens in, 172 out, 6s
+    prompt 53/64: 4865 tokens in, 258 out, 10s
+    prompt 54/64: 4961 tokens in, 890 out, 35s
+    prompt 55/64: 3888 tokens in, 777 out, 28s
+    prompt 56/64: 3908 tokens in, 2048 out, 76s
+    prompt 57/64: 2540 tokens in, 398 out, 13s
+    prompt 58/64: 2657 tokens in, 398 out, 13s
+    prompt 59/64: 2128 tokens in, 234 out, 8s
+    prompt 60/64: 2148 tokens in, 324 out, 10s
+    prompt 61/64: 2395 tokens in, 321 out, 10s
+    prompt 62/64: 2409 tokens in, 276 out, 9s
+    prompt 63/64: 2053 tokens in, 279 out, 9s
+    prompt 64/64: 2073 tokens in, 451 out, 14s
+  448/516 prompts (692s for this chunk)
+    prompt 1/64: 6100 tokens in, 222 out, 10s
+    prompt 2/64: 5746 tokens in, 680 out, 28s
+    prompt 3/64: 4757 tokens in, 300 out, 12s
+    prompt 4/64: 4777 tokens in, 524 out, 20s
+    prompt 5/64: 4018 tokens in, 274 out, 10s
+    prompt 6/64: 4071 tokens in, 237 out, 9s
+    prompt 7/64: 3569 tokens in, 329 out, 12s
+    prompt 8/64: 3589 tokens in, 290 out, 11s
+    prompt 9/64: 1673 tokens in, 204 out, 6s
+    prompt 10/64: 1669 tokens in, 160 out, 5s
+    prompt 11/64: 1350 tokens in, 203 out, 6s
+    prompt 12/64: 1370 tokens in, 186 out, 6s
+    prompt 13/64: 4894 tokens in, 569 out, 22s
+    prompt 14/64: 4690 tokens in, 406 out, 16s
+    prompt 15/64: 4250 tokens in, 345 out, 13s
+    prompt 16/64: 4270 tokens in, 365 out, 14s
+    prompt 17/64: 3429 tokens in, 722 out, 25s
+    prompt 18/64: 3729 tokens in, 905 out, 32s
+    prompt 19/64: 2659 tokens in, 898 out, 30s
+    prompt 20/64: 2679 tokens in, 933 out, 31s
+    prompt 21/64: 1242 tokens in, 326 out, 9s
+    prompt 22/64: 1256 tokens in, 214 out, 6s
+    prompt 23/64: 1027 tokens in, 152 out, 4s
+    prompt 24/64: 1047 tokens in, 255 out, 7s
+    prompt 25/64: 1806 tokens in, 386 out, 12s
+    prompt 26/64: 1831 tokens in, 507 out, 16s
+    prompt 27/64: 1406 tokens in, 377 out, 11s
+    prompt 28/64: 1426 tokens in, 335 out, 10s
+    prompt 29/64: 1587 tokens in, 219 out, 7s
+    prompt 30/64: 1566 tokens in, 240 out, 7s
+    prompt 31/64: 1298 tokens in, 198 out, 6s
+    prompt 32/64: 1318 tokens in, 275 out, 8s
+    prompt 33/64: 1265 tokens in, 198 out, 6s
+    prompt 34/64: 1284 tokens in, 143 out, 4s
+    prompt 35/64: 987 tokens in, 138 out, 4s
+    prompt 36/64: 1007 tokens in, 107 out, 3s
+    prompt 37/64: 2039 tokens in, 594 out, 19s
+    prompt 38/64: 2073 tokens in, 498 out, 16s
+    prompt 39/64: 1335 tokens in, 741 out, 22s
+    prompt 40/64: 1355 tokens in, 515 out, 15s
+    prompt 41/64: 2418 tokens in, 119 out, 4s
+    prompt 42/64: 2300 tokens in, 335 out, 11s
+    prompt 43/64: 1809 tokens in, 358 out, 11s
+    prompt 44/64: 1829 tokens in, 269 out, 8s
+    prompt 45/64: 1790 tokens in, 100 out, 3s
+    prompt 46/64: 1887 tokens in, 351 out, 11s
+    prompt 47/64: 1467 tokens in, 270 out, 8s
+    prompt 48/64: 1487 tokens in, 343 out, 10s
+    prompt 49/64: 2454 tokens in, 431 out, 14s
+    prompt 50/64: 2474 tokens in, 367 out, 12s
+    prompt 51/64: 1930 tokens in, 337 out, 10s
+    prompt 52/64: 1950 tokens in, 401 out, 12s
+    prompt 53/64: 1671 tokens in, 255 out, 8s
+    prompt 54/64: 1691 tokens in, 222 out, 7s
+    prompt 55/64: 1460 tokens in, 86 out, 3s
+    prompt 56/64: 1480 tokens in, 220 out, 7s
+    prompt 57/64: 1491 tokens in, 227 out, 7s
+    prompt 58/64: 1589 tokens in, 362 out, 11s
+    prompt 59/64: 1236 tokens in, 218 out, 6s
+    prompt 60/64: 1256 tokens in, 215 out, 6s
+    prompt 61/64: 1860 tokens in, 272 out, 8s
+    prompt 62/64: 1811 tokens in, 207 out, 6s
+    prompt 63/64: 1616 tokens in, 122 out, 4s
+    prompt 64/64: 1636 tokens in, 111 out, 4s
+  512/516 prompts (705s for this chunk)
+    prompt 1/4: 2569 tokens in, 255 out, 9s
+    prompt 2/4: 2570 tokens in, 559 out, 18s
+    prompt 3/4: 2298 tokens in, 197 out, 6s
+    prompt 4/4: 2318 tokens in, 259 out, 8s
+  516/516 prompts (42s for this chunk)

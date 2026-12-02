@@ -29,6 +29,14 @@
       "gpu": "NVIDIA RTX A5000, 24564 MiB",
       "code_commit": "b07736c7cf91fdeb1586212f94c3dda2c06e0890",
       "started": "2026-12-01 19:21:33"
+    },
+    {
+      "run": "deepseek67b-v1",
+      "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+      "extra_args": "--backend hf --conditions bm25_check,oracle_hint",
+      "gpu": "NVIDIA RTX A5000, 24564 MiB",
+      "code_commit": "a37e46314a809adaa087164c479e778e643ce57e",
+      "started": "2026-12-02 03:34:38"
     }
   ]
 }
